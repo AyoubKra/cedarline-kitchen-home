@@ -1,0 +1,715 @@
+---
+const trustBadges = [
+  {
+    title: "No email required",
+    copy: "See your range instantly before sharing any details.",
+    icon: "mail",
+  },
+  {
+    title: "Built for real remodels",
+    copy: "Planning ranges are based around $15K-$60K+ kitchen and home projects.",
+    icon: "home",
+  },
+  {
+    title: "Helpful for early planning",
+    copy: "Use the result to understand scope, finishes, and next steps.",
+    icon: "bulb",
+  },
+  {
+    title: "Financing-friendly",
+    copy: "A clear estimate helps homeowners plan timing and payment options.",
+    icon: "dollar",
+  },
+];
+
+const projectOptions = [
+  {
+    value: "Kitchen Remodel",
+    label: "Kitchen Remodel",
+    copy: "Transform your cooking and gathering space.",
+    image: "/images/transformation-kitchen-cary.webp",
+  },
+  {
+    value: "Bathroom Remodel",
+    label: "Bathroom Remodel",
+    copy: "Refresh comfort, storage, and daily function.",
+    image: "/images/transformation-bath-apex.webp",
+  },
+  {
+    value: "Home Addition",
+    label: "Home Addition",
+    copy: "Add connected space that feels original.",
+    image: "/images/transformation-addition-wake-forest.webp",
+  },
+  {
+    value: "Cabinet Refacing",
+    label: "Cabinet Refacing",
+    copy: "Update doors, hardware, trim, and finish.",
+    image: "/images/transformation-cabinets-raleigh.webp",
+  },
+  {
+    value: "Countertops",
+    label: "Countertops",
+    copy: "Plan durable surfaces with a polished look.",
+    image: "/images/cedarline-hero-kitchen.webp",
+  },
+  {
+    value: "Flooring",
+    label: "Flooring",
+    copy: "Bring warmth and continuity through the home.",
+    image: "/images/transformation-addition-wake-forest.webp",
+  },
+];
+
+const sizeOptions = [
+  ["Small", "Focused updates, compact rooms, or single-surface improvements."],
+  ["Medium", "A fuller room remodel with several material and layout decisions."],
+  ["Large", "Whole-room, addition, or multi-area project planning."],
+];
+
+const finishOptions = [
+  ["Standard", "Durable materials, clean selections, and practical improvements."],
+  ["Premium", "Elevated finishes, upgraded details, and a more tailored feel."],
+  ["Luxury", "High-end materials, custom details, and broader project scope."],
+];
+
+const layoutOptions = [
+  "No layout change",
+  "Minor layout change",
+  "Major layout change",
+];
+
+const timelineOptions = [
+  "Flexible",
+  "1-3 months",
+  "As soon as possible",
+];
+---
+
+<section class="section bg-stone" id="calculator">
+  <div class="container grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+    <div>
+      <p class="eyebrow mb-4">Remodel planning tool</p>
+      <h2>Get a rough idea of your remodel investment.</h2>
+      <p class="mt-5 max-w-xl text-lg leading-8">
+        Answer a few guided questions and see a planning range for your project. No email required.
+      </p>
+
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        {
+          trustBadges.map((badge) => (
+            <article class="trust-card">
+              <span class="trust-icon" aria-hidden="true">
+                {
+                  badge.icon === "mail" && (
+                    <svg viewBox="0 0 24 24"><path d="M4 7h16v10H4V7Zm0 0 8 6 8-6" /></svg>
+                  )
+                }
+                {
+                  badge.icon === "home" && (
+                    <svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9H7v-7h10v7" /></svg>
+                  )
+                }
+                {
+                  badge.icon === "bulb" && (
+                    <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-.9.8-1.2 1.7-1.2 2H9.2c0-.3-.3-1.2-1.2-2Z" /></svg>
+                  )
+                }
+                {
+                  badge.icon === "dollar" && (
+                    <svg viewBox="0 0 24 24"><path d="M12 4v16M16 8.5C15.4 7.6 14.2 7 12.6 7h-1.1C9.6 7 8.4 8 8.4 9.4c0 1.5 1.2 2.2 3.6 2.6 2.4.4 3.6 1.1 3.6 2.6 0 1.4-1.2 2.4-3.1 2.4h-1.1c-1.6 0-2.8-.6-3.4-1.5" /></svg>
+                  )
+                }
+              </span>
+              <h3>{badge.title}</h3>
+              <p>{badge.copy}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="planner-card" data-planner>
+      <div class="planner-topline">
+        <p class="step-count" data-step-count>Step 1 of 4</p>
+        <div class="progress-track" aria-hidden="true">
+          <span data-progress-bar></span>
+        </div>
+        <p class="time-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6v-9Z" /></svg>
+          Takes 1-2 minutes
+        </p>
+      </div>
+
+      <div class="planner-body">
+        <div class="step-panel" data-step-panel="1">
+          <div class="question-heading">
+            <span class="question-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M6 10V5h12v5M4 10h16v10H4V10Zm4 3h3m2 0h3m-8 3h3m2 0h3" /></svg>
+            </span>
+            <div>
+              <p class="eyebrow">Question 1</p>
+              <h3 id="question-project">What are you planning?</h3>
+              <p>Choose the option that best describes your project.</p>
+            </div>
+          </div>
+
+          <div class="option-grid project-grid" role="group" aria-labelledby="question-project">
+            {
+              projectOptions.map((option) => (
+                <button class="option-card image-option" type="button" data-option="projectType" data-value={option.value} aria-pressed="false">
+                  <span class="checkmark" aria-hidden="true">✓</span>
+                  <img src={option.image} width="900" height="900" alt="" loading="lazy" />
+                  <strong>{option.label}</strong>
+                  <span>{option.copy}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="step-panel hidden" data-step-panel="2">
+          <div class="question-heading">
+            <span class="question-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 16h16M6 16V8h12v8M9 8V5h6v3" /></svg>
+            </span>
+            <div>
+              <p class="eyebrow">Question 2</p>
+              <h3 id="question-size">How large is the project?</h3>
+              <p>Pick the size that feels closest right now.</p>
+            </div>
+          </div>
+
+          <div class="option-grid three-grid" role="group" aria-labelledby="question-size">
+            {
+              sizeOptions.map(([label, copy]) => (
+                <button class="option-card text-option" type="button" data-option="projectSize" data-value={label} aria-pressed="false">
+                  <strong>{label}</strong>
+                  <span>{copy}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="step-panel hidden" data-step-panel="3">
+          <div class="question-heading">
+            <span class="question-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7L6.8 19l1-5.8-4.2-4.1 5.8-.8L12 3Z" /></svg>
+            </span>
+            <div>
+              <p class="eyebrow">Question 3</p>
+              <h3 id="question-finish">What finish level are you considering?</h3>
+              <p>Choose the level that best matches your goals.</p>
+            </div>
+          </div>
+
+          <div class="option-grid three-grid" role="group" aria-labelledby="question-finish">
+            {
+              finishOptions.map(([label, copy]) => (
+                <button class="option-card text-option" type="button" data-option="finishLevel" data-value={label} aria-pressed="false">
+                  <strong>{label}</strong>
+                  <span>{copy}</span>
+                </button>
+              ))
+            }
+          </div>
+        </div>
+
+        <div class="step-panel hidden" data-step-panel="4">
+          <div class="question-heading">
+            <span class="question-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
+            </span>
+            <div>
+              <p class="eyebrow">Question 4</p>
+              <h3 id="question-scope">Scope &amp; timing</h3>
+              <p>These choices help shape the planning range.</p>
+            </div>
+          </div>
+
+          <div class="scope-grid">
+            <div>
+              <h4 id="question-layout">Layout Changes</h4>
+              <div class="stack-options" role="group" aria-labelledby="question-layout">
+                {
+                  layoutOptions.map((label) => (
+                    <button class="option-card slim-option" type="button" data-option="layoutChanges" data-value={label} aria-pressed="false">
+                      {label}
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+
+            <div>
+              <h4 id="question-timeline">Timeline</h4>
+              <div class="stack-options" role="group" aria-labelledby="question-timeline">
+                {
+                  timelineOptions.map((label) => (
+                    <button class="option-card slim-option" type="button" data-option="timeline" data-value={label} aria-pressed="false">
+                      {label}
+                    </button>
+                  ))
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-panel hidden" data-result-panel aria-live="polite">
+          <p class="eyebrow">Estimated planning range</p>
+          <strong data-range-output>$25K-$45K</strong>
+          <p>
+            This is a rough planning range. Final pricing depends on materials, layout, project scope, and an in-home
+            consultation.
+          </p>
+          <div class="result-actions">
+            <a class="button button-primary" href="/contact">Plan My Remodel <span aria-hidden="true">-></span></a>
+            <button class="button button-secondary" type="button" data-start-over>Start Over</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="planner-footer">
+        <button class="back-button" type="button" data-back disabled>
+          <span aria-hidden="true">&lt;-</span> Back
+        </button>
+        <button class="button button-primary" type="button" data-next disabled>
+          Next <span aria-hidden="true">-></span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const planner = document.querySelector("[data-planner]");
+
+  if (planner) {
+    const state = {
+      step: 1,
+      projectType: "",
+      projectSize: "",
+      finishLevel: "",
+      layoutChanges: "",
+      timeline: "",
+      result: false,
+    };
+
+    const panels = planner.querySelectorAll("[data-step-panel]");
+    const resultPanel = planner.querySelector("[data-result-panel]");
+    const stepCount = planner.querySelector("[data-step-count]");
+    const progressBar = planner.querySelector("[data-progress-bar]");
+    const nextButton = planner.querySelector("[data-next]");
+    const backButton = planner.querySelector("[data-back]");
+    const rangeOutput = planner.querySelector("[data-range-output]");
+
+    const ranges = {
+      small: "$15K-$25K",
+      medium: "$25K-$45K",
+      large: "$45K-$60K+",
+    };
+
+    const requiredForStep = {
+      1: ["projectType"],
+      2: ["projectSize"],
+      3: ["finishLevel"],
+      4: ["layoutChanges", "timeline"],
+    };
+
+    const isStepComplete = () => requiredForStep[state.step].every((key) => Boolean(state[key]));
+
+    const calculateRange = () => {
+      let range = state.projectSize === "Large" ? "large" : state.projectSize === "Small" ? "small" : "medium";
+      if (state.finishLevel === "Luxury" || state.layoutChanges === "Major layout change") range = "large";
+      if (state.projectSize === "Small" && state.finishLevel === "Standard" && state.layoutChanges !== "Major layout change") {
+        range = "small";
+      }
+      return ranges[range];
+    };
+
+    const render = () => {
+      panels.forEach((panel) => {
+        panel.classList.toggle("hidden", state.result || Number(panel.getAttribute("data-step-panel")) !== state.step);
+      });
+
+      resultPanel?.classList.toggle("hidden", !state.result);
+      if (rangeOutput) rangeOutput.textContent = calculateRange();
+
+      if (stepCount) stepCount.textContent = state.result ? "Result" : `Step ${state.step} of 4`;
+      if (progressBar) progressBar.style.width = state.result ? "100%" : `${state.step * 25}%`;
+
+      if (nextButton) {
+        nextButton.disabled = state.result || !isStepComplete();
+        nextButton.innerHTML = state.step === 4 ? 'See Range <span aria-hidden="true">-&gt;</span>' : 'Next <span aria-hidden="true">-&gt;</span>';
+      }
+
+      if (backButton) backButton.disabled = state.result || state.step === 1;
+    };
+
+    planner.querySelectorAll("[data-option]").forEach((button) => {
+      button.addEventListener("click", () => {
+        const key = button.getAttribute("data-option");
+        const value = button.getAttribute("data-value");
+        if (!key || !value) return;
+
+        state[key] = value;
+
+        planner.querySelectorAll(`[data-option="${key}"]`).forEach((option) => {
+          const selected = option.getAttribute("data-value") === value;
+          option.classList.toggle("is-selected", selected);
+          option.setAttribute("aria-pressed", String(selected));
+        });
+
+        render();
+      });
+    });
+
+    nextButton?.addEventListener("click", () => {
+      if (!isStepComplete()) return;
+      if (state.step === 4) {
+        state.result = true;
+      } else {
+        state.step += 1;
+      }
+      render();
+    });
+
+    backButton?.addEventListener("click", () => {
+      if (state.step > 1) {
+        state.step -= 1;
+        render();
+      }
+    });
+
+    planner.querySelector("[data-start-over]")?.addEventListener("click", () => {
+      Object.assign(state, {
+        step: 1,
+        projectType: "",
+        projectSize: "",
+        finishLevel: "",
+        layoutChanges: "",
+        timeline: "",
+        result: false,
+      });
+      planner.querySelectorAll("[data-option]").forEach((option) => {
+        option.classList.remove("is-selected");
+        option.setAttribute("aria-pressed", "false");
+      });
+      render();
+    });
+
+    render();
+  }
+</script>
+
+<style>
+  .trust-card,
+  .planner-card {
+    border: 1px solid rgb(31 35 40 / 0.12);
+    background: rgb(255 255 255 / 0.46);
+  }
+
+  .trust-card {
+    display: grid;
+    gap: 0.8rem;
+    min-height: 12rem;
+    padding: 1.25rem;
+  }
+
+  .trust-card h3 {
+    color: var(--color-charcoal);
+    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
+  }
+
+  .trust-card p {
+    color: var(--color-secondary);
+  }
+
+  .trust-icon,
+  .question-icon {
+    display: inline-grid;
+    place-items: center;
+    border-radius: 999px;
+    background: rgb(176 138 74 / 0.12);
+    color: var(--color-brass);
+  }
+
+  .trust-icon {
+    height: 3.75rem;
+    width: 3.75rem;
+  }
+
+  .trust-icon svg,
+  .question-icon svg,
+  .time-note svg {
+    height: 1.65rem;
+    width: 1.65rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+
+  .planner-card {
+    overflow: hidden;
+    border-radius: 0.75rem;
+  }
+
+  .planner-topline,
+  .planner-footer {
+    display: grid;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .planner-topline {
+    border-bottom: 1px solid rgb(31 35 40 / 0.12);
+  }
+
+  @media (min-width: 768px) {
+    .planner-topline {
+      grid-template-columns: auto 1fr auto;
+      padding: 1.5rem 1.75rem;
+    }
+  }
+
+  .step-count,
+  .time-note {
+    color: var(--color-charcoal);
+    font-weight: 600;
+  }
+
+  .time-note {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .time-note svg {
+    height: 1.25rem;
+    width: 1.25rem;
+    color: var(--color-brass);
+  }
+
+  .progress-track {
+    height: 0.25rem;
+    overflow: hidden;
+    background: rgb(31 35 40 / 0.10);
+  }
+
+  .progress-track span {
+    display: block;
+    height: 100%;
+    width: 25%;
+    background: var(--color-walnut);
+    transition: width 180ms ease;
+  }
+
+  .planner-body {
+    padding: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .planner-body {
+      padding: 1.75rem;
+    }
+  }
+
+  .question-heading {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+    margin-bottom: 1.5rem;
+  }
+
+  .question-icon {
+    height: 4.25rem;
+    width: 4.25rem;
+  }
+
+  .question-heading h3 {
+    margin-top: 0.45rem;
+    color: var(--color-charcoal);
+    font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  }
+
+  .question-heading p:not(.eyebrow) {
+    margin-top: 0.4rem;
+    color: var(--color-secondary);
+  }
+
+  .option-grid {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .project-grid {
+    grid-template-columns: repeat(auto-fit, minmax(12.25rem, 1fr));
+  }
+
+  .three-grid {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+
+  .option-card {
+    position: relative;
+    border: 1px solid rgb(31 35 40 / 0.14);
+    background: rgb(255 255 255 / 0.62);
+    color: var(--color-charcoal);
+    text-align: left;
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease;
+  }
+
+  .option-card:hover,
+  .option-card:focus-visible,
+  .option-card.is-selected {
+    border-color: var(--color-walnut);
+    background: rgb(247 243 238 / 0.95);
+  }
+
+  .option-card.is-selected {
+    box-shadow: inset 0 0 0 1px var(--color-walnut);
+  }
+
+  .image-option {
+    display: grid;
+    gap: 0.85rem;
+    padding: 0.75rem 0.75rem 1rem;
+  }
+
+  .image-option img {
+    aspect-ratio: 4 / 3;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .image-option strong,
+  .text-option strong {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    line-height: 1.15;
+  }
+
+  .image-option span:not(.checkmark),
+  .text-option span {
+    color: var(--color-secondary);
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  .checkmark {
+    position: absolute;
+    left: 0.8rem;
+    top: 0.8rem;
+    display: none;
+    height: 1.9rem;
+    width: 1.9rem;
+    place-items: center;
+    border-radius: 999px;
+    background: var(--color-walnut);
+    color: var(--color-white);
+    font-weight: 700;
+  }
+
+  .is-selected .checkmark {
+    display: grid;
+  }
+
+  .text-option {
+    display: grid;
+    gap: 0.65rem;
+    min-height: 10rem;
+    padding: 1.25rem;
+  }
+
+  .scope-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (min-width: 768px) {
+    .scope-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .scope-grid h4 {
+    margin-bottom: 0.75rem;
+    color: var(--color-charcoal);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .stack-options {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .slim-option {
+    min-height: 3.5rem;
+    padding: 0.95rem 1rem;
+    font-weight: 700;
+  }
+
+  .result-panel {
+    display: grid;
+    gap: 1rem;
+    border: 1px solid rgb(176 138 74 / 0.38);
+    background: rgb(255 255 255 / 0.58);
+    padding: 1.5rem;
+  }
+
+  .result-panel strong {
+    color: var(--color-charcoal);
+    font-family: var(--font-heading);
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    line-height: 1;
+  }
+
+  .result-actions {
+    display: grid;
+    gap: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .result-actions {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .planner-footer {
+    border-top: 1px solid rgb(31 35 40 / 0.12);
+    grid-template-columns: 1fr auto;
+  }
+
+  .back-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    color: var(--color-charcoal);
+    font-weight: 700;
+  }
+
+  .back-button:disabled,
+  .planner-footer .button:disabled {
+    cursor: not-allowed;
+    opacity: 0.42;
+    transform: none;
+  }
+
+  .hidden {
+    display: none;
+  }
+</style>

@@ -1,0 +1,125 @@
+---
+const navigation = [
+  { label: "Kitchens", href: "/kitchen-remodeling" },
+  { label: "Bathrooms", href: "/bathroom-remodeling" },
+  { label: "Additions", href: "/home-additions" },
+  { label: "Financing", href: "/financing" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+---
+
+<header
+  class="site-header sticky top-0 z-40 border-b transition-colors duration-200"
+  data-site-header
+>
+  <div class="container flex min-h-20 items-center justify-between gap-6 lg:min-h-24">
+    <a class="brand-lockup flex items-center gap-3 font-heading text-xl font-bold tracking-normal" href="/" aria-label="Cedarline Kitchen & Home home">
+      <svg class="h-8 w-8 text-brass" viewBox="0 0 32 40" aria-hidden="true">
+        <path d="M16 2 7 16h6L4 30h9v8h6v-8h9l-9-14h6L16 2Z" fill="currentColor" />
+      </svg>
+      <span>Cedarline Kitchen &amp; Home</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 text-sm font-medium lg:flex" aria-label="Main navigation">
+      {
+        navigation.map((item) => (
+          <a class="nav-link transition-colors" href={item.href}>
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a class="header-cta hidden min-h-14 items-center border border-brass/70 px-7 text-sm font-bold transition-colors lg:inline-flex" href="/contact">
+      Plan My Remodel <span class="ml-5" aria-hidden="true">-></span>
+    </a>
+
+    <button
+      class="header-menu button button-secondary lg:hidden"
+      type="button"
+      aria-label="Open navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-navigation"
+      data-menu-toggle
+    >
+      Menu
+    </button>
+  </div>
+
+  <div class="hidden border-t border-brass/20 bg-charcoal/98 lg:hidden" id="mobile-navigation" data-mobile-menu>
+    <nav class="container grid gap-1 py-4 text-sm font-medium text-charcoal" aria-label="Mobile navigation">
+      {
+        navigation.map((item) => (
+          <a class="rounded-lg px-2 py-3 text-ivory transition-colors hover:bg-white/10" href={item.href}>
+            {item.label}
+          </a>
+        ))
+      }
+      <a class="button button-primary mt-2" href="/contact">Plan My Remodel</a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector("[data-site-header]");
+  const menuToggle = document.querySelector("[data-menu-toggle]");
+  const mobileMenu = document.querySelector("[data-mobile-menu]");
+
+  const updateHeader = () => {
+    header?.classList.toggle("is-scrolled", window.scrollY > 8);
+  };
+
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
+
+  menuToggle?.addEventListener("click", () => {
+    const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+    menuToggle.setAttribute("aria-expanded", String(!isOpen));
+    mobileMenu?.classList.toggle("hidden", isOpen);
+  });
+</script>
+
+<style>
+  .site-header {
+    border-bottom-color: rgb(176 138 74 / 0.24);
+    background: #13110e;
+    color: var(--color-ivory);
+  }
+
+  .brand-lockup,
+  .nav-link {
+    color: var(--color-ivory);
+  }
+
+  .nav-link:hover,
+  .header-cta:hover {
+    color: var(--color-brass);
+  }
+
+  .header-cta {
+    color: var(--color-ivory);
+  }
+
+  .header-menu {
+    color: var(--color-ivory);
+  }
+
+  .site-header.is-scrolled {
+    border-bottom-color: rgb(232 226 218 / 0.9);
+    background: rgb(247 243 238 / 0.86);
+    backdrop-filter: blur(14px);
+    color: var(--color-charcoal);
+  }
+
+  .site-header.is-scrolled .brand-lockup,
+  .site-header.is-scrolled .nav-link,
+  .site-header.is-scrolled .header-cta,
+  .site-header.is-scrolled .header-menu {
+    color: var(--color-charcoal);
+  }
+
+  .site-header.is-scrolled .header-cta {
+    border-color: var(--color-charcoal);
+  }
+</style>

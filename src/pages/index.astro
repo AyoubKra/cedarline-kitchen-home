@@ -1,11 +1,29 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import BlogPreview from "../components/sections/BlogPreview.astro";
+import CostCalculator from "../components/sections/CostCalculator.astro";
+import FamilyTrust from "../components/sections/FamilyTrust.astro";
+import FinalCTA from "../components/sections/FinalCTA.astro";
+import FinancingPreview from "../components/sections/FinancingPreview.astro";
+import HeroEditorial from "../components/sections/HeroEditorial.astro";
+import ProcessSteps from "../components/sections/ProcessSteps.astro";
+import ServiceAreasPreview from "../components/sections/ServiceAreasPreview.astro";
+import ServicesPreview from "../components/sections/ServicesPreview.astro";
+import TransformationGallery from "../components/sections/TransformationGallery.astro";
 ---
 
-<Layout title="Cedarline Kitchen & Home">
-  <div class="min-h-screen flex items-center justify-center">
-    <h1 class="text-5xl font-bold text-red-500">
-      Cedarline Kitchen & Home
-    </h1>
-  </div>
+<Layout
+  title="Cedarline Kitchen & Home | Triangle Kitchen & Home Remodeling"
+  description="Cedarline Kitchen & Home is a family-owned design-build remodeling concept for kitchens, bathrooms, additions, cabinets, countertops, and flooring across the Triangle."
+>
+  <HeroEditorial />
+  <CostCalculator />
+  <TransformationGallery />
+  <ServicesPreview />
+  <ProcessSteps />
+  <FinancingPreview />
+  <FamilyTrust />
+  <ServiceAreasPreview />
+  <BlogPreview />
+  <FinalCTA />
 </Layout>
