@@ -1,13 +1,252 @@
-<section class="section bg-charcoal text-white">
-  <div class="container grid gap-8 md:grid-cols-[1fr_auto] md:items-center">
-    <div class="max-w-3xl">
-      <p class="eyebrow mb-4">Financing</p>
-      <h2 class="text-white">Planning a larger remodel? Financing can help.</h2>
-      <p class="mt-5 text-lg leading-8 text-stone">
-        Cedarline helps homeowners think through project investment, timing, and financing options before making major
-        renovation decisions.
-      </p>
+---
+const planningCards = [
+  {
+    title: "Flexible project planning",
+    text: "Financing options that adapt to your timeline and priorities.",
+    icon: "calendar",
+  },
+  {
+    title: "Clear next steps",
+    text: "Simple, straightforward process from start to finish.",
+    icon: "clipboard",
+  },
+  {
+    title: "Helpful investment guidance",
+    text: "Make informed decisions with confidence and clarity.",
+    icon: "chart",
+  },
+];
+---
+
+<section class="section bg-ivory text-charcoal">
+  <div class="container">
+    <div class="financing-panel">
+      <div class="financing-main">
+        <div class="financing-copy">
+          <p class="eyebrow mb-4">Financing</p>
+          <h2>Planning a larger remodel? Financing can help.</h2>
+          <span class="cedar-separator mt-5" aria-hidden="true"></span>
+          <p>
+            Cedarline helps homeowners think through project investment, timing, and financing options before making
+            major renovation decisions.
+          </p>
+          <a class="button button-primary financing-cta" href="/financing">
+            Explore Financing
+            <span aria-hidden="true">-></span>
+          </a>
+        </div>
+
+        <div class="financing-image-frame">
+          <img
+            src="/images/cedarline-financing-couple-planning.png"
+            alt="A couple reviewing remodeling plans in a warm walnut kitchen"
+            width="1536"
+            height="1024"
+            loading="lazy"
+          />
+        </div>
+      </div>
+
+      <div class="financing-cards" aria-label="Financing planning benefits">
+        {
+          planningCards.map((card) => (
+            <article class="financing-card">
+              <div class="financing-icon" aria-hidden="true">
+                {card.icon === "calendar" && (
+                  <svg viewBox="0 0 48 48" role="img">
+                    <path d="M14 9v7M34 9v7M10 18h28M12 13h24a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" />
+                    <path d="M16 25h5M27 25h5M16 32h5M27 32h5" />
+                  </svg>
+                )}
+                {card.icon === "clipboard" && (
+                  <svg viewBox="0 0 48 48" role="img">
+                    <path d="M17 12h14M18 10h12l2 5H16l2-5ZM13 14h22a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z" />
+                    <path d="m17 29 5 5 10-12" />
+                  </svg>
+                )}
+                {card.icon === "chart" && (
+                  <svg viewBox="0 0 48 48" role="img">
+                    <path d="M9 40h31M14 34V23h7v11M24 34V16h7v18M34 34V10h7v24" />
+                    <path d="m12 20 9-8 8 4 11-11" />
+                  </svg>
+                )}
+              </div>
+              <div>
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
     </div>
-    <a class="button button-accent border-brass text-white hover:text-charcoal" href="/financing">Explore Financing</a>
   </div>
 </section>
+
+<style>
+  .financing-panel {
+    border: 1px solid var(--border-section);
+    background:
+      linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(247, 243, 238, 0.94)),
+      var(--color-ivory);
+    padding: clamp(1.25rem, 2.3vw, 2.75rem);
+  }
+
+  .financing-main {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+    gap: clamp(2rem, 4vw, 5rem);
+    align-items: center;
+  }
+
+  .financing-copy {
+    max-width: 34rem;
+    padding-block: clamp(1rem, 2vw, 2rem);
+  }
+
+  .financing-copy h2 {
+    max-width: 100%;
+  }
+
+  .financing-copy p:not(.eyebrow) {
+    margin-top: 1.5rem;
+    color: var(--color-charcoal);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  .financing-cta {
+    margin-top: clamp(2rem, 3vw, 3rem);
+    min-width: min(100%, 24rem);
+    justify-content: space-between;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    box-shadow: inset 0 0 0 1px rgba(247, 243, 238, 0.42);
+  }
+
+  .financing-image-frame {
+    position: relative;
+    overflow: hidden;
+    min-height: clamp(23rem, 39vw, 40rem);
+    border: 1px solid var(--border-section);
+    background: var(--color-stone);
+  }
+
+  .financing-image-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0.75rem auto auto 0.75rem;
+    width: 46%;
+    aspect-ratio: 1;
+    border-top: 1px solid var(--color-brass);
+    border-left: 1px solid var(--color-brass);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .financing-image-frame img {
+    width: 100%;
+    height: 100%;
+    min-height: inherit;
+    object-fit: cover;
+    display: block;
+  }
+
+  .financing-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 1.6vw, 1.35rem);
+    margin-top: clamp(1.25rem, 2vw, 1.8rem);
+  }
+
+  .financing-card {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: clamp(1rem, 1.8vw, 1.6rem);
+    align-items: center;
+    min-height: 9rem;
+    border: 1px solid var(--border-section);
+    background: rgba(247, 243, 238, 0.58);
+    padding: clamp(1.2rem, 2vw, 1.8rem);
+  }
+
+  .financing-icon {
+    display: grid;
+    place-items: center;
+    width: clamp(4.4rem, 6vw, 5.7rem);
+    aspect-ratio: 1;
+    border: 1px solid var(--color-brass);
+    color: var(--color-brass);
+  }
+
+  .financing-icon svg {
+    width: 58%;
+    height: 58%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+  }
+
+  .financing-card > div:last-child {
+    border-left: 1px solid var(--border-section);
+    padding-left: clamp(1rem, 1.8vw, 1.55rem);
+  }
+
+  .financing-card h3 {
+    color: var(--color-charcoal);
+  }
+
+  .financing-card p {
+    margin-top: 0.6rem;
+    color: var(--color-charcoal);
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 62rem) {
+    .financing-main {
+      grid-template-columns: 1fr;
+    }
+
+    .financing-copy {
+      max-width: 44rem;
+    }
+
+    .financing-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 42rem) {
+    .financing-panel {
+      padding: 1rem;
+    }
+    .financing-cta {
+      width: 100%;
+    }
+
+    .financing-image-frame {
+      min-height: 19rem;
+    }
+
+    .financing-cards {
+      margin-top: 1rem;
+    }
+
+    .financing-card {
+      grid-template-columns: 1fr;
+      min-height: 0;
+    }
+
+    .financing-card > div:last-child {
+      border-left: 0;
+      border-top: 1px solid var(--border-section);
+      padding-top: 1rem;
+      padding-left: 0;
+    }
+  }
+</style>

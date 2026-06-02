@@ -1,16 +1,228 @@
-<footer class="border-t border-stone bg-charcoal text-white">
-  <div class="container grid gap-8 py-10 md:grid-cols-[1.2fr_0.8fr] md:items-end">
-    <div class="grid gap-3">
-      <a class="font-heading text-xl font-bold" href="/">Cedarline Kitchen &amp; Home</a>
-      <p class="max-w-xl text-sm text-stone">
-        Premium kitchen and home remodeling concept for Triangle homeowners.
-      </p>
+---
+const serviceLinks = [
+  { label: "Kitchen Remodeling", href: "/kitchen-remodeling" },
+  { label: "Bathroom Remodeling", href: "/bathroom-remodeling" },
+  { label: "Home Additions", href: "/home-additions" },
+  { label: "Cabinet Refacing", href: "/cabinet-refacing" },
+  { label: "Custom Cabinets", href: "/custom-cabinets" },
+  { label: "Countertops", href: "/countertops" },
+];
+
+const companyLinks = [
+  { label: "Our Work", href: "/our-work" },
+  { label: "Financing", href: "/financing" },
+  { label: "Service Areas", href: "/service-areas" },
+  { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
+  { label: "Plan My Remodel", href: "/contact" },
+];
+
+const socialLinks = [
+  { label: "Instagram", href: "https://www.instagram.com/", icon: "instagram" },
+  { label: "Facebook", href: "https://www.facebook.com/", icon: "facebook" },
+  { label: "Pinterest", href: "https://www.pinterest.com/", icon: "pinterest" },
+];
+
+const legalLinks = [
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms of Use", href: "/terms-of-use" },
+  { label: "Accessibility", href: "/accessibility" },
+];
+---
+
+<footer class="cedar-footer border-t border-brass/20 bg-charcoal text-white">
+  <div class="container py-14 lg:py-18">
+    <div class="grid gap-10 lg:grid-cols-[1.1fr_0.8fr_0.8fr_1.1fr]">
+      <div class="footer-brand">
+        <a class="flex items-center gap-3 font-heading text-2xl font-bold text-ivory" href="/">
+          <svg class="h-9 w-9 text-brass" viewBox="0 0 32 40" aria-hidden="true">
+            <path d="M16 2 7 16h6L4 30h9v8h6v-8h9l-9-14h6L16 2Z" fill="currentColor" />
+          </svg>
+          Cedarline Kitchen &amp; Home
+        </a>
+        <p class="mt-5 max-w-sm text-sm leading-7 text-stone">
+          A premium family-owned design-build remodeling concept serving Triangle homeowners with warm kitchens,
+          thoughtful cabinetry, home additions, countertops, and clear project planning.
+        </p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          {
+            socialLinks.map((link) => (
+              <a class="social-link" href={link.href} target="_blank" rel="noreferrer" aria-label={link.label}>
+                {link.icon === "instagram" && (
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter">
+                    <rect x="5" y="5" width="14" height="14" />
+                    <circle cx="12" cy="12" r="3.2" />
+                    <path d="M16.8 7.2h.1" stroke-linecap="round" />
+                  </svg>
+                )}
+                {link.icon === "facebook" && (
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter">
+                    <path d="M14 8h2V5h-2c-3 0-4.5 1.8-4.5 4.5V12H7v3h2.5v4H13v-4h2.6l.4-3h-3V9.5c0-.9.4-1.5 1-1.5Z" />
+                  </svg>
+                )}
+                {link.icon === "pinterest" && (
+                  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="square" stroke-linejoin="miter">
+                    <path d="M12 4a7 7 0 0 0-2.3 13.6c.1-1 .4-2.5.7-3.6m0 0 .9-3.7c-.2-.5-.3-1-.3-1.6 0-1.5.9-2.6 2-2.6.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.5 2 1.6 2 2 0 3.4-2.5 3.4-5.4 0-2.2-1.5-3.9-4.3-3.9-3.1 0-5 2.3-5 4.8 0 .9.3 1.5.7 2" />
+                  </svg>
+                )}
+              </a>
+            ))
+          }
+        </div>
+      </div>
+
+      <nav aria-label="Footer service navigation">
+        <h2 class="footer-heading">Services</h2>
+        <ul class="footer-list">
+          {
+            serviceLinks.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <nav aria-label="Footer company navigation">
+        <h2 class="footer-heading">Explore</h2>
+        <ul class="footer-list">
+          {
+            companyLinks.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="footer-heading">Remodel Planning Notes</h2>
+        <p class="mt-4 text-sm leading-7 text-stone">
+          Get occasional planning ideas, cost guidance, and design-build reminders for Triangle remodeling projects.
+        </p>
+        <form class="mt-5 grid gap-3" aria-label="Email newsletter subscribe form">
+          <label class="sr-only" for="footer-email">Email address</label>
+          <input
+            id="footer-email"
+            type="email"
+            name="email"
+            placeholder="Email address"
+            class="footer-input"
+            autocomplete="email"
+          />
+          <button class="button button-primary justify-between" type="submit">
+            Subscribe <span aria-hidden="true">-></span>
+          </button>
+        </form>
+      </div>
     </div>
 
-    <nav class="flex flex-wrap gap-x-5 gap-y-3 text-sm font-medium md:justify-end" aria-label="Footer navigation">
-      <a class="text-stone transition-colors hover:text-white" href="/service-areas">Service Areas</a>
-      <a class="text-stone transition-colors hover:text-white" href="/blog">Blog</a>
-      <a class="text-stone transition-colors hover:text-white" href="/contact">Plan My Remodel</a>
-    </nav>
+    <div class="mt-12 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-stone md:flex-row md:items-center md:justify-between">
+      <p>Concept project - sample website by AK Digital House LLC.</p>
+      <nav class="legal-links" aria-label="Legal navigation">
+        {
+          legalLinks.map((link) => (
+            <a href={link.href}>{link.label}</a>
+          ))
+        }
+      </nav>
+    </div>
   </div>
 </footer>
+
+<style>
+  .footer-heading {
+    color: var(--color-brass);
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .footer-list {
+    display: grid;
+    gap: 0.8rem;
+    margin-top: 1rem;
+    color: var(--color-stone);
+    font-size: 0.95rem;
+  }
+
+  .footer-list a,
+  .social-link {
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
+  .footer-list a:hover,
+  .social-link:hover {
+    color: var(--color-white);
+  }
+
+  .social-link {
+    border: 1px solid rgb(176 138 74 / 0.45);
+    color: var(--color-stone);
+    display: grid;
+    height: 2.75rem;
+    width: 2.75rem;
+    place-items: center;
+  }
+
+  .social-link:hover {
+    border-color: var(--color-brass);
+  }
+
+  .social-link svg {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+    stroke-width: 1.7;
+  }
+
+  .legal-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0;
+  }
+
+  .legal-links a {
+    padding-inline: 0.75rem;
+  }
+
+  .legal-links a:first-child {
+    padding-left: 0;
+  }
+
+  .legal-links a + a {
+    border-left: 1px solid rgb(232 226 218 / 0.3);
+  }
+
+  .legal-links a:hover {
+    color: var(--color-white);
+  }
+
+  .footer-input {
+    min-height: 3.25rem;
+    border: 1px solid rgb(232 226 218 / 0.22);
+    background: rgb(255 255 255 / 0.04);
+    color: var(--color-white);
+    padding: 0.85rem 1rem;
+  }
+
+  .footer-input::placeholder {
+    color: rgb(232 226 218 / 0.68);
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+</style>

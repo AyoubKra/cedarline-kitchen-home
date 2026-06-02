@@ -1,90 +1,538 @@
 ---
-const transformations = [
+const categories = [
+  { label: "All Projects", value: "all" },
+  { label: "Kitchens", value: "kitchens" },
+  { label: "Bathrooms", value: "bathrooms" },
+  { label: "Cabinets", value: "cabinets" },
+  { label: "Additions", value: "additions" },
+];
+
+const projects = [
   {
+    category: "kitchens",
     type: "Kitchen Remodel",
     city: "Cary, NC",
-    image: "/images/transformation-kitchen-cary.webp",
-    alt: "Warm open kitchen remodel with new cabinets, counters, lighting, and flooring",
-    copy:
-      "A closed-off kitchen transformed into a warm, open gathering space with new cabinets, counters, lighting, and flooring.",
+    beforeImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_04_58 AM (1).png",
+    afterImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_04_59 AM (2).png",
+    copy: "From closed-off and dated to warm, open, and built for gatherings.",
   },
   {
-    type: "Cabinet Refacing",
+    category: "kitchens",
+    type: "Kitchen Remodel",
     city: "Raleigh, NC",
-    image: "/images/transformation-cabinets-raleigh.webp",
-    alt: "Refaced kitchen cabinets with brass hardware and warm countertop details",
-    copy:
-      "Existing cabinet boxes refreshed with new doors, hardware, color, and trim details for a cleaner high-end look.",
+    beforeImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_12_48 AM (1).png",
+    afterImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_12_48 AM (2).png",
+    copy: "Walnut cabinetry, brass details, and better flow for everyday family life.",
   },
   {
+    category: "kitchens",
+    type: "Kitchen Remodel",
+    city: "Wake Forest, NC",
+    beforeImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_15_08 AM (1).png",
+    afterImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_15_08 AM (2).png",
+    copy: "A brighter cooking zone with improved storage, lighting, and sightlines.",
+  },
+  {
+    category: "bathrooms",
     type: "Bathroom Remodel",
     city: "Apex, NC",
-    image: "/images/transformation-bath-apex.webp",
-    alt: "Bright bathroom remodel with walnut vanity, soft tile, and brass fixtures",
-    copy: "A dated bathroom upgraded with brighter finishes, better storage, and a more comfortable layout.",
+    beforeImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_05_00 AM (3).png",
+    afterImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_05_00 AM (4).png",
+    copy: "Outdated layout transformed into a timeless, comfortable retreat.",
   },
   {
+    category: "bathrooms",
+    type: "Bathroom Remodel",
+    city: "Durham, NC",
+    beforeImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_12_48 AM (3).png",
+    afterImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_12_48 AM (4).png",
+    copy: "Better storage, brighter finishes, and a calmer morning routine.",
+  },
+  {
+    category: "bathrooms",
+    type: "Bathroom Remodel",
+    city: "Chapel Hill, NC",
+    beforeImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_15_08 AM (3).png",
+    afterImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_15_09 AM (4).png",
+    copy: "A practical bath refreshed with warm wood, stone, and brass details.",
+  },
+  {
+    category: "cabinets",
+    type: "Cabinet Refacing",
+    city: "Raleigh, NC",
+    beforeImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_05_00 AM (5).png",
+    afterImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_05_00 AM (6).png",
+    copy: "A fresh new look with refaced cabinets and thoughtful details.",
+  },
+  {
+    category: "cabinets",
+    type: "Cabinet Refacing",
+    city: "Morrisville, NC",
+    beforeImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_12_49 AM (5).png",
+    afterImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_12_49 AM (6).png",
+    copy: "Existing cabinet boxes upgraded with cleaner doors, trim, and hardware.",
+  },
+  {
+    category: "cabinets",
+    type: "Cabinet Refacing",
+    city: "Garner, NC",
+    beforeImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_15_09 AM (5).png",
+    afterImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_15_09 AM (6).png",
+    copy: "A refined cabinet refresh that keeps the footprint and upgrades the feel.",
+  },
+  {
+    category: "additions",
     type: "Home Addition",
     city: "Wake Forest, NC",
-    image: "/images/transformation-addition-wake-forest.webp",
-    alt: "Warm home addition living space with wood floors and large windows",
-    copy: "Extra living space designed to feel connected to the original home, not added as an afterthought.",
+    beforeImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_05_00 AM (7).png",
+    afterImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_05_01 AM (8).png",
+    copy: "Extra living space designed to feel connected to the original home.",
+  },
+  {
+    category: "additions",
+    type: "Home Addition",
+    city: "Holly Springs, NC",
+    beforeImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_12_49 AM (7).png",
+    afterImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_12_49 AM (8).png",
+    copy: "A family room addition with natural light, warm finishes, and built-in storage.",
+  },
+  {
+    category: "additions",
+    type: "Home Addition",
+    city: "Fuquay-Varina, NC",
+    beforeImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_15_09 AM (7).png",
+    afterImage: "/images/before-after/ChatGPT Image May 31, 2026, 12_15_10 AM (8).png",
+    copy: "New square footage planned around gathering, comfort, and daily use.",
   },
 ];
+
+const initialProjects = [projects[0], projects[3], projects[6]];
 ---
 
-<section class="section bg-ivory" id="transformations">
+<section class="section transformations-section bg-ivory" id="transformations">
   <div class="container">
-    <div class="max-w-3xl">
-      <p class="eyebrow mb-4">Transformations</p>
-      <h2>See what thoughtful remodeling can change.</h2>
-      <p class="mt-5 text-lg leading-8">
-        Explore simple before-and-after style transformations across kitchens, bathrooms, cabinets, additions, and flooring.
+    <div class="section-head">
+      <p class="eyebrow mb-4">Project transformations</p>
+      <h2>See the difference thoughtful remodeling makes.</h2>
+      <span class="cedar-separator mt-5" aria-hidden="true"></span>
+      <p class="section-intro">
+        Explore real before &amp; after transformations across kitchens, bathrooms, cabinets, and additions - designed
+        for how you live.
       </p>
     </div>
 
-    <div class="mt-10 grid gap-6 md:grid-cols-2">
+    <div class="gallery-controls">
+      <div class="category-tabs" role="tablist" aria-label="Transformation categories">
+        {
+          categories.map((category, index) => (
+            <button
+              class:list={["category-tab", { "is-active": index === 0 }]}
+              type="button"
+              role="tab"
+              aria-selected={index === 0 ? "true" : "false"}
+              data-category-tab={category.value}
+            >
+              {category.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="transformation-grid" data-project-grid>
       {
-        transformations.map((item) => (
-          <article class="overflow-hidden rounded-lg border border-stone bg-white">
-            <div class="relative aspect-[5/3] overflow-hidden bg-stone">
-              <img src={item.image} width="900" height="900" alt={item.alt} class="h-full w-full object-cover" loading="lazy" />
-              <span class="absolute left-4 top-4 bg-ivory px-3 py-2 text-xs font-bold uppercase tracking-[0.12em] text-walnut" data-state-label>
-                After
-              </span>
-            </div>
-            <div class="grid gap-4 p-5 md:p-6">
-              <div>
-                <p class="eyebrow">{item.type}</p>
-                <h3 class="mt-2 text-2xl">{item.city}</h3>
+        initialProjects.map((project) => (
+          <article class="transformation-card" data-project-card>
+            <div class="comparison-frame" data-comparison-slider style="--split: 50%">
+              <div class="comparison-layer before-layer">
+                <img src={project.beforeImage} width="900" height="900" alt="" loading="lazy" />
+                <span>Before</span>
               </div>
-              <p class="leading-7">{item.copy}</p>
-              <button class="button button-secondary w-full sm:w-fit" type="button" data-transform-toggle>
-                View Before
-              </button>
+              <div class="comparison-layer after-layer">
+                <img src={project.afterImage} width="900" height="900" alt="" loading="lazy" />
+                <span>After</span>
+              </div>
+              <input
+                class="comparison-range"
+                type="range"
+                min="0"
+                max="100"
+                value="50"
+                aria-label={`${project.type} before and after comparison`}
+                data-comparison-range
+              />
+              <div class="comparison-divider" aria-hidden="true"></div>
+              <div class="comparison-handle" aria-hidden="true">
+                <span>&lt;</span>
+                <span>&gt;</span>
+              </div>
+            </div>
+            <div class="project-content">
+              <div class="project-meta">
+                <p class="eyebrow">{project.type}</p>
+                <span>{project.city}</span>
+              </div>
+              <p>{project.copy}</p>
             </div>
           </article>
         ))
       }
     </div>
+
+    <div class="gallery-footer">
+      <p>Designed for families.<br /><strong>Built to last.</strong></p>
+      <a class="button button-primary" href="/our-work">
+        Show Different Projects <span aria-hidden="true">-></span>
+      </a>
+    </div>
   </div>
 </section>
 
-<script>
-  document.querySelectorAll("[data-transform-toggle]").forEach((button) => {
+<script define:vars={{ projects }}>
+  const galleryProjects = projects;
+  const grid = document.querySelector("[data-project-grid]");
+  const categoryButtons = document.querySelectorAll("[data-category-tab]");
+
+  let activeCategory = "all";
+  let randomProjects = [];
+
+  const connectSliders = () => {
+    document.querySelectorAll("[data-comparison-slider]").forEach((slider) => {
+      const range = slider.querySelector("[data-comparison-range]");
+      if (!range) return;
+
+      const updateSplit = () => {
+        slider.style.setProperty("--split", `${range.value}%`);
+      };
+      const updateFromPointer = (event) => {
+        const rect = slider.getBoundingClientRect();
+        const percent = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+        range.value = String(Math.round(percent));
+        updateSplit();
+      };
+
+      range.addEventListener("input", updateSplit);
+      slider.addEventListener("pointermove", updateFromPointer);
+      updateSplit();
+    });
+  };
+
+  const randomAllProjects = () => {
+    const categories = [...new Set(galleryProjects.map((project) => project.category))];
+    return categories
+      .sort(() => Math.random() - 0.5)
+      .slice(0, 3)
+      .map((category) => {
+        const categoryProjects = galleryProjects.filter((project) => project.category === category);
+        return categoryProjects[Math.floor(Math.random() * categoryProjects.length)];
+      });
+  };
+
+  const filteredProjects = () => {
+    if (activeCategory === "all") {
+      if (!randomProjects.length) randomProjects = randomAllProjects();
+      return randomProjects;
+    }
+
+    return galleryProjects.filter((project) => project.category === activeCategory);
+  };
+
+  const renderProjects = () => {
+    if (!grid) return;
+
+    grid.innerHTML = filteredProjects().map((project) => `
+      <article class="transformation-card" data-project-card>
+        <div class="comparison-frame" data-comparison-slider style="--split: 50%">
+          <div class="comparison-layer before-layer">
+            <img src="${project.beforeImage}" width="900" height="900" alt="" loading="lazy" />
+            <span>Before</span>
+          </div>
+          <div class="comparison-layer after-layer">
+            <img src="${project.afterImage}" width="900" height="900" alt="${project.type} transformation in ${project.city}" loading="lazy" />
+            <span>After</span>
+          </div>
+          <input
+            class="comparison-range"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="${project.type} before and after comparison"
+            data-comparison-range
+          />
+          <div class="comparison-divider" aria-hidden="true"></div>
+          <div class="comparison-handle" aria-hidden="true">
+            <span>&lt;</span>
+            <span>&gt;</span>
+          </div>
+        </div>
+        <div class="project-content">
+          <div class="project-meta">
+            <p class="eyebrow">${project.type}</p>
+            <span>${project.city}</span>
+          </div>
+          <p>${project.copy}</p>
+        </div>
+      </article>
+    `).join("");
+
+    connectSliders();
+  };
+
+  categoryButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      const card = button.closest("article");
-      const label = card?.querySelector("[data-state-label]");
-      const showingBefore = button.textContent?.trim() === "View After";
-      button.textContent = showingBefore ? "View Before" : "View After";
-      if (label) label.textContent = showingBefore ? "After" : "Before";
-      card?.querySelector("img")?.classList.toggle("before-state", !showingBefore);
+      activeCategory = button.getAttribute("data-category-tab") || "all";
+
+      categoryButtons.forEach((tab) => {
+        const isActive = tab === button;
+        tab.classList.toggle("is-active", isActive);
+        tab.setAttribute("aria-selected", String(isActive));
+      });
+
+      renderProjects();
     });
   });
+
+  renderProjects();
 </script>
 
-<style>
-  .before-state {
-    filter: saturate(0.55) contrast(0.92) brightness(0.86);
+<style is:global>
+  .transformations-section {
+    background:
+      radial-gradient(circle at 88% 18%, rgb(176 138 74 / 0.11), transparent 25rem),
+      var(--color-ivory);
+  }
+
+  .section-head {
+    width: 100%;
+  }
+
+  .section-intro {
+    margin-top: 1.25rem;
+    width: 100%;
+    color: var(--color-charcoal);
+    font-size: 1rem;
+    line-height: 1.85;
+  }
+
+  .gallery-controls {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.4rem;
+  }
+
+  @media (min-width: 1024px) {
+    .gallery-controls {
+      grid-template-columns: 1fr auto;
+      align-items: center;
+    }
+  }
+
+  .category-tabs {
+    display: inline-flex;
+    gap: 0.5rem;
+    width: fit-content;
+    max-width: 100%;
+    overflow-x: auto;
+    background: transparent;
+  }
+
+  .category-tab {
+    min-height: 3.5rem;
+    flex: 0 0 auto;
+    border: 1px solid var(--border-section);
+    background: rgb(255 255 255 / 0.48);
+    color: var(--color-charcoal);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .category-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+  }
+
+  .category-tab.is-active {
+    background: var(--color-walnut);
+    color: var(--color-white);
+  }
+
+  .transformation-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  @media (min-width: 900px) {
+    .transformation-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .transformation-card {
+    overflow: hidden;
+    border: 1px solid var(--border-section);
+    background: rgb(255 255 255 / 0.58);
+  }
+
+  .comparison-frame {
+    position: relative;
+    aspect-ratio: 1.55 / 1;
+    overflow: hidden;
+    background: var(--color-stone);
+    touch-action: pan-y;
+  }
+
+  .comparison-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .comparison-layer img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .before-layer {
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    z-index: 2;
+  }
+
+  .before-layer img {
+    filter: sepia(0.28) saturate(0.68) contrast(0.92) brightness(0.86);
+  }
+
+  .after-layer {
+    z-index: 1;
+  }
+
+  .comparison-layer span {
+    position: absolute;
+    top: 0.9rem;
+    z-index: 4;
+    background: rgb(31 35 40 / 0.76);
+    color: var(--color-white);
+    padding: 0.45rem 0.65rem;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .before-layer span {
+    left: 0.9rem;
+  }
+
+  .after-layer span {
+    right: 0.9rem;
+  }
+
+  .comparison-range {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    width: 100%;
+    cursor: ew-resize;
+    opacity: 0;
+  }
+
+  .comparison-range:focus-visible + .comparison-divider {
+    outline: 2px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+
+  .comparison-divider {
+    position: absolute;
+    inset-block: 0;
+    left: var(--split);
+    z-index: 3;
+    width: 2px;
+    background: rgb(255 255 255 / 0.88);
+    transform: translateX(-50%);
+  }
+
+  .comparison-handle {
+    position: absolute;
+    left: var(--split);
+    top: 50%;
+    z-index: 3;
+    display: inline-flex;
+    height: 3.5rem;
+    width: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    background: var(--color-ivory);
+    color: var(--color-charcoal);
+    font-weight: 900;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .project-content {
+    display: grid;
+    gap: 1rem;
+    padding: 1.25rem;
+  }
+
+  .project-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .project-meta .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .project-meta > span {
+    color: var(--color-secondary);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .project-content > p {
+    color: var(--color-secondary);
+  }
+
+  .gallery-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .gallery-footer .button {
+    width: min(100%, 28rem);
+    justify-content: space-between;
+  }
+
+  .gallery-footer p {
+    color: var(--color-walnut);
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.5vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  @media (max-width: 640px) {
+    .project-meta {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+
+    .gallery-footer {
+      align-items: stretch;
+      flex-direction: column;
+    }
   }
 </style>
+

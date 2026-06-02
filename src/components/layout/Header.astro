@@ -1,10 +1,19 @@
 ---
-const navigation = [
+const serviceNavigation = [
   { label: "Kitchens", href: "/kitchen-remodeling" },
   { label: "Bathrooms", href: "/bathroom-remodeling" },
   { label: "Additions", href: "/home-additions" },
+  { label: "Refacing", href: "/cabinet-refacing" },
+  { label: "Cabinets", href: "/custom-cabinets" },
+  { label: "Countertops", href: "/countertops" },
+];
+
+const navigation = [
+  { label: "Our Work", href: "/our-work" },
   { label: "Financing", href: "/financing" },
+  { label: "Areas", href: "/service-areas" },
   { label: "About", href: "/about" },
+  { label: "Blog", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ];
 ---
@@ -21,7 +30,28 @@ const navigation = [
       <span>Cedarline Kitchen &amp; Home</span>
     </a>
 
-    <nav class="hidden items-center gap-8 text-sm font-medium lg:flex" aria-label="Main navigation">
+    <nav class="hidden items-center gap-4 font-medium xl:gap-6 lg:flex" aria-label="Main navigation">
+      <div class="services-dropdown" data-services-dropdown>
+        <button
+          class="nav-link services-trigger transition-colors"
+          type="button"
+          aria-expanded="false"
+          aria-controls="services-menu"
+          data-services-toggle
+        >
+          Services
+          <span aria-hidden="true">⌄</span>
+        </button>
+        <div class="services-menu" id="services-menu" data-services-menu>
+          {
+            serviceNavigation.map((item) => (
+              <a href={item.href}>
+                {item.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
       {
         navigation.map((item) => (
           <a class="nav-link transition-colors" href={item.href}>
@@ -43,20 +73,41 @@ const navigation = [
       aria-controls="mobile-navigation"
       data-menu-toggle
     >
-      Menu
+      <span class="menu-icon" aria-hidden="true"></span>
     </button>
   </div>
 
   <div class="hidden border-t border-brass/20 bg-charcoal/98 lg:hidden" id="mobile-navigation" data-mobile-menu>
     <nav class="container grid gap-1 py-4 text-sm font-medium text-charcoal" aria-label="Mobile navigation">
+      <div class="mobile-services">
+        <button
+          class="mobile-services-trigger"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-services-menu"
+          data-mobile-services-toggle
+        >
+          Services
+          <span aria-hidden="true">⌄</span>
+        </button>
+        <div class="mobile-services-menu hidden" id="mobile-services-menu" data-mobile-services-menu>
+          {
+            serviceNavigation.map((item) => (
+              <a class="px-4 py-2.5 text-ivory/86 transition-colors hover:bg-white/10" href={item.href}>
+                {item.label}
+              </a>
+            ))
+          }
+        </div>
+      </div>
       {
         navigation.map((item) => (
-          <a class="rounded-lg px-2 py-3 text-ivory transition-colors hover:bg-white/10" href={item.href}>
+          <a class="px-2 py-3 text-ivory transition-colors hover:bg-white/10" href={item.href}>
             {item.label}
           </a>
         ))
       }
-      <a class="button button-primary mt-2" href="/contact">Plan My Remodel</a>
+      <a class="button button-primary mt-2" href="/contact">Plan My Remodel <span aria-hidden="true">-></span></a>
     </nav>
   </div>
 </header>
@@ -65,9 +116,19 @@ const navigation = [
   const header = document.querySelector("[data-site-header]");
   const menuToggle = document.querySelector("[data-menu-toggle]");
   const mobileMenu = document.querySelector("[data-mobile-menu]");
+  const servicesDropdown = document.querySelector("[data-services-dropdown]");
+  const servicesToggle = document.querySelector("[data-services-toggle]");
+  const servicesMenu = document.querySelector("[data-services-menu]");
+  const mobileServicesToggle = document.querySelector("[data-mobile-services-toggle]");
+  const mobileServicesMenu = document.querySelector("[data-mobile-services-menu]");
 
   const updateHeader = () => {
     header?.classList.toggle("is-scrolled", window.scrollY > 8);
+  };
+
+  const setServicesOpen = (isOpen) => {
+    servicesToggle?.setAttribute("aria-expanded", String(isOpen));
+    servicesDropdown?.classList.toggle("is-open", isOpen);
   };
 
   updateHeader();
@@ -77,6 +138,31 @@ const navigation = [
     const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
     menuToggle.setAttribute("aria-expanded", String(!isOpen));
     mobileMenu?.classList.toggle("hidden", isOpen);
+  });
+
+  servicesToggle?.addEventListener("click", () => {
+    const isOpen = servicesToggle.getAttribute("aria-expanded") === "true";
+    setServicesOpen(!isOpen);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Node)) return;
+    if (!servicesDropdown?.contains(event.target)) {
+      setServicesOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      setServicesOpen(false);
+      servicesToggle?.focus();
+    }
+  });
+
+  mobileServicesToggle?.addEventListener("click", () => {
+    const isOpen = mobileServicesToggle.getAttribute("aria-expanded") === "true";
+    mobileServicesToggle.setAttribute("aria-expanded", String(!isOpen));
+    mobileServicesMenu?.classList.toggle("hidden", isOpen);
   });
 </script>
 
@@ -92,8 +178,14 @@ const navigation = [
     color: var(--color-ivory);
   }
 
+  .nav-link,
+  .services-trigger {
+    font-size: 1rem;
+  }
+
   .nav-link:hover,
-  .header-cta:hover {
+  .header-cta:hover,
+  .services-trigger:hover {
     color: var(--color-brass);
   }
 
@@ -105,6 +197,125 @@ const navigation = [
     color: var(--color-ivory);
   }
 
+  .menu-icon,
+  .menu-icon::before,
+  .menu-icon::after {
+    display: block;
+    width: 1.35rem;
+    height: 1px;
+    background: currentColor;
+    content: "";
+  }
+
+  .menu-icon {
+    position: relative;
+  }
+
+  .menu-icon::before,
+  .menu-icon::after {
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-icon::before {
+    top: -0.42rem;
+  }
+
+  .menu-icon::after {
+    top: 0.42rem;
+  }
+
+  .services-dropdown {
+    position: relative;
+  }
+
+  .services-trigger {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 0;
+    background: transparent;
+    color: var(--color-ivory);
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .services-trigger span,
+  .mobile-services-trigger span {
+    transform: translateY(-0.08em);
+    transition: transform 180ms ease;
+  }
+
+  .services-dropdown.is-open .services-trigger span,
+  .mobile-services-trigger[aria-expanded="true"] span {
+    transform: rotate(180deg) translateY(0.08em);
+  }
+
+  .services-menu {
+    position: absolute;
+    top: calc(100% + 1.15rem);
+    left: 50%;
+    z-index: 20;
+    display: grid;
+    min-width: 13.5rem;
+    padding: 0.55rem;
+    border: 1px solid rgb(176 138 74 / 0.36);
+    background: rgb(19 17 14 / 0.98);
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 0.35rem);
+    transition:
+      opacity 160ms ease,
+      transform 160ms ease,
+      visibility 160ms ease;
+  }
+
+  .services-dropdown.is-open .services-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
+
+  .services-menu a {
+    color: var(--color-ivory);
+    padding: 0.75rem 0.85rem;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+  }
+
+  .services-menu a:hover,
+  .services-menu a:focus-visible {
+    background: rgb(176 138 74 / 0.14);
+    color: var(--color-brass);
+  }
+
+  .mobile-services {
+    display: grid;
+    gap: 0.2rem;
+  }
+
+  .mobile-services-trigger {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    border: 0;
+    background: transparent;
+    color: var(--color-ivory);
+    padding: 0.75rem 0.5rem;
+    font: inherit;
+    text-align: left;
+  }
+
+  .mobile-services-menu {
+    display: grid;
+    gap: 0.1rem;
+    border-left: 1px solid rgb(176 138 74 / 0.42);
+    margin-left: 0.5rem;
+    padding-left: 0.4rem;
+  }
+
   .site-header.is-scrolled {
     border-bottom-color: rgb(232 226 218 / 0.9);
     background: rgb(247 243 238 / 0.86);
@@ -114,9 +325,25 @@ const navigation = [
 
   .site-header.is-scrolled .brand-lockup,
   .site-header.is-scrolled .nav-link,
+  .site-header.is-scrolled .services-trigger,
   .site-header.is-scrolled .header-cta,
   .site-header.is-scrolled .header-menu {
     color: var(--color-charcoal);
+  }
+
+  .site-header.is-scrolled .services-menu {
+    border-color: rgb(176 138 74 / 0.55);
+    background: rgb(247 243 238 / 0.98);
+  }
+
+  .site-header.is-scrolled .services-menu a {
+    color: var(--color-charcoal);
+  }
+
+  .site-header.is-scrolled .services-menu a:hover,
+  .site-header.is-scrolled .services-menu a:focus-visible {
+    background: rgb(107 78 61 / 0.1);
+    color: var(--color-walnut);
   }
 
   .site-header.is-scrolled .header-cta {

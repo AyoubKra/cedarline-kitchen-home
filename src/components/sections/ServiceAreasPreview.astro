@@ -18,6 +18,7 @@ const cities = [
     <div>
       <p class="eyebrow mb-4">Service areas</p>
       <h2>Serving homeowners across the Triangle.</h2>
+      <span class="cedar-separator mt-5" aria-hidden="true"></span>
       <p class="mt-5 text-lg leading-8">
         From older Raleigh homes to newer builds in Apex, Cary, and Wake Forest, Cedarline helps Triangle homeowners
         create spaces that fit the way they live.
@@ -27,7 +28,7 @@ const cities = [
     <div class="grid gap-3 sm:grid-cols-2">
       {
         cities.map((city) => (
-          <div class="rounded-lg border border-charcoal/10 bg-ivory px-4 py-4 font-heading font-semibold text-charcoal">
+          <div class="border bg-ivory px-4 py-4 font-heading font-semibold text-charcoal">
             {city}
           </div>
         ))

@@ -9,11 +9,7 @@
 
 ## 1. Project Goal
 
-Build a fast, premium, conversion-focused demo website for **Cedarline Kitchen & Home**, a fictional family-owned design-build remodeling company serving the Triangle area of North Carolina.
-
-The website must impress remodeler business owners first.
-
-It should feel like a premium remodeling company website, not a basic contractor template.
+Build a fast, premium, conversion-focused demo website for **Cedarline Kitchen & Home**, a fictional family-owned design-build remodeling company serving the Triangle area of North Carolina. 
 
 ---
 
@@ -78,7 +74,6 @@ Use only the approved Cedarline colors.
 - Use Muted Brass only for small premium details.
 - Use Soft Stone for cards and section contrast.
 - Do not introduce unrelated colors.
-- Do not use gradients unless extremely subtle.
 - Do not overuse dark sections.
 
 ---
@@ -109,7 +104,6 @@ Weights:
 - Body copy should feel friendly and readable.
 - Avoid decorative fonts.
 - Avoid script fonts.
-- Avoid fonts that make the site feel like Oakline Bath.
 
 ---
 
@@ -157,7 +151,6 @@ Avoid:
 
 Build the site with these pages:
 
-```txt
 /
  /kitchen-remodeling
  /bathroom-remodeling
@@ -175,7 +168,6 @@ Build the site with these pages:
 
 Optional later:
 
-```txt
 /blog/[slug]
 
 ---
@@ -352,7 +344,7 @@ Each card may include:
 
 ---
 
-## 12. Service Page Rules
+## 12.Service Page Rules
 
 Each service gets its own page.
 

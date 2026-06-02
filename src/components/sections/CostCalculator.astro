@@ -45,6 +45,12 @@ const projectOptions = [
     value: "Cabinet Refacing",
     label: "Cabinet Refacing",
     copy: "Update doors, hardware, trim, and finish.",
+    image: "/images/before-after/ChatGPT%20Image%20May%2031,%202026,%2012_12_49%20AM%20(6).png",
+  },
+  {
+    value: "Cabinets",
+    label: "Cabinets",
+    copy: "Plan built-in storage and tailored cabinet details.",
     image: "/images/transformation-cabinets-raleigh.webp",
   },
   {
@@ -52,12 +58,6 @@ const projectOptions = [
     label: "Countertops",
     copy: "Plan durable surfaces with a polished look.",
     image: "/images/cedarline-hero-kitchen.webp",
-  },
-  {
-    value: "Flooring",
-    label: "Flooring",
-    copy: "Bring warmth and continuity through the home.",
-    image: "/images/transformation-addition-wake-forest.webp",
   },
 ];
 
@@ -91,6 +91,7 @@ const timelineOptions = [
     <div>
       <p class="eyebrow mb-4">Remodel planning tool</p>
       <h2>Get a rough idea of your remodel investment.</h2>
+      <span class="cedar-separator mt-5" aria-hidden="true"></span>
       <p class="mt-5 max-w-xl text-lg leading-8">
         Answer a few guided questions and see a planning range for your project. No email required.
       </p>
@@ -266,7 +267,7 @@ const timelineOptions = [
           </p>
           <div class="result-actions">
             <a class="button button-primary" href="/contact">Plan My Remodel <span aria-hidden="true">-></span></a>
-            <button class="button button-secondary" type="button" data-start-over>Start Over</button>
+            <button class="button button-secondary" type="button" data-start-over>Start Over <span aria-hidden="true">-></span></button>
           </div>
         </div>
       </div>
@@ -407,7 +408,7 @@ const timelineOptions = [
 <style>
   .trust-card,
   .planner-card {
-    border: 1px solid rgb(31 35 40 / 0.12);
+    border: 1px solid var(--border-section);
     background: rgb(255 255 255 / 0.46);
   }
 
@@ -420,7 +421,6 @@ const timelineOptions = [
 
   .trust-card h3 {
     color: var(--color-charcoal);
-    font-size: clamp(1.25rem, 1.8vw, 1.55rem);
   }
 
   .trust-card p {
@@ -431,7 +431,6 @@ const timelineOptions = [
   .question-icon {
     display: inline-grid;
     place-items: center;
-    border-radius: 999px;
     background: rgb(176 138 74 / 0.12);
     color: var(--color-brass);
   }
@@ -448,14 +447,13 @@ const timelineOptions = [
     width: 1.65rem;
     fill: none;
     stroke: currentColor;
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
     stroke-width: 1.8;
   }
 
   .planner-card {
     overflow: hidden;
-    border-radius: 0.75rem;
   }
 
   .planner-topline,
@@ -558,7 +556,7 @@ const timelineOptions = [
 
   .option-card {
     position: relative;
-    border: 1px solid rgb(31 35 40 / 0.14);
+    border: 1px solid var(--border-section);
     background: rgb(255 255 255 / 0.62);
     color: var(--color-charcoal);
     text-align: left;
@@ -613,7 +611,6 @@ const timelineOptions = [
     height: 1.9rem;
     width: 1.9rem;
     place-items: center;
-    border-radius: 999px;
     background: var(--color-walnut);
     color: var(--color-white);
     font-weight: 700;
@@ -665,7 +662,7 @@ const timelineOptions = [
   .result-panel {
     display: grid;
     gap: 1rem;
-    border: 1px solid rgb(176 138 74 / 0.38);
+    border: 1px solid var(--border-section);
     background: rgb(255 255 255 / 0.58);
     padding: 1.5rem;
   }

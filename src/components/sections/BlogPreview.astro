@@ -11,12 +11,13 @@ const posts = [
     <div class="max-w-3xl">
       <p class="eyebrow mb-4">Planning guidance</p>
       <h2>Remodeling guidance before you start.</h2>
+      <span class="cedar-separator mt-5" aria-hidden="true"></span>
     </div>
 
     <div class="mt-10 grid gap-5 md:grid-cols-3">
       {
         posts.map((post) => (
-          <article class="rounded-lg border border-stone bg-white p-5">
+          <article class="border bg-white p-5">
             <p class="eyebrow">Demo article</p>
             <h3 class="mt-4 text-xl leading-tight">{post}</h3>
           </article>
