@@ -21,9 +21,13 @@ const {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow" />
     <title>{title}</title>
     <link rel="icon" type="image/png" href="/images/favicon.png" />
     <link rel="apple-touch-icon" href="/images/favicon.png" />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/cormorant-garamond-600.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/sora-400.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/sora-600.woff2" crossorigin />
   </head>
   <body class="font-body">
     <ConceptBanner />
@@ -32,5 +36,101 @@ const {
       <slot />
     </main>
     <Footer />
+
+    <div class="concept-popup" id="concept-popup" role="status" aria-live="polite">
+      <p class="concept-popup-text">
+        <span class="concept-popup-label">Concept Project</span>
+        Sample website by <strong>AK Digital House LLC</strong>
+      </p>
+      <button class="concept-popup-close" id="concept-popup-close" aria-label="Dismiss notice" type="button">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <line x1="3" y1="3" x2="13" y2="13"/>
+          <line x1="13" y1="3" x2="3" y2="13"/>
+        </svg>
+      </button>
+    </div>
+
+    <script>
+      const popup = document.getElementById("concept-popup");
+      const closeBtn = document.getElementById("concept-popup-close");
+      if (sessionStorage.getItem("concept-dismissed")) {
+        popup?.remove();
+      }
+      closeBtn?.addEventListener("click", () => {
+        popup?.classList.add("concept-popup--out");
+        setTimeout(() => popup?.remove(), 300);
+        sessionStorage.setItem("concept-dismissed", "1");
+      });
+    </script>
+
+    <style>
+      .concept-popup {
+        position: fixed;
+        bottom: 1.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+        background: rgb(19 17 14 / 0.95);
+        border: 1px solid rgb(176 138 74 / 0.35);
+        backdrop-filter: blur(12px);
+        padding: 0.85rem 1.25rem 0.85rem 1.5rem;
+        border-radius: 0.375rem;
+        max-width: calc(100vw - 2rem);
+        box-shadow: 0 8px 32px rgb(0 0 0 / 0.45);
+        animation: popup-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+      }
+      .concept-popup--out {
+        animation: popup-out 0.3s ease forwards;
+      }
+      @keyframes popup-in {
+        from { opacity: 0; transform: translate(-50%, 1rem); }
+        to   { opacity: 1; transform: translate(-50%, 0); }
+      }
+      @keyframes popup-out {
+        to { opacity: 0; transform: translate(-50%, 1rem); }
+      }
+      .concept-popup-text {
+        color: rgb(232 226 218 / 0.82);
+        font-size: 0.875rem;
+        line-height: 1.5;
+        white-space: nowrap;
+      }
+      .concept-popup-label {
+        display: inline-block;
+        margin-right: 0.6rem;
+        padding: 0.15em 0.6em;
+        background: rgb(176 138 74 / 0.18);
+        border: 1px solid rgb(176 138 74 / 0.35);
+        color: rgb(176 138 74);
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        border-radius: 2px;
+        vertical-align: middle;
+      }
+      .concept-popup-close {
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        border: 0;
+        background: transparent;
+        color: rgb(232 226 218 / 0.5);
+        cursor: pointer;
+        border-radius: 2px;
+        transition: color 150ms ease;
+      }
+      .concept-popup-close:hover { color: rgb(232 226 218); }
+      .concept-popup-close svg { width: 0.75rem; height: 0.75rem; }
+      @media (max-width: 480px) {
+        .concept-popup { bottom: 1rem; }
+        .concept-popup-text { white-space: normal; font-size: 0.8rem; }
+      }
+    </style>
   </body>
 </html>
