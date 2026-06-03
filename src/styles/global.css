@@ -9,25 +9,25 @@
   src: url("/fonts/cormorant-garamond-600.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Sora";
+  font-family: "Inter";
   font-style:  normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/sora-400.woff2") format("woff2");
+  src: url("/fonts/inter-400.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Sora";
+  font-family: "Inter";
   font-style:  normal;
   font-weight: 600;
   font-display: swap;
-  src: url("/fonts/sora-600.woff2") format("woff2");
+  src: url("/fonts/inter-600.woff2") format("woff2");
 }
 @font-face {
-  font-family: "Sora";
+  font-family: "Inter";
   font-style:  normal;
   font-weight: 700;
   font-display: swap;
-  src: url("/fonts/sora-700.woff2") format("woff2");
+  src: url("/fonts/inter-700.woff2") format("woff2");
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -51,7 +51,7 @@
 
   /* ── Typography ─────────────────────────────────────────── */
   --font-heading: "Cormorant Garamond",    ui-sans-serif, system-ui, sans-serif;
-  --font-body:    "Sora", ui-sans-serif, system-ui, sans-serif;
+  --font-body:    "Inter", ui-sans-serif, system-ui, sans-serif;
 
   /* ── Section Spacing ────────────────────────────────────── */
   --spacing-section-mobile:  3rem;
