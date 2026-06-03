@@ -127,8 +127,24 @@ const {
       }
       .concept-popup-close:hover { color: rgb(232 226 218); }
       .concept-popup-close svg { width: 0.75rem; height: 0.75rem; }
-      @media (max-width: 480px) {
-        .concept-popup { bottom: 1rem; }
+      @media (max-width: 640px) {
+        .concept-popup {
+          bottom: 0;
+          left: 0;
+          right: 0;
+          transform: none;
+          border-radius: 0;
+          border-left: 0;
+          border-right: 0;
+          border-bottom: 0;
+          max-width: 100%;
+        }
+        .concept-popup--out {
+          animation: popup-out-mobile 0.3s ease forwards;
+        }
+        @keyframes popup-out-mobile {
+          to { opacity: 0; transform: translateY(100%); }
+        }
         .concept-popup-text { white-space: normal; font-size: 0.8rem; }
       }
     </style>
