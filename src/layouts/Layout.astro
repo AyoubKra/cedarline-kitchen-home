@@ -1,9 +1,4 @@
 ---
-import "@fontsource/sora/600.css";
-import "@fontsource/sora/700.css";
-import "@fontsource/manrope/400.css";
-import "@fontsource/manrope/500.css";
-import "@fontsource/manrope/600.css";
 import "../styles/global.css";
 import ConceptBanner from "../components/common/ConceptBanner.astro";
 import Footer from "../components/layout/Footer.astro";
@@ -27,6 +22,8 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="icon" type="image/png" href="/images/favicon.png" />
+    <link rel="apple-touch-icon" href="/images/favicon.png" />
   </head>
   <body class="font-body">
     <ConceptBanner />

@@ -1,8 +1,479 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import CtaSection from "../components/CtaSection.astro";
+
+const posts = [
+  {
+    slug:     "5-signs-kitchen-remodel",
+    category: "Kitchen Remodeling",
+    title:    "5 Signs It's Time to Remodel Your Kitchen",
+    excerpt:  "Is your kitchen holding you back? Here are the telltale signs it's time for an upgrade — and how to start planning your remodel.",
+    date:     "May 12, 2026",
+    readTime: "6 min read",
+    image:    "/images/cedarline-hero-kitchen.webp",
+  },
+  {
+    slug:     "bathroom-renovation-planning-guide",
+    category: "Bathroom Remodeling",
+    title:    "The Complete Guide to Planning a Bathroom Renovation",
+    excerpt:  "From layout to tile selection, discover how to plan a bathroom remodel that's beautiful, functional, and built to last.",
+    date:     "May 5, 2026",
+    readTime: "8 min read",
+    image:    "/images/transformation-bath-apex.webp",
+  },
+  {
+    slug:     "home-addition-vs-moving",
+    category: "Home Additions",
+    title:    "Home Addition vs. Moving: What Makes More Financial Sense?",
+    excerpt:  "When your family needs more space, the choice between adding on and moving can feel overwhelming. Here's how to think through it.",
+    date:     "April 28, 2026",
+    readTime: "7 min read",
+    image:    "/images/transformation-addition-wake-forest.webp",
+  },
+  {
+    slug:     "cabinet-refacing-vs-replacement",
+    category: "Cabinet Refacing",
+    title:    "Cabinet Refacing vs. Replacement: Which Is Right for You?",
+    excerpt:  "Both options can transform your kitchen, but the right choice depends on your cabinets, budget, and goals. Here's how to decide.",
+    date:     "April 18, 2026",
+    readTime: "5 min read",
+    image:    "/images/transformation-cabinets-raleigh.webp",
+  },
+  {
+    slug:     "custom-cabinets-complete-guide",
+    category: "Custom Cabinets",
+    title:    "Custom Cabinets: Everything You Need to Know Before You Buy",
+    excerpt:  "Custom cabinetry is one of the biggest investments you'll make in your home. Here's what to know about materials, styles, and process.",
+    date:     "April 10, 2026",
+    readTime: "9 min read",
+    image:    "/images/before-after/ba-cabinets-raleigh-after.png",
+  },
+  {
+    slug:     "countertop-materials-compared",
+    category: "Countertops",
+    title:    "Quartz vs. Granite vs. Marble: Choosing the Right Countertop",
+    excerpt:  "Every surface material has its strengths and tradeoffs. Here's an honest breakdown to help you choose the right countertop for your home.",
+    date:     "March 31, 2026",
+    readTime: "7 min read",
+    image:    "/images/before-after/ba-kitchen-cary-after.png",
+  },
+  {
+    slug:     "hiring-remodeling-contractor-triangle",
+    category: "Homeowner Tips",
+    title:    "How to Hire a Remodeling Contractor in the Triangle (Without Getting Burned)",
+    excerpt:  "Finding the right contractor is the most important decision in any remodel. Here's what to ask, what to watch out for, and what matters most.",
+    date:     "March 20, 2026",
+    readTime: "8 min read",
+    image:    "/images/cedarline-family-trust.png",
+  },
+];
+
+const categories = ["All", "Kitchen Remodeling", "Bathroom Remodeling", "Home Additions", "Cabinet Refacing", "Custom Cabinets", "Countertops", "Homeowner Tips"];
 ---
 
 <Layout
   title="Blog | Cedarline Kitchen & Home"
-  description="Blog page for Cedarline Kitchen & Home."
-/>
+  description="Remodeling tips, design inspiration, and homeowner guides from the Cedarline Kitchen & Home team serving the Triangle."
+>
+
+  <!-- ─── Hero ─── -->
+  <section class="bl-hero">
+    <div class="container bl-hero-inner">
+      <p class="eyebrow mb-5">The Cedarline Blog</p>
+      <h1 class="bl-h1">Design ideas &amp; remodeling<br><span>advice for Triangle homeowners.</span></h1>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <p class="bl-hero-body mt-7">Guides, tips, and inspiration to help you plan your next kitchen, bathroom, or home improvement project.</p>
+
+      <!-- Search bar -->
+      <div class="bl-search-wrap mt-10">
+        <label class="sr-only" for="blog-search">Search articles</label>
+        <div class="bl-search-inner">
+          <svg class="bl-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
+          </svg>
+          <input
+            id="blog-search"
+            type="search"
+            placeholder="Search articles…"
+            class="bl-search-input"
+            autocomplete="off"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Category filters ─── -->
+  <section class="bl-filters">
+    <div class="container">
+      <div class="bl-filter-row" role="tablist" aria-label="Filter by category">
+        {categories.map((cat, i) => (
+          <button
+            class:list={["bl-filter-btn", { "bl-filter-active": i === 0 }]}
+            type="button"
+            role="tab"
+            data-cat={cat === "All" ? "all" : cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Post grid ─── -->
+  <section class="bl-grid-section section">
+    <div class="container">
+
+      <div class="bl-grid" id="bl-grid">
+        {posts.map((post, i) => (
+          <article
+            class:list={["bl-card", { "bl-card-featured": i === 0 }]}
+            data-title={post.title.toLowerCase()}
+            data-category={post.category}
+          >
+            <a class="bl-card-link" href={`/blog/${post.slug}`} tabindex="-1" aria-hidden="true">
+              <div class="bl-card-img-wrap">
+                <img src={post.image} alt={post.title} loading={i < 3 ? "eager" : "lazy"} />
+                <span class="bl-card-category">{post.category}</span>
+              </div>
+            </a>
+            <div class="bl-card-body">
+              <div class="bl-card-meta">
+                <span>{post.date}</span>
+                <span class="bl-dot" aria-hidden="true">·</span>
+                <span>{post.readTime}</span>
+              </div>
+              <h2 class="bl-card-title">
+                <a href={`/blog/${post.slug}`}>{post.title}</a>
+              </h2>
+              <p class="bl-card-excerpt">{post.excerpt}</p>
+              <a class="bl-card-read" href={`/blog/${post.slug}`}>
+                Read Article <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- No results -->
+      <div class="bl-no-results" id="bl-no-results" style="display:none">
+        <p>No articles found matching your search. <button class="bl-no-results-reset" type="button">Clear search</button></p>
+      </div>
+
+      <!-- Pagination -->
+      <nav class="bl-pagination mt-14" aria-label="Blog pagination">
+        <button class="bl-page-btn bl-page-prev" type="button" disabled aria-label="Previous page">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M12.707 5.293a1 1 0 010 1.414L9.414 10l3.293 3.293a1 1 0 01-1.414 1.414l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        </button>
+        <button class="bl-page-btn bl-page-active" type="button" aria-current="page" aria-label="Page 1">1</button>
+        <button class="bl-page-btn" type="button" aria-label="Page 2" disabled>2</button>
+        <button class="bl-page-btn bl-page-next" type="button" disabled aria-label="Next page">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"/></svg>
+        </button>
+      </nav>
+
+    </div>
+  </section>
+
+  <CtaSection />
+
+</Layout>
+
+<script>
+  // ── Search ──
+  const input     = document.getElementById("blog-search") as HTMLInputElement;
+  const grid      = document.getElementById("bl-grid");
+  const noResults = document.getElementById("bl-no-results");
+  const reset     = document.querySelector(".bl-no-results-reset") as HTMLButtonElement | null;
+  const cards     = Array.from(document.querySelectorAll<HTMLElement>(".bl-card"));
+
+  function filterCards() {
+    const q   = input.value.toLowerCase().trim();
+    const cat = (document.querySelector<HTMLElement>(".bl-filter-active")?.dataset.cat ?? "all");
+    let visible = 0;
+    cards.forEach(card => {
+      const titleMatch    = card.dataset.title?.includes(q) ?? true;
+      const categoryMatch = cat === "all" || card.dataset.category === cat;
+      const show          = titleMatch && categoryMatch;
+      card.style.display  = show ? "" : "none";
+      if (show) visible++;
+    });
+    if (noResults) noResults.style.display = visible === 0 ? "block" : "none";
+  }
+
+  input?.addEventListener("input", filterCards);
+  reset?.addEventListener("click", () => { input.value = ""; filterCards(); });
+
+  // ── Category tabs ──
+  document.querySelectorAll<HTMLButtonElement>(".bl-filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".bl-filter-btn").forEach(b => b.classList.remove("bl-filter-active"));
+      btn.classList.add("bl-filter-active");
+      filterCards();
+    });
+  });
+</script>
+
+<style>
+  /* ── Hero ── */
+  .bl-hero {
+    background:
+      radial-gradient(ellipse at 0% 50%, rgb(176 138 74 / 0.12), transparent 50%),
+      var(--color-charcoal);
+    padding-block: 7rem 5rem;
+    color: var(--color-ivory);
+    overflow: hidden;
+  }
+
+  .bl-hero-inner { max-width: 56rem; }
+
+  .bl-h1 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2.25rem, 5vw, 4.25rem);
+    font-weight:    700;
+    line-height:    1.1;
+    letter-spacing: -0.025em;
+    color:          var(--color-ivory);
+    margin-top:     0.75rem;
+  }
+  .bl-h1 span { color: var(--color-brass); }
+
+  .bl-hero-body {
+    font-size:   1.0625rem;
+    line-height: 1.8;
+    color:       rgb(232 226 218 / 0.72);
+    max-width:   40rem;
+  }
+
+  .bl-search-wrap { max-width: 36rem; }
+
+  .bl-search-inner {
+    position:      relative;
+    display:       flex;
+    align-items:   center;
+  }
+
+  .bl-search-icon {
+    position:   absolute;
+    left:       1rem;
+    width:      1.125rem;
+    height:     1.125rem;
+    color:      rgb(232 226 218 / 0.5);
+    pointer-events: none;
+  }
+
+  .bl-search-input {
+    width:          100%;
+    background:     rgb(255 255 255 / 0.07);
+    border:         1px solid rgb(176 138 74 / 0.3);
+    border-radius:  0.375rem;
+    padding:        0.875rem 1rem 0.875rem 2.75rem;
+    font-family:    var(--font-body);
+    font-size:      0.9375rem;
+    color:          var(--color-ivory);
+    outline:        none;
+    transition:     border-color 0.2s, background 0.2s;
+  }
+  .bl-search-input::placeholder { color: rgb(232 226 218 / 0.4); }
+  .bl-search-input:focus {
+    border-color: rgb(176 138 74 / 0.7);
+    background:   rgb(255 255 255 / 0.1);
+  }
+
+  /* ── Category filters ── */
+  .bl-filters {
+    background:  var(--color-charcoal);
+    border-top:  1px solid rgb(255 255 255 / 0.06);
+    padding-block: 0;
+  }
+
+  .bl-filter-row {
+    display:    flex;
+    gap:        0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .bl-filter-row::-webkit-scrollbar { display: none; }
+
+  .bl-filter-btn {
+    white-space:    nowrap;
+    padding:        1rem 1.25rem;
+    font-family:    var(--font-body);
+    font-size:      0.8125rem;
+    font-weight:    500;
+    color:          rgb(232 226 218 / 0.55);
+    background:     transparent;
+    border:         none;
+    border-bottom:  2px solid transparent;
+    cursor:         pointer;
+    transition:     color 0.2s, border-color 0.2s;
+  }
+  .bl-filter-btn:hover { color: var(--color-ivory); }
+  .bl-filter-active {
+    color:        var(--color-ivory) !important;
+    border-bottom-color: var(--color-brass);
+  }
+
+  /* ── Grid ── */
+  .bl-grid-section { background: var(--color-ivory); }
+
+  .bl-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  @media (min-width: 640px)  { .bl-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .bl-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  /* First card spans full row (featured) */
+  @media (min-width: 1024px) {
+    .bl-card-featured { grid-column: 1 / -1; }
+    .bl-card-featured .bl-card-img-wrap { aspect-ratio: 21 / 9; }
+    .bl-card-featured .bl-card-body { padding: 2rem 2.5rem; }
+    .bl-card-featured .bl-card-title a { font-size: clamp(1.5rem, 2.5vw, 2.25rem); }
+    .bl-card-featured .bl-card-excerpt { max-width: 52rem; }
+  }
+
+  .bl-card {
+    background:    var(--color-ivory);
+    border-radius: 0.5rem;
+    overflow:      hidden;
+    border:        1px solid var(--border-section);
+    display:       flex;
+    flex-direction: column;
+    transition:    box-shadow 0.25s, transform 0.25s;
+  }
+  .bl-card:hover {
+    box-shadow: 0 8px 40px rgb(31 35 40 / 0.1);
+    transform:  translateY(-3px);
+  }
+
+  .bl-card-link { text-decoration: none; display: block; }
+
+  .bl-card-img-wrap {
+    position:    relative;
+    aspect-ratio: 16 / 10;
+    overflow:    hidden;
+  }
+  .bl-card-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    transition: transform 0.4s;
+  }
+  .bl-card:hover .bl-card-img-wrap img { transform: scale(1.04); }
+
+  .bl-card-category {
+    position:       absolute;
+    top:            0.875rem;
+    left:           0.875rem;
+    font-family:    var(--font-body);
+    font-size:      0.625rem;
+    font-weight:    600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color:          var(--color-ivory);
+    background:     var(--color-charcoal);
+    border-radius:  2rem;
+    padding:        0.25rem 0.625rem;
+  }
+
+  .bl-card-body {
+    padding:        1.5rem;
+    display:        flex;
+    flex-direction: column;
+    flex:           1;
+    gap:            0;
+  }
+
+  .bl-card-meta {
+    display:     flex;
+    align-items: center;
+    gap:         0.5rem;
+    font-size:   0.75rem;
+    color:       var(--color-secondary);
+    margin-bottom: 0.75rem;
+  }
+  .bl-dot { color: var(--color-brass); }
+
+  .bl-card-title {
+    font-family:  var(--font-heading);
+    font-size:    clamp(1.125rem, 2vw, 1.375rem);
+    font-weight:  700;
+    line-height:  1.25;
+    color:        var(--color-charcoal);
+    margin-bottom: 0.75rem;
+  }
+  .bl-card-title a {
+    text-decoration: none;
+    color:           inherit;
+    transition:      color 0.2s;
+  }
+  .bl-card-title a:hover { color: var(--color-brass); }
+
+  .bl-card-excerpt {
+    font-size:   0.9375rem;
+    line-height: 1.7;
+    color:       var(--color-secondary);
+    margin-bottom: 1.25rem;
+    flex: 1;
+  }
+
+  .bl-card-read {
+    font-size:      0.875rem;
+    font-weight:    600;
+    color:          var(--color-brass);
+    text-decoration: none;
+    display:        inline-flex;
+    align-items:    center;
+    gap:            0.375rem;
+    margin-top:     auto;
+    transition:     gap 0.2s;
+  }
+  .bl-card-read:hover { gap: 0.625rem; }
+
+  /* ── No results ── */
+  .bl-no-results {
+    text-align:  left;
+    padding:     3rem 0;
+    color:       var(--color-secondary);
+    font-size:   1rem;
+  }
+  .bl-no-results-reset {
+    background:  none;
+    border:      none;
+    color:       var(--color-brass);
+    cursor:      pointer;
+    text-decoration: underline;
+    font-size:   inherit;
+    padding:     0;
+  }
+
+  /* ── Pagination ── */
+  .bl-pagination {
+    display:     flex;
+    align-items: center;
+    gap:         0.5rem;
+  }
+
+  .bl-page-btn {
+    width:  2.5rem;
+    height: 2.5rem;
+    border: 1px solid var(--border-section);
+    border-radius: 0.375rem;
+    background: transparent;
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--color-charcoal);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+  }
+  .bl-page-btn:hover:not(:disabled) { border-color: var(--color-brass); color: var(--color-brass); }
+  .bl-page-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .bl-page-active {
+    background:    var(--color-charcoal);
+    border-color:  var(--color-charcoal);
+    color:         var(--color-ivory);
+  }
+</style>

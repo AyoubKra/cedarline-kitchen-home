@@ -1,971 +1,375 @@
-# Cedarline Kitchen & Home — Codex Development Rules
+# Cedarline Kitchen & Home — Codex Agent Rules
 
-**Document:** Codex Development Rules  
-**Project:** Cedarline Kitchen & Home  
-**Website Type:** Premium Kitchen + Home Remodeling Demo Website  
-**Stack:** Astro + Tailwind CSS + GitHub + Cloudflare Pages  
-
----
-
-## 1. Project Goal
-
-Build a fast, premium, conversion-focused demo website for **Cedarline Kitchen & Home**, a fictional family-owned design-build remodeling company serving the Triangle area of North Carolina. 
+**Project:** Cedarline Kitchen & Home — Premium Remodeling Demo Website
+**Stack:** Astro + Tailwind CSS v4 + GitHub + Cloudflare Pages
+**Built by:** AK Digital House LLC
 
 ---
 
-## 2. Core Brand Rules
+## 1. The Most Important Rules
 
-Follow the Cedarline Brand Guide.
-
-### Brand Name
-
-Cedarline Kitchen & Home
-
-### Brand Direction
-
-Warm Walnut Luxury
-
-### Brand Feeling
-
-- Premium
-- Warm
-- Family-owned
-- Friendly
-- Architectural
-- Design-build
-- Trustworthy
-- High-end but approachable
-
-### Avoid
-
-- Generic contractor design
-- Cheap handyman feeling
-- Tech startup look
-- Spa-like bathroom design
-- Overly rounded UI
-- Heavy shadows
-- Excessive animations
-- Bloated JavaScript
+1. **Change only what you are asked to change.** Nothing else.
+2. **Do not change fonts, colors, spacing, or shapes unless explicitly asked.**
+3. **Do not move code into components unless explicitly asked.**
+4. **Do not create new pages unless explicitly asked.**
+5. **Do not add libraries or packages unless explicitly approved.**
+6. **When a screenshot is provided, match it closely. See Section 9.**
+7. **After every task, run `npm run build` and confirm it passes.**
+8. **All new sections must visually match the approved components.**
 
 ---
 
-## 3. Approved Color Palette
+## 2. Typography — Locked
 
-Use only the approved Cedarline colors.
+### Heading Font: Cormorant Garamond
 
-### Colors
-
-```txt
-#1F2328  Charcoal
-#6B4E3D  Walnut Brown
-#B08A4A  Muted Brass
-#F7F3EE  Warm Ivory
-#E8E2DA  Soft Stone
-#6B7280  Secondary Text
-#8B8B8B  Muted Text
-#FFFFFF  White
+```css
+font-family: "Cormorant Garamond", ui-sans-serif, system-ui, sans-serif;
+font-weight: 600;
 ```
 
-### Usage Rules
+Used for: ALL headings — H1, H2, H3, H4 display usage.
+Exception: H4 used as sublabels (scope-grid, form field labels) uses Sora 800 uppercase.
 
-- Use Warm Ivory as the main page background.
-- Use Charcoal for headings and main text.
-- Use Walnut Brown for primary CTAs and key accents.
-- Use Muted Brass only for small premium details.
-- Use Soft Stone for cards and section contrast.
-- Do not introduce unrelated colors.
-- Do not overuse dark sections.
+### Body Font: Sora
 
----
-
-## 4. Typography Rules
-
-### Headings
-
-Use **Sora**.
-
-Weights:
-
-- 600
-- 700
-
-### Body
-
-Use **Manrope**.
-
-Weights:
-
-- 400
-- 500
-
-### Rules
-
-- Headings should feel architectural and premium.
-- Body copy should feel friendly and readable.
-- Avoid decorative fonts.
-- Avoid script fonts.
-
----
-
-## 5. Design Rules
-
-### Shape Language
-
-Use sharp, refined UI.
-
-Recommended:
-
-- Cards: `rounded-lg`
-- Buttons: `rounded-lg`
-- Inputs: `rounded-lg`
-- Image containers: `rounded-lg` or `rounded-xl`
-
-Avoid:
-
-- `rounded-full`
-- pill buttons
-- bubble cards
-- overly soft UI
-
-### Layout Style
-
-Use:
-
-- Editorial grids
-- Large imagery
-- Overlapping image moments
-- Sharp sections
-- Premium spacing
-- Strong visual hierarchy
-
-Avoid:
-
-- Repeating 3-column icon grids everywhere
-- Generic contractor template layouts
-- Overcrowded sections
-- Large walls of text
-
----
-
-## 6. Required Website Pages
-
-Build the site with these pages:
-
-/
- /kitchen-remodeling
- /bathroom-remodeling
- /home-additions
- /cabinet-refacing
- /custom-cabinets
- /countertops
- /flooring
- /financing
- /service-areas
- /about
- /blog
- /contact
+```css
+font-family: "Sora", ui-sans-serif, system-ui, sans-serif;
+font-weight: 400 / 500 / 600 / 700;
 ```
 
-Optional later:
+Used for: body text, navigation, buttons, labels, eyebrow, form fields, cards, small accents.
 
-/blog/[slug]
+### Google Fonts import — in global.css only
 
----
+```css
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap");
+```
 
-## 7. Homepage Required Sections
+### H3 has two roles — use the right one
 
-The homepage must include these sections in this order unless the user changes the plan:
+| Class | Size | Use |
+|---|---|---|
+| `.h3-title` | `clamp(1.55rem, 2.2vw, 2.2rem)` | Large card heading (service cards, question headings) |
+| `.h3-label` | `clamp(1rem, 1.6vw, 1.2rem)` | Small card label (trust cards, financing cards) |
 
-1. Concept project banner
-2. Transparent header
-3. Editorial hero
-4. Cost calculator
-5. Interactive transformation gallery
-6. Services preview
-7. Design-build process
-8. Financing preview
-9. Family-owned trust section
-10. Service area preview
-11. Blog preview
-12. Final CTA
-13. Footer
+Default global h3 = label size. Add `.h3-title` class when the h3 is a large card title.
 
-### Homepage CTA
+### H1 size
+```css
+font-size: clamp(2.35rem, 4.9vw, 5.05rem);
+line-height: 1.12;
+```
 
-Primary:
+### H2 size
+```css
+font-size: clamp(2rem, 3.5vw, 3rem);
+line-height: 1.2;
+```
 
-**Plan My Remodel**
+### H4 sublabel style (scope/form labels only)
+```css
+font-family: var(--font-body);
+font-size: 0.9rem;
+font-weight: 800;
+letter-spacing: 0.12em;
+text-transform: uppercase;
+```
 
-Secondary:
+### Typography Rules
 
-**View Transformations**
-
----
-
-## 8. Header Rules
-
-### Default Header
-
-- Transparent on homepage hero.
-- Logo and navigation appear over hero.
-- Must feel clean and premium.
-
-### Scrolled Header
-
-When scrolling:
-
-- Add semi-transparent Warm Ivory background.
-- Add subtle blur/glass effect.
-- Add thin bottom border.
-- Keep transition smooth.
-- Avoid heavy shadows.
-
-### Performance Rule
-
-Use minimal JavaScript for scroll state.
-
-Do not add large libraries just for header animation.
+- Do NOT use Cormorant Garamond. It was removed.
+- Do NOT use any other font.
+- Do NOT override typography with random Tailwind font classes.
+- Do NOT change font weights unless asked.
 
 ---
 
-## 9. Hero Rules
+## 3. Colors — Locked
 
-The homepage hero must use the approved style:
+| Name | Hex | Usage |
+|---|---|---|
+| Charcoal | `#1F2328` | Headings, main text, footer bg, dark section bg, nav |
+| Walnut Brown | `#6B4E3D` | Primary buttons, selected states, key accents |
+| Muted Brass | `#B08A4A` | Eyebrows, separators, icon boxes, small details |
+| Warm Ivory | `#F7F3EE` | Main page background, light sections |
+| Soft Stone | `#E8E2DA` | Card bg on light, image placeholders, section bg |
+| Secondary Text | `#6B7280` | Supporting body text, card descriptions |
+| Muted Text | `#8B8B8B` | Placeholder text, muted labels |
+| White | `#FFFFFF` | Button text on dark, footer text |
 
-**Editorial Hero**
+### Dark section footer bg
+```
+#13110e  (used as hero/services deep charcoal, slightly warmer than #1F2328)
+```
 
-It should include:
+### Color Rules
 
-- Large typography
-- Premium kitchen/home imagery
-- Overlapping image composition
-- Local Triangle positioning
-- Family-owned trust cue
-- Primary CTA
-- Secondary CTA
-
-Avoid:
-
-- Basic full-width background hero only
-- Same structure as Oakline Bath
-- Too much dark overlay
-- Too much text
-
----
-
-## 10. Cost Calculator Rules
-
-The calculator is a core feature.
-
-### Placement
-
-Homepage section #2, immediately after the hero.
-
-### Requirements
-
-- Free to use
-- No email gate
-- Shows rough range instantly
-- Simple and fast
-- Premium UI
-- Mobile-friendly
-
-### Suggested Inputs
-
-- Project type
-- Project size
-- Finish level
-- Cabinet option
-- Countertop option
-- Flooring option
-- Layout changes
-- Timeline
-
-### Output
-
-Show:
-
-- Rough investment range
-- Short explanation
-- Suggested next step
-- CTA: Plan My Remodel
-
-### Avoid
-
-- Complex math
-- Too many steps
-- Gated result
-- Lead trap behavior
-- Heavy JavaScript
+- Do NOT add any color not in this list.
+- Do NOT use blue, purple, green, red, or orange.
+- Warm Ivory is always the main page background.
+- Brass is a premium detail only — do not overuse.
 
 ---
 
-## 11. Transformation Gallery Rules
+## 4. Shapes — Locked
 
-Use the approved direction:
+**Everything is sharp. Zero border-radius everywhere.**
 
-**Interactive Transformation Gallery**
+The global `* { border-radius: 0 !important }` reset is intentional and must stay.
 
-### Do Not Use
+| Element | Radius |
+|---|---|
+| Buttons | 0 |
+| Cards | 0 |
+| Icon boxes | 0 |
+| Image containers | 0 |
+| Form inputs | 0 |
+| Dropdowns | 0 |
+| Panels | 0 |
 
-- Pinterest gallery
-- Masonry image dump
-- Dedicated project pages
-- Full case study pages
-- Complex modal system unless very lightweight
-
-### Card Requirements
-
-Each card may include:
-
-- Large visual
-- Before/after toggle or slider
-- Project type label
-- City
-- Short description
-- Optional investment range
-- Optional timeline
-
-### Categories
-
-- Kitchens
-- Bathrooms
-- Additions
-- Cabinets
-- Flooring
-
-### Rules
-
-- Keep it simple.
-- Keep it fast.
-- Make it premium.
-- Prioritize visual trust.
-- Do not overbuild.
+Do NOT add border-radius to any element.
+Do NOT soften corners.
+Do NOT use pill-shaped buttons.
 
 ---
 
-## 12.Service Page Rules
+## 5. Button System — Locked
 
-Each service gets its own page.
+All buttons use `.button` base class + one modifier. All buttons are sharp (no radius).
 
-### Services
+```
+.button base:
+  min-height: 3.35rem
+  padding: 0.95rem 1.65rem
+  font-family: Sora
+  font-size: 0.95rem
+  font-weight: 700
+  border: 1px solid transparent
+  transition: 180ms ease
+```
 
-- Kitchen Remodeling
-- Bathroom Remodeling
-- Home Additions
-- Cabinet Refacing
-- Custom Cabinets
-- Countertops
-- Flooring
+| Class | Context | Background | Border | Text | Hover |
+|---|---|---|---|---|---|
+| `.button-primary` | Any | Walnut `#6B4E3D` | Walnut | White | `#59402f` bg |
+| `.button-secondary` | Dark bg (hero, services) | Transparent | Brass 70% | Ivory | Brass 12% bg |
+| `.button-secondary.on-light` | Light bg (calculator, financing) | Transparent | Charcoal | Charcoal | Stone bg |
+| `.button-light` | Dark sections | Ivory | Ivory | Charcoal | Stone bg |
+| `.button-dark` | Light sections | Charcoal | Charcoal | White | Walnut bg |
 
-### Each Service Page Should Include
+### Button Rules
 
-1. Hero
-2. Service overview
-3. Visual proof / transformation section
-4. Common project types
-5. Simple process section
-6. FAQ
-7. CTA
-
-### Rules
-
-- Do not make all pages identical.
-- Reuse components, but vary layout rhythm.
-- Keep copy concise.
-- Use strong imagery.
-- Keep CTA consistent.
-
----
-
-## 13. Financing Page Rules
-
-The Financing page should feel educational and helpful.
-
-### Include
-
-- Hero
-- Why financing helps
-- Common financed projects
-- Simple steps
-- FAQ
-- CTA
-
-### Avoid
-
-- Fake lender claims
-- Guaranteed approval language
-- Aggressive payment messaging
-- Overpromising
+- Do NOT create one-off button styles.
+- Always use the `.button` base class.
+- On dark backgrounds: use `.button-secondary` (brass border, ivory text).
+- On light backgrounds: use `.button-secondary.on-light` (charcoal border, charcoal text).
+- Arrow `<span aria-hidden="true">-></span>` is consistent across the design.
 
 ---
 
-## 14. About Page Rules
+## 6. Icon Boxes — Locked
 
-The About page should make Cedarline feel real, family-owned, and trustworthy.
+All icon boxes are square, sharp, brass-colored.
 
-### Include
+| Class | Size | Border | Background | Icon size |
+|---|---|---|---|---|
+| `.icon-box-sm` | 3.75rem × 3.75rem | none | `rgb(176 138 74 / 0.12)` | 1.65rem |
+| `.icon-box-md` | 4.25rem × 4.25rem | none | `rgb(176 138 74 / 0.12)` | 1.65rem |
+| `.icon-box-lg` | 4.7rem × 4.7rem | `1px solid rgb(176 138 74 / 0.5)` | transparent | 3.2rem |
 
-- Family-owned story section
-- Craftsmanship values
-- Communication promise
-- Respect-for-the-home promise
-- Triangle local section
-- CTA
+All SVG icons inside icon boxes follow:
+```css
+fill: none;
+stroke: currentColor;
+stroke-linecap: square;
+stroke-linejoin: miter;
+stroke-width: 1.45–1.8;
+```
 
-### Avoid
 
-- Corporate awards
-- Long founder biography
-- Generic mission statement
-- Fake claims that sound too specific
-
----
-
-## 15. Service Areas Page Rules
-
-The Service Areas page should cover the Triangle area naturally.
-
-### Include Cities
-
-- Raleigh
-- Cary
-- Apex
-- Wake Forest
-- Holly Springs
-- Durham
-- Chapel Hill
-- Morrisville
-- Garner
-- Fuquay-Varina
-
-### Rules
-
-- Use a premium city grid or map-inspired layout.
-- Avoid keyword stuffing.
-- Keep it helpful and visual.
 
 ---
 
-## 16. Blog Rules
+## 7. Section Header Pattern — Locked
 
-The blog should be simple.
+Every section follows this exact structure:
 
-### Blog Page
+```astro
+<p class="eyebrow mb-4">Short label</p>
+<h2>Section heading text.</h2>
+<span class="cedar-separator mt-5" aria-hidden="true"></span>
+<p class="section-intro">One or two sentence description.</p>
+```
 
-Create a blog index page.
+### Eyebrow
+```css
+color: var(--color-brass);
+font-family: Sora;
+font-size: 0.72rem;
+font-weight: 500;
+letter-spacing: 0.26em;
+text-transform: uppercase;
+```
 
-### Blog Categories
-
-- Kitchen Remodeling
-- Remodeling Costs
-- Design Ideas
-- Financing
-- Triangle Homeowners
-
-### First Demo Blog Topics
-
-- Kitchen Remodeling Costs in Raleigh and the Triangle
-- Cabinet Refacing vs. Cabinet Replacement
-- How to Plan a Kitchen Remodel Without Surprises
-
-### Rules
-
-- Do not build an overly complex CMS.
-- Use simple local markdown/content structure if blog posts are added.
-- Keep blog fast and static.
+### Cedar separator
+Brass line (3.75rem) + rotated brass diamond (0.42rem).
+Always `mt-5` after h2.
 
 ---
 
-## 17. Contact Page Rules
+## 9. Screenshot Rule
 
-The contact page should be titled around the main CTA:
+When I provide a screenshot:
 
-**Plan My Remodel**
-
-### Form Fields
-
-- Name
-- Email
-- Phone
-- City
-- Project type
-- Budget range
-- Timeline
-- Message
-- Preferred contact method
-
-### Form Rules
-
-- Use clear labels.
-- Make it easy on mobile.
-- Avoid tiny inputs.
-- Avoid clutter.
-- Submit button should not say “Submit.”
-
-Recommended button text:
-
-**Send My Project Details**
+- Treat it as the visual source of truth.
+- Match: layout, spacing, typography hierarchy, card structure, image placement, colors, button style, section rhythm, and overall feeling.
+- Do NOT redesign from scratch unless I explicitly say "redesign" or "new concept."
+- Do NOT remove elements shown in the screenshot.
 
 ---
 
-## 18. Concept Project Banner
+## 10. Editing Rules
 
-Because this is a demo website, include a visible concept label.
+When I ask for an edit:
 
-Recommended text:
-
-**Concept project — sample website by AK Digital House LLC**
-
-### Rules
-
-- Must be visible.
-- Must be tasteful.
-- Do not hide it.
-- Do not make the demo look like fake client work.
+- Change **only** the section, element, or property I asked about.
+- Do NOT rebuild adjacent sections.
+- Do NOT change global styles.
+- Do NOT change Header or Footer unless I ask.
+- Do NOT change fonts, colors, or spacing unless I ask.
+- Do NOT add animations or hover effects unless I ask.
+- Do NOT refactor working code.
+- Preserve all classes and structure not related to the edit.
 
 ---
 
-## 19. Astro Project Structure
+## 11. File Structure — Locked
 
-Use a clean structure.
-
-Recommended:
-
-```txt
+```
 src/
-  assets/
   components/
-    common/
-    layout/
-    sections/
-    ui/
-  data/
-  layouts/
+    Header.astro          ← reusable
+    Footer.astro          ← reusable
+    Layout.astro          ← reusable
+    SEOHead.astro         ← reusable
+    ConceptBanner.astro   ← reusable
+    Button.astro          ← optional
+    ContactForm.astro     ← only if used on 2+ pages
   pages/
+    index.astro           ← ALL homepage sections inline
+    kitchen-remodeling.astro
+    bathroom-remodeling.astro
+    home-additions.astro
+    cabinet-refacing.astro
+    custom-cabinets.astro
+    countertops.astro
+    financing.astro
+    service-areas.astro
+    about.astro
+    blog.astro
+    contact.astro
   styles/
+    global.css
 public/
   images/
-  favicon/
+AGENTS.md
+BrandGuide.md
+astro.config.mjs
 ```
 
-### Component Organization
+### Section comments inside pages
 
-Use components for repeated sections.
+```astro
+<!-- ─── Hero ────────────────────────────────── -->
+<section>...</section>
 
-Recommended components:
+<!-- ─── Cost Calculator ──────────────────────── -->
+<section>...</section>
+```
 
-```txt
-ConceptBanner.astro
-Header.astro
-Footer.astro
-Button.astro
-SectionHeading.astro
-HeroEditorial.astro
-CostCalculator.astro
-TransformationGallery.astro
-ServiceCard.astro
-ProcessSteps.astro
-FinancingPreview.astro
-ServiceAreaGrid.astro
-FAQ.astro
-CTASection.astro
-ContactForm.astro
-BlogCard.astro
-SEOHead.astro
+- Do NOT split homepage sections into separate component files.
+- Do NOT create pages not in this list without asking.
+- Do NOT create project detail pages or case study pages.
+
+---
+
+## 13. JavaScript Rules
+
+Allowed only for:
+- Mobile menu toggle
+- Header scroll state (transparent → glass/blur)
+- Cost calculator logic
+- Before/after image slider
+- Simple form behavior
+
+Do NOT use:
+- React or any framework
+- GSAP, Framer Motion, or any animation library
+- Heavy slider libraries
+
+---
+
+## 14. Performance Rules
+
+- Astro static output
+- Tailwind CSS v4
+- WebP images required
+- `width` and `height` on all `<img>` tags
+- `loading="lazy"` on all below-fold images
+- `fetchpriority="high"` on hero image only
+- No unnecessary third-party scripts
+
+Target Lighthouse: Performance 95+, Accessibility 95+, Best Practices 95+, SEO 100
+
+---
+
+## 15. Accessibility Rules
+
+- One H1 per page
+- Descriptive `alt` text on images (empty `alt=""` for decorative)
+- `<label>` for every form field
+- Keyboard-accessible navigation, dropdowns, and sliders
+- Visible focus states (brass outline)
+- `aria-hidden="true"` on decorative elements
+
+---
+
+## 16. Content Rules
+
+This is a demo website. Do NOT invent:
+- Always include the concept banner:
+```
+Concept project — sample website by AK Digital House LLC
 ```
 
 ---
 
-## 20. Astro Rules
+## 17. Build Confirmation
 
-### General
-
-- Use Astro components for static sections.
-- Use minimal client-side JavaScript.
-- Do not add React unless absolutely necessary.
-- Do not add unnecessary UI libraries.
-- Keep pages static wherever possible.
-
-### Build
-
-The site must build successfully with:
+After every meaningful task:
 
 ```bash
 npm run build
 ```
 
-### Dev
-
-The site should run with:
-
-```bash
-npm run dev
+End every task with:
 ```
-
-### Cloudflare Pages
-
-Expected Cloudflare settings:
-
-```txt
-Framework preset: Astro
-Build command: npm run build
-Output directory: dist
+Files changed: [list]
+What changed: [description]
+Build: passed / failed
 ```
 
 ---
 
-## 21. Tailwind Rules
-
-Use Tailwind utility classes.
-
-### Rules
-
-- Keep classes readable.
-- Extract repeated patterns into components.
-- Do not create messy one-off styling everywhere.
-- Use consistent spacing.
-- Use mobile-first responsive classes.
-- Avoid arbitrary values unless needed.
-
-### Mobile First
-
-Design must work at:
-
-```txt
-375px minimum width
-430px
-Tablet
-Desktop
-Large desktop
-```
-
----
-
-## 22. SEO Rules
-
-Every page needs SEO metadata.
-
-### Required Per Page
-
-- Unique title
-- Meta description
-- Canonical URL
-- Open Graph title
-- Open Graph description
-- Open Graph image
-- robots: index, follow
-- One clear H1
-- Logical H2/H3 structure
-
-### SEO Component
-
-Create or use `SEOHead.astro`.
-
-### Canonical Base
-
-Use final subdomain later.
-
-Placeholder:
-
-```txt
-https://cedarline-demo.akdigitalhouse.com
-```
-
-Update before deployment if the subdomain changes.
-
----
-
-## 23. Schema Rules
-
-Add schema where relevant.
-
-Recommended schema:
-
-- LocalBusiness
-- HomeAndConstructionBusiness
-- Service
-- FAQPage
-- BlogPosting
-
-### Rules
-
-- Keep schema realistic.
-- Do not invent fake license numbers.
-- Do not invent fake reviews.
-- Do not add fake awards.
-- Do not make false claims.
-
----
-
-## 24. Image Rules
-
-Images must be optimized.
-
-### Requirements
-
-- Use WebP where possible.
-- Use explicit width and height.
-- Use useful alt text.
-- Lazy load below-fold images.
-- Avoid huge hero images.
-- Avoid uncompressed stock photos.
-- Use responsive images where possible.
-
-### Image Mix
-
-- 70% kitchens
-- 20% whole-home/additions/living spaces
-- 10% bathrooms
-
-### Avoid
-
-- Bathroom-heavy imagery
-- Cheap stock contractor imagery
-- Unrealistic AI-looking images
-- Dark, low-quality photos
-
----
-
-## 25. Performance Rules
-
-Performance is mandatory.
-
-### Target Lighthouse Scores
-
-```txt
-Performance: 95+
-Accessibility: 95+
-Best Practices: 95+
-SEO: 100
-```
-
-### Requirements
-
-- Minimal JavaScript
-- No unnecessary libraries
-- Static pages where possible
-- Optimized images
-- No heavy animation libraries
-- No background videos
-- No large unused CSS
-- No excessive third-party scripts
-
-### Allowed JavaScript
-
-Only for:
-
-- Mobile menu
-- Header scroll state
-- Cost calculator
-- Before/after toggle or slider
-- Form behavior if needed
-
----
-
-## 26. Accessibility Rules
-
-### Requirements
-
-- Semantic HTML
-- Proper heading order
-- Accessible mobile menu
-- Keyboard navigation
-- Visible focus states
-- Clear form labels
-- Alt text for meaningful images
-- Decorative images should have empty alt
-- Good color contrast
-- Buttons must have descriptive labels
-
----
-
-## 27. Content Rules
-
-The tone should be friendly, premium, and practical.
-
-### Voice
-
-- Clear
-- Warm
-- Helpful
-- Direct
-- Trustworthy
-
-### Avoid
-
-- Corporate jargon
-- Pushy sales copy
-- “Best in class”
-- “Industry-leading”
-- “Leverage”
-- “Game-changing”
-- “Results-driven”
-- Overpromising
-
-### Important
-
-This is a concept company.
-
-Do not invent:
-
-- Real awards
-- Real reviews
-- Real license numbers
-- Real client names
-- Real case studies
-
----
-
-## 28. Responsive Rules
-
-Every page must be checked on mobile.
-
-### Minimum
-
-The design must work at 375px width.
-
-### Rules
-
-- No horizontal scrolling.
-- Buttons must fit mobile.
-- Text must be readable.
-- Image layouts must stack cleanly.
-- Header/mobile menu must work.
-- Calculator must be usable on mobile.
-- Contact form must be easy to complete.
-
----
-
-## 29. Git Rules
-
-Use small commits.
-
-Recommended commit flow:
-
-```txt
-init astro project
-add global layout and styles
-add header footer concept banner
-add homepage hero
-add cost calculator
-add transformation gallery
-add service pages
-add financing about service areas contact
-add blog
-add seo and schema
-final responsive polish
-```
-
-Do not commit broken builds.
-
-Run build before major commits when possible.
-
----
-
-## 30. Codex Working Rules
-
-When using Codex:
-
-### Do
-
-- Work in small tasks.
-- Build one component or page at a time.
-- Reuse existing components.
-- Run the build after meaningful changes.
-- Fix errors before moving to the next feature.
-- Keep the design aligned with the Brand Guide.
-- Ask before adding libraries.
-- Ask before changing the sitemap.
-- Ask before changing the color palette.
-- Ask before changing the typography.
-
-### Do Not
-
-- Rebuild the whole site from scratch without permission.
-- Add React unless needed.
-- Add animation libraries without permission.
-- Add a CMS without permission.
-- Add project/case-study detail pages.
-- Add fake testimonials.
-- Add fake awards.
-- Add fake license numbers.
-- Use unrelated colors.
-- Make the site look like Oakline Bath.
-
----
-
-## 31. Recommended Build Order
-
-Follow this order:
-
-1. Initialize Astro + Tailwind project
-2. Add brand fonts and global styles
-3. Build layout
-4. Build concept banner
-5. Build header and footer
-6. Build homepage hero
-7. Build cost calculator
-8. Build transformation gallery
-9. Build service preview section
-10. Build design-build process section
-11. Build financing preview section
-12. Build family-owned section
-13. Build service areas preview
-14. Build blog preview
-15. Build final CTA
-16. Build dedicated service pages
-17. Build financing page
-18. Build about page
-19. Build service areas page
-20. Build blog page
-21. Build contact page
-22. Add SEO metadata
-23. Add schema
-24. Optimize images
-25. Responsive polish
-26. Run Lighthouse/PageSpeed
-27. Deploy to Cloudflare Pages
-
----
-
-## 32. Done Criteria
-
-The project is not done until:
-
-- Brand feels like Warm Walnut Luxury
-- Website does not look like Oakline Bath
-- Homepage has calculator as section #2
-- Header is transparent then glass/blur on scroll
-- Transformation Gallery is simple and premium
-- All required pages exist
-- Dedicated service pages exist
-- Financing page exists
-- Blog page exists
-- Contact form exists
-- Concept banner is visible
-- Mobile works at 375px
-- Build passes
-- Images are optimized
-- SEO metadata exists
-- Lighthouse target is realistic
-- GitHub repo is clean
-- Cloudflare deployment works
-
----
-
-## 33. Final Reminder
-
-This website should be premium, fast, and clear.
-
-Do not overcomplicate it.
-
-The purpose is to create a strong demo website that helps AK Digital House sell websites to remodeler business owners.
-
-Build quality matters.
-
-Speed matters.
-
-Clarity matters.
-
-Complexity does not.
+## 18. What Codex Must Never Do
+
+- Never change typography without being asked.
+- Never change brand colors without being asked.
+- Never add border-radius to any element.
+- Never remove the global `* { border-radius: 0 !important }` reset.
+- Never split homepage sections into separate component files.
+- Never create pages not in the approved list.
+- Never add libraries without approval.
+- Never redesign when only a small edit was requested.
+- Never ignore a provided screenshot.
+- Never use Cormorant Garamond — it was removed from this project.

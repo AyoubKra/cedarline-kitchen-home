@@ -1,8 +1,845 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import CtaSection from "../components/CtaSection.astro";
 ---
 
 <Layout
   title="About | Cedarline Kitchen & Home"
-  description="About page for Cedarline Kitchen & Home."
-/>
+  description="Cedarline Kitchen & Home is a family-owned design-build remodeling company serving Triangle homeowners with premium kitchens, bathrooms, and home additions."
+>
+
+  <!-- ─── Hero ─── -->
+  <section class="about-hero">
+
+    <!-- Left: text panel -->
+    <div class="about-hero-text-panel">
+      <div class="about-hero-text-inner">
+
+        <span class="about-estmark" aria-hidden="true">Est.</span>
+
+        <p class="eyebrow mb-5">Our story</p>
+        <h1 class="about-h1">
+          Built by a family.<br>
+          <span>Trusted by families.</span>
+        </h1>
+        <span class="cedar-separator mt-6" aria-hidden="true"></span>
+        <p class="about-hero-body mt-8">
+          Cedarline Kitchen &amp; Home was founded on a simple belief — that
+          homeowners deserve a remodeling partner who shows up with honesty,
+          craft, and genuine care for the space they live in every day.
+        </p>
+        <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+          <a class="button button-primary min-w-56 justify-between" href="/contact">
+            Work With Us <span aria-hidden="true">-></span>
+          </a>
+          <a class="button button-walnut min-w-56 justify-between" href="/our-work">
+            See Our Work <span aria-hidden="true">-></span>
+          </a>
+        </div>
+
+        <!-- Stat row -->
+        <div class="about-stats mt-14">
+          <div class="about-stat">
+            <span class="about-stat-num">12+</span>
+            <span class="about-stat-label">Years remodeling</span>
+          </div>
+          <div class="about-stat-divider" aria-hidden="true"></div>
+          <div class="about-stat">
+            <span class="about-stat-num">400+</span>
+            <span class="about-stat-label">Families served</span>
+          </div>
+          <div class="about-stat-divider" aria-hidden="true"></div>
+          <div class="about-stat">
+            <span class="about-stat-num">5</span>
+            <span class="about-stat-label">Triangle cities</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Right: single full-height image -->
+    <div class="about-hero-image-panel" aria-hidden="true">
+      <img
+        src="/images/cedarline-family-trust.png"
+        alt=""
+        class="about-hero-img"
+        fetchpriority="high"
+        decoding="async"
+      />
+      <!-- Brass corner accents -->
+      <span class="about-corner about-corner-tl" aria-hidden="true"></span>
+      <span class="about-corner about-corner-br" aria-hidden="true"></span>
+      <!-- Floating label -->
+      <div class="about-img-badge">
+        <span class="about-img-badge-dot" aria-hidden="true"></span>
+        Family-owned since day one
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ─── Our Story ─── -->
+  <section class="section story-section">
+    <div class="container story-layout">
+
+      <!-- Left: image -->
+      <div class="story-image-col">
+        <div class="story-img-frame">
+          <img
+            src="/images/ChatGPT Image Jun 2, 2026, 07_09_03 PM.png"
+            alt="The Cedarline family in a remodeled kitchen"
+            loading="lazy"
+            decoding="async"
+            class="story-img"
+          />
+          <!-- Offset brass border -->
+          <span class="story-img-border" aria-hidden="true"></span>
+          <!-- Brass diamond accent -->
+          <span class="story-img-diamond" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Right: content -->
+      <div class="story-content-col">
+        <p class="eyebrow mb-5">Our story</p>
+        <h2 class="story-h2">Built on family.<br>Focused on you.</h2>
+        <span class="cedar-separator mt-5" aria-hidden="true"></span>
+
+        <p class="story-body mt-7">
+          Cedarline was founded on a simple belief: remodeling should improve
+          the way your family lives — not disrupt it.
+        </p>
+        <p class="story-body mt-5">
+          As a family-owned company, we treat every home with the same care and
+          respect we would our own. We listen first, plan carefully, and deliver
+          with integrity from start to finish.
+        </p>
+
+        <!-- Feature pills -->
+        <div class="story-features mt-10">
+          <div class="story-feature">
+            <div class="story-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div>
+              <p class="story-feature-title">Family-Owned</p>
+              <p class="story-feature-body">Rooted in values of integrity and care.</p>
+            </div>
+          </div>
+
+          <div class="story-feature-divider" aria-hidden="true"></div>
+
+          <div class="story-feature">
+            <div class="story-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                <rect x="3" y="3" width="8" height="8"/>
+                <rect x="13" y="3" width="8" height="8"/>
+                <rect x="3" y="13" width="8" height="8"/>
+                <path d="M13 17h8M17 13v8"/>
+              </svg>
+            </div>
+            <div>
+              <p class="story-feature-title">Design-Build</p>
+              <p class="story-feature-body">One team. One process. Better results.</p>
+            </div>
+          </div>
+
+          <div class="story-feature-divider" aria-hidden="true"></div>
+
+          <div class="story-feature">
+            <div class="story-feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M12 2C8.7 2 6 4.7 6 8c0 5 6 14 6 14s6-9 6-14c0-3.3-2.7-6-6-6z"/>
+                <circle cx="12" cy="8" r="2"/>
+              </svg>
+            </div>
+            <div>
+              <p class="story-feature-title">Local &amp; Trusted</p>
+              <p class="story-feature-body">Proudly serving the Triangle.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Our Values ─── -->
+  <section class="section values-section">
+    <div class="container values-layout">
+
+      <!-- Left: heading -->
+      <div class="values-heading-col">
+        <p class="eyebrow mb-5" style="color: rgb(176 138 74 / 0.75)">Our values</p>
+        <h2 class="values-h2">The standards that guide every project.</h2>
+        <span class="cedar-separator mt-6" aria-hidden="true"></span>
+        <p class="values-intro mt-6">
+          Every decision we make — from materials to communication — is shaped
+          by the values we've held since day one.
+        </p>
+      </div>
+
+      <!-- Right: value cards grid -->
+      <div class="values-grid">
+        {[
+          { icon: "people",   title: "People First",             body: "We listen well, communicate clearly, and put your needs first." },
+          { icon: "craft",    title: "Quality Craftsmanship",    body: "We care about the details that stand the test of time." },
+          { icon: "design",   title: "Thoughtful Design",        body: "Beautiful spaces should also be functional and livable." },
+          { icon: "home",     title: "Respect for Your Home",    body: "We protect your space and keep our job sites clean." },
+          { icon: "honest",   title: "Honest & Transparent",     body: "No surprises. Just clear pricing, realistic timelines, and straight talk." },
+          { icon: "relation", title: "Built for Relationships",  body: "We value lasting relationships over one-time projects." },
+        ].map((v) => (
+          <div class="value-card">
+            <div class="value-icon" aria-hidden="true">
+              {v.icon === "people" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+              )}
+              {v.icon === "craft" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+                </svg>
+              )}
+              {v.icon === "design" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/>
+                </svg>
+              )}
+              {v.icon === "home" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M3 11l9-9 9 9"/><path d="M5 9v11h5v-6h4v6h5V9"/>
+                </svg>
+              )}
+              {v.icon === "honest" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              )}
+              {v.icon === "relation" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                </svg>
+              )}
+            </div>
+            <h3 class="value-title">{v.title}</h3>
+            <p class="value-body">{v.body}</p>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Why Choose Cedarline ─── -->
+  <section class="section why-section">
+    <div class="container why-layout">
+
+      <!-- Left: heading -->
+      <div class="why-heading-col">
+        <p class="eyebrow mb-5">Why homeowners choose Cedarline</p>
+        <h2 class="why-h2">A better remodeling experience — every time.</h2>
+        <span class="cedar-separator mt-6" aria-hidden="true"></span>
+        <a class="button button-primary mt-10 inline-flex" href="/contact">Start Your Project →</a>
+      </div>
+
+      <!-- Right: feature cards -->
+      <div class="why-cards">
+        {[
+          { icon: "build",  title: "Design-Build Expertise",   body: "Seamless process from concept to completion." },
+          { icon: "chat",   title: "Clear Communication",      body: "You'll always know what's happening and what's next." },
+          { icon: "clock",  title: "On Time & On Budget",      body: "We plan carefully and deliver as promised." },
+          { icon: "star",   title: "Quality You Can See",      body: "Beautiful, lasting results you'll enjoy for years." },
+        ].map((f) => (
+          <div class="why-card">
+            <div class="why-card-icon" aria-hidden="true">
+              {f.icon === "build" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+                  <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+                </svg>
+              )}
+              {f.icon === "chat" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                  <line x1="9" y1="10" x2="15" y2="10"/><line x1="9" y1="13" x2="13" y2="13"/>
+                </svg>
+              )}
+              {f.icon === "clock" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <circle cx="12" cy="12" r="9"/><polyline points="12,7 12,12 15,15"/>
+                </svg>
+              )}
+              {f.icon === "star" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                  <path d="M18.5 2.5a2.12 2.12 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                </svg>
+              )}
+            </div>
+            <h3 class="why-card-title">{f.title}</h3>
+            <p class="why-card-body">{f.body}</p>
+          </div>
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <CtaSection />
+
+</Layout>
+
+<style is:global>
+
+  /* ─── Our Story Section ─── */
+
+  .story-section {
+    background: var(--color-ivory);
+  }
+
+  .story-layout {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .story-layout {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 6rem;
+    }
+  }
+
+  /* Image column */
+  .story-image-col {
+    position: relative;
+    padding: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .story-image-col {
+      padding: 1.5rem 0 1.5rem 1.5rem;
+    }
+  }
+
+  .story-img-frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+  }
+
+  .story-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+
+  /* Offset brass border behind the image */
+  .story-img-border {
+    position: absolute;
+    inset: -1.5rem 1.5rem 1.5rem -1.5rem;
+    border: 1.5px solid rgb(176 138 74 / 0.45);
+    z-index: -1;
+  }
+
+  /* Small rotated brass diamond */
+  .story-img-diamond {
+    position: absolute;
+    bottom: -0.55rem;
+    right: 2.5rem;
+    width: 1rem;
+    height: 1rem;
+    background: var(--color-brass);
+    transform: rotate(45deg);
+  }
+
+  /* Content column */
+  .story-h2 {
+    font-size: clamp(2rem, 3.2vw, 3rem);
+    line-height: 1.15;
+    color: var(--color-charcoal);
+  }
+
+  .story-body {
+    color: var(--color-secondary);
+    line-height: 1.85;
+    max-width: 38rem;
+  }
+
+  /* Feature row */
+  .story-features {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: start;
+    gap: 0;
+    border-top: 1px solid var(--border-section);
+    padding-top: 2rem;
+  }
+
+  @media (max-width: 639px) {
+    .story-features {
+      grid-template-columns: 1fr;
+    }
+
+    .story-feature-divider {
+      display: none;
+    }
+  }
+
+  .story-feature {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    padding-right: 1rem;
+  }
+
+  .story-feature-divider {
+    width: 1px;
+    height: 4rem;
+    background: var(--border-section);
+    margin-inline: 1.5rem;
+    align-self: center;
+  }
+
+  .story-feature-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(176 138 74 / 0.38);
+    color: var(--color-brass);
+    margin-bottom: 0.35rem;
+  }
+
+  .story-feature-icon svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .story-feature-title {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    color: var(--color-charcoal);
+    text-transform: uppercase;
+  }
+
+  .story-feature-body {
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--color-secondary);
+  }
+
+
+
+  /* ─── About Hero ─── */
+
+  .about-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 100svh;
+    background: var(--color-stone);
+  }
+
+  @media (min-width: 1024px) {
+    .about-hero {
+      /* Left column = container left offset + text max-width. Image fills the rest. */
+      grid-template-columns: calc(max(1.5rem, (100vw - 92rem) / 2) + 45rem) 1fr;
+      min-height: 100svh;
+    }
+  }
+
+  /* ── Text panel ── */
+  .about-hero-text-panel {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding-block: 5rem;
+    /* Left border accent */
+    border-left: 3px solid var(--color-brass);
+  }
+
+  .about-hero-text-inner {
+    position: relative;
+    width: min(100% - 2rem, 44rem);
+    margin-inline: auto;
+    padding-left: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .about-hero-text-inner {
+      /* No auto centering — text starts from the panel's padded left edge */
+      margin-left: 0;
+      margin-right: 0;
+      width: 100%;
+      max-width: 44rem;
+      padding-left: 0;
+    }
+
+    .about-hero-text-panel {
+      padding-block: 7rem;
+      border-left: none;
+      /* Match the container's left offset exactly — same as the logo edge */
+      padding-left: max(1.5rem, calc((100vw - 92rem) / 2));
+      padding-right: 0;
+    }
+
+    /* Vertical brass rule — desktop only, on left edge of section */
+    .about-hero-text-panel::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10%;
+      bottom: 10%;
+      width: 3px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--color-brass) 20%,
+        var(--color-brass) 80%,
+        transparent
+      );
+    }
+  }
+
+  /* Decorative "Est." watermark */
+  .about-estmark {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: rgb(107 78 61 / 0.08);
+    margin-bottom: -1.5rem;
+    margin-left: -0.1em;
+    user-select: none;
+  }
+
+  .about-h1 {
+    font-size: clamp(2.4rem, 4vw, 4.2rem);
+    line-height: 1.1;
+    color: var(--color-charcoal);
+  }
+
+  .about-h1 span {
+    display: block;
+    color: var(--color-walnut);
+  }
+
+  .about-hero-body {
+    color: var(--color-secondary);
+    line-height: 1.85;
+    max-width: 34rem;
+  }
+
+  /* Button variant: walnut outline */
+  .button-walnut {
+    border: 1.5px solid var(--color-walnut);
+    color: var(--color-walnut);
+    background: transparent;
+    transition: background 160ms ease, color 160ms ease;
+  }
+
+  .button-walnut:hover {
+    background: var(--color-walnut);
+    color: var(--color-ivory);
+  }
+
+  /* Stats row */
+  .about-stats {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .about-stat {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .about-stat-num {
+    font-family: var(--font-heading);
+    font-size: clamp(1.8rem, 2.8vw, 2.4rem);
+    font-weight: 700;
+    color: var(--color-charcoal);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .about-stat-label {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--color-brass);
+  }
+
+  .about-stat-divider {
+    width: 1px;
+    height: 2.5rem;
+    background: rgb(31 35 40 / 0.18);
+    flex-shrink: 0;
+  }
+
+  /* ── Image panel ── */
+  .about-hero-image-panel {
+    position: relative;
+    overflow: hidden;
+    min-height: 360px;
+  }
+
+  @media (min-width: 1024px) {
+    .about-hero-image-panel {
+      min-height: unset;
+    }
+  }
+
+  .about-hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right top;
+    display: block;
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Brass corner accents */
+  .about-corner {
+    position: absolute;
+    width: 1.8rem;
+    height: 1.8rem;
+    z-index: 2;
+  }
+
+  .about-corner-tl {
+    top: 1.25rem;
+    left: 1.25rem;
+    border-top: 2px solid var(--color-brass);
+    border-left: 2px solid var(--color-brass);
+  }
+
+  .about-corner-br {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    border-bottom: 2px solid var(--color-brass);
+    border-right: 2px solid var(--color-brass);
+  }
+
+  /* Floating text badge on image */
+  .about-img-badge {
+    position: absolute;
+    bottom: 2.5rem;
+    left: -1px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+    padding: 0.75rem 1.5rem 0.75rem 1.25rem;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-left: 3px solid var(--color-brass);
+  }
+
+  .about-img-badge-dot {
+    display: block;
+    width: 0.45rem;
+    height: 0.45rem;
+    background: var(--color-brass);
+    flex-shrink: 0;
+  }
+
+  /* ─── Our Values ─── */
+
+  .values-section {
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+
+  .values-layout {
+    display: grid;
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 1024px) {
+    .values-layout {
+      grid-template-columns: 1fr 1.8fr;
+      gap: 6rem;
+    }
+  }
+
+  .values-h2 {
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    line-height: 1.15;
+    color: var(--color-ivory);
+  }
+
+  .values-intro {
+    color: rgb(232 226 218 / 0.65);
+    line-height: 1.8;
+    max-width: 26rem;
+  }
+
+  .values-grid {
+    display: grid;
+    gap: 1px;
+    background: rgb(232 226 218 / 0.1);
+    border: 1px solid rgb(232 226 218 / 0.1);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .values-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .values-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .value-card {
+    background: var(--color-charcoal);
+    padding: 2rem 1.75rem;
+    display: grid;
+    align-content: start;
+    gap: 0.75rem;
+    transition: background 180ms ease;
+  }
+
+  .value-card:hover {
+    background: rgb(176 138 74 / 0.08);
+  }
+
+  .value-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(176 138 74 / 0.4);
+    color: var(--color-brass);
+    margin-bottom: 0.25rem;
+  }
+
+  .value-icon svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .value-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    font-weight: 700;
+    color: var(--color-ivory);
+    line-height: 1.3;
+  }
+
+  .value-body {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: rgb(232 226 218 / 0.62);
+  }
+
+  /* ─── Why Choose Cedarline ─── */
+
+  .why-section {
+    background: var(--color-stone);
+  }
+
+  .why-layout {
+    display: grid;
+    gap: 3.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .why-layout {
+      grid-template-columns: 1fr 1.6fr;
+      gap: 6rem;
+    }
+  }
+
+  .why-h2 {
+    font-size: clamp(1.9rem, 3vw, 2.8rem);
+    line-height: 1.15;
+    color: var(--color-charcoal);
+  }
+
+  .why-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: rgb(31 35 40 / 0.1);
+    border: 1px solid rgb(31 35 40 / 0.1);
+  }
+
+  @media (max-width: 639px) {
+    .why-cards {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .why-card {
+    background: var(--color-stone);
+    padding: 2rem 1.75rem;
+    display: grid;
+    align-content: start;
+    gap: 0.7rem;
+    transition: background 180ms ease;
+  }
+
+  .why-card:hover {
+    background: rgb(107 78 61 / 0.07);
+  }
+
+  .why-card-icon {
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgb(176 138 74 / 0.45);
+    color: var(--color-brass);
+    margin-bottom: 0.25rem;
+  }
+
+  .why-card-icon svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .why-card-title {
+    font-family: var(--font-heading);
+    font-size: clamp(1rem, 1.4vw, 1.15rem);
+    font-weight: 700;
+    color: var(--color-charcoal);
+    line-height: 1.3;
+  }
+
+  .why-card-body {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--color-secondary);
+  }
+
+
+</style>

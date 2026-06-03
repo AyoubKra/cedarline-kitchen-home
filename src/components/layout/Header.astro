@@ -23,11 +23,21 @@ const navigation = [
   data-site-header
 >
   <div class="container flex min-h-20 items-center justify-between gap-6 lg:min-h-24">
-    <a class="brand-lockup flex items-center gap-3 font-heading text-xl font-bold tracking-normal" href="/" aria-label="Cedarline Kitchen & Home home">
-      <svg class="h-8 w-8 text-brass" viewBox="0 0 32 40" aria-hidden="true">
-        <path d="M16 2 7 16h6L4 30h9v8h6v-8h9l-9-14h6L16 2Z" fill="currentColor" />
-      </svg>
-      <span>Cedarline Kitchen &amp; Home</span>
+    <a class="brand-lockup" href="/" aria-label="Cedarline Kitchen & Home home">
+      <img
+        src="/images/White logo.png"
+        alt="Cedarline Kitchen & Home"
+        class="brand-logo brand-logo-white"
+        width="200"
+        height="60"
+      />
+      <img
+        src="/images/colorful logo.png"
+        alt="Cedarline Kitchen & Home"
+        class="brand-logo brand-logo-color"
+        width="200"
+        height="60"
+      />
     </a>
 
     <nav class="hidden items-center gap-4 font-medium xl:gap-6 lg:flex" aria-label="Main navigation">
@@ -40,16 +50,23 @@ const navigation = [
           data-services-toggle
         >
           Services
-          <span aria-hidden="true">⌄</span>
+          <svg class="trigger-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <polyline points="3,5 8,11 13,5"/>
+          </svg>
         </button>
         <div class="services-menu" id="services-menu" data-services-menu>
+          <p class="services-menu-label">Our Services</p>
           {
             serviceNavigation.map((item) => (
-              <a href={item.href}>
+              <a class="services-menu-item" href={item.href}>
+                <span class="services-menu-dot" aria-hidden="true"></span>
                 {item.label}
               </a>
             ))
           }
+          <div class="services-menu-footer">
+            <a href="/our-work" class="services-menu-cta">View all projects →</a>
+          </div>
         </div>
       </div>
       {
@@ -88,9 +105,11 @@ const navigation = [
           data-mobile-services-toggle
         >
           Services
-          <span aria-hidden="true">⌄</span>
+          <svg class="trigger-chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true">
+            <polyline points="3,5 8,11 13,5"/>
+          </svg>
         </button>
-        <div class="mobile-services-menu hidden" id="mobile-services-menu" data-mobile-services-menu>
+        <div class="mobile-services-menu" id="mobile-services-menu" data-mobile-services-menu>
           {
             serviceNavigation.map((item) => (
               <a class="px-4 py-2.5 text-ivory/86 transition-colors hover:bg-white/10" href={item.href}>
@@ -118,7 +137,7 @@ const navigation = [
   const mobileMenu = document.querySelector("[data-mobile-menu]");
   const servicesDropdown = document.querySelector("[data-services-dropdown]");
   const servicesToggle = document.querySelector("[data-services-toggle]");
-  const servicesMenu = document.querySelector("[data-services-menu]");
+  // servicesMenu visibility is handled via CSS class on the parent dropdown
   const mobileServicesToggle = document.querySelector("[data-mobile-services-toggle]");
   const mobileServicesMenu = document.querySelector("[data-mobile-services-menu]");
 
@@ -126,7 +145,7 @@ const navigation = [
     header?.classList.toggle("is-scrolled", window.scrollY > 8);
   };
 
-  const setServicesOpen = (isOpen) => {
+  const setServicesOpen = (isOpen: boolean) => {
     servicesToggle?.setAttribute("aria-expanded", String(isOpen));
     servicesDropdown?.classList.toggle("is-open", isOpen);
   };
@@ -155,25 +174,76 @@ const navigation = [
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       setServicesOpen(false);
-      servicesToggle?.focus();
+      (servicesToggle as HTMLElement)?.focus();
     }
   });
 
   mobileServicesToggle?.addEventListener("click", () => {
     const isOpen = mobileServicesToggle.getAttribute("aria-expanded") === "true";
     mobileServicesToggle.setAttribute("aria-expanded", String(!isOpen));
-    mobileServicesMenu?.classList.toggle("hidden", isOpen);
+    mobileServicesMenu?.classList.toggle("is-open", !isOpen);
   });
 </script>
 
 <style>
   .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
     border-bottom-color: rgb(176 138 74 / 0.24);
     background: #13110e;
     color: var(--color-ivory);
   }
 
-  .brand-lockup,
+  @media (min-width: 1024px) {
+    .site-header nav[aria-label="Main navigation"] {
+      display: flex !important;
+    }
+
+    .site-header .header-cta {
+      display: inline-flex !important;
+    }
+
+    .site-header .header-menu,
+    .site-header [data-mobile-menu] {
+      display: none !important;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .site-header nav[aria-label="Main navigation"],
+    .site-header .header-cta {
+      display: none !important;
+    }
+
+    .site-header .header-menu {
+      display: inline-flex !important;
+    }
+
+    .site-header [data-mobile-menu]:not(.hidden) {
+      display: block !important;
+    }
+  }
+
+  .brand-lockup {
+    display:     flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .brand-logo {
+    height:     3rem;
+    width:      auto;
+    object-fit: contain;
+    display:    block;
+  }
+
+  .brand-logo-color { display: none; }
+  .brand-logo-white { display: block; }
+
+  .site-header.is-scrolled .brand-logo-white { display: none; }
+  .site-header.is-scrolled .brand-logo-color { display: block; }
+
   .nav-link {
     color: var(--color-ivory);
   }
@@ -240,34 +310,37 @@ const navigation = [
     cursor: pointer;
   }
 
-  .services-trigger span,
-  .mobile-services-trigger span {
-    transform: translateY(-0.08em);
+  .trigger-chevron {
+    width: 0.85rem;
+    height: 0.85rem;
     transition: transform 180ms ease;
+    flex-shrink: 0;
   }
 
-  .services-dropdown.is-open .services-trigger span,
-  .mobile-services-trigger[aria-expanded="true"] span {
-    transform: rotate(180deg) translateY(0.08em);
+  .services-dropdown.is-open .services-trigger .trigger-chevron,
+  .mobile-services-trigger[aria-expanded="true"] .trigger-chevron {
+    transform: rotate(180deg);
   }
 
   .services-menu {
     position: absolute;
-    top: calc(100% + 1.15rem);
+    top: calc(100% + 1rem);
     left: 50%;
     z-index: 20;
     display: grid;
-    min-width: 13.5rem;
-    padding: 0.55rem;
-    border: 1px solid rgb(176 138 74 / 0.36);
-    background: rgb(19 17 14 / 0.98);
+    min-width: 17rem;
+    padding: 0.5rem;
+    border: 1px solid rgb(176 138 74 / 0.28);
+    background: rgb(12 11 9 / 0.98);
+    backdrop-filter: blur(16px);
     opacity: 0;
     visibility: hidden;
-    transform: translate(-50%, 0.35rem);
+    transform: translate(-50%, 0.5rem);
     transition:
       opacity 160ms ease,
       transform 160ms ease,
       visibility 160ms ease;
+    box-shadow: 0 16px 48px rgb(0 0 0 / 0.45);
   }
 
   .services-dropdown.is-open .services-menu {
@@ -276,17 +349,59 @@ const navigation = [
     transform: translate(-50%, 0);
   }
 
-  .services-menu a {
-    color: var(--color-ivory);
-    padding: 0.75rem 0.85rem;
-    transition:
-      background-color 160ms ease,
-      color 160ms ease;
+  .services-menu-label {
+    padding: 0.65rem 0.85rem 0.4rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgb(176 138 74 / 0.7);
+    border-bottom: 1px solid rgb(176 138 74 / 0.14);
+    margin-bottom: 0.35rem;
   }
 
-  .services-menu a:hover,
-  .services-menu a:focus-visible {
-    background: rgb(176 138 74 / 0.14);
+  .services-menu-item {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: rgb(247 243 238 / 0.82);
+    padding: 0.65rem 0.85rem;
+    font-size: 0.9rem;
+    transition:
+      background-color 140ms ease,
+      color 140ms ease;
+  }
+
+  .services-menu-item:hover,
+  .services-menu-item:focus-visible {
+    background: rgb(176 138 74 / 0.1);
+    color: var(--color-ivory);
+  }
+
+  .services-menu-dot {
+    display: block;
+    width: 0.3rem;
+    height: 0.3rem;
+    background: var(--color-brass);
+    flex-shrink: 0;
+    opacity: 0.7;
+  }
+
+  .services-menu-footer {
+    border-top: 1px solid rgb(176 138 74 / 0.14);
+    margin-top: 0.35rem;
+    padding: 0.6rem 0.85rem 0.5rem;
+  }
+
+  .services-menu-cta {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: rgb(176 138 74 / 0.75);
+    transition: color 140ms ease;
+  }
+
+  .services-menu-cta:hover {
     color: var(--color-brass);
   }
 
@@ -309,11 +424,15 @@ const navigation = [
   }
 
   .mobile-services-menu {
-    display: grid;
+    display: none;
     gap: 0.1rem;
     border-left: 1px solid rgb(176 138 74 / 0.42);
     margin-left: 0.5rem;
     padding-left: 0.4rem;
+  }
+
+  .mobile-services-menu.is-open {
+    display: grid;
   }
 
   .site-header.is-scrolled {

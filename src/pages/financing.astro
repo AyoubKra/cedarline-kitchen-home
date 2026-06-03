@@ -1,8 +1,1481 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import CtaSection from "../components/CtaSection.astro";
 ---
 
 <Layout
   title="Financing | Cedarline Kitchen & Home"
-  description="Financing page for Cedarline Kitchen & Home."
-/>
+  description="Explore financing options for your kitchen, bathroom, or home addition remodel. Cedarline Kitchen & Home helps Triangle homeowners plan and finance meaningful renovations."
+>
+
+  <!-- ─── Hero ─── -->
+  <section class="fin-hero">
+
+    <!-- Left: full-height image panel -->
+    <div class="fin-hero-image-panel" aria-hidden="true">
+      <img
+        src="/images/cedarline-financing-couple-planning.png"
+        alt=""
+        class="fin-hero-img"
+        fetchpriority="high"
+        decoding="async"
+      />
+
+      <!-- Brass corner accents (opposite corners from about) -->
+      <span class="fin-corner fin-corner-tr" aria-hidden="true"></span>
+      <span class="fin-corner fin-corner-bl" aria-hidden="true"></span>
+
+      <!-- Floating rate card -->
+      <div class="fin-rate-card">
+        <span class="fin-rate-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M9 9h.01M15 15h.01M15 9 9 15"/>
+          </svg>
+        </span>
+        <div>
+          <span class="fin-rate-label">Financing available</span>
+          <span class="fin-rate-sub">Flexible terms for every budget</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right: text panel -->
+    <div class="fin-hero-text-panel">
+      <div class="fin-hero-text-inner">
+
+        <!-- Decorative bracket mark -->
+        <span class="fin-bracket" aria-hidden="true"></span>
+
+        <p class="eyebrow mb-5">Financing Options</p>
+        <h1 class="fin-h1">
+          Beautiful spaces.<br>
+          <span>Flexible financing.</span>
+        </h1>
+        <span class="cedar-separator mt-6" aria-hidden="true"></span>
+        <p class="fin-hero-body mt-8">
+          A meaningful remodel is an investment in your home, your comfort, and
+          the way your family lives every day. Cedarline Kitchen &amp; Home helps
+          homeowners think through project scope, timing, and financing options
+          before making major renovation decisions.
+        </p>
+
+        <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+          <a class="button button-primary min-w-56 justify-between" href="/contact">
+            Plan My Remodel <span aria-hidden="true">-></span>
+          </a>
+          <a class="button button-secondary on-light min-w-56 justify-between" href="/contact#contact-form">
+            Talk With Our Team <span aria-hidden="true">-></span>
+          </a>
+        </div>
+
+        <!-- Financing highlights row -->
+        <div class="fin-highlights mt-14">
+          <div class="fin-highlight">
+            <span class="fin-highlight-num">0%</span>
+            <span class="fin-highlight-label">Promotional interest</span>
+          </div>
+          <div class="fin-highlight-divider" aria-hidden="true"></div>
+          <div class="fin-highlight">
+            <span class="fin-highlight-num">$100K</span>
+            <span class="fin-highlight-label">Up to available</span>
+          </div>
+          <div class="fin-highlight-divider" aria-hidden="true"></div>
+          <div class="fin-highlight">
+            <span class="fin-highlight-num">Fast</span>
+            <span class="fin-highlight-label">Same-day decisions</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ─── Intro / Benefits ─── -->
+  <section class="fin-benefits-section section">
+    <div class="container fin-benefits-layout">
+
+      <!-- Left: heading column -->
+      <div class="fin-benefits-head">
+        <p class="eyebrow mb-5">Financing Made Simple</p>
+        <h2 class="fin-benefits-h2">Smart options for your next project.</h2>
+        <span class="cedar-separator mt-6" aria-hidden="true"></span>
+        <p class="fin-benefits-intro mt-7">
+          Whether you are planning a kitchen remodel, cabinet upgrade, bathroom
+          renovation, or larger home improvement, financing can help you move
+          forward with a clearer plan. Our goal is to help you understand your
+          project investment before construction begins.
+        </p>
+
+        <!-- Decorative brass rule -->
+        <span class="fin-benefits-rule" aria-hidden="true"></span>
+      </div>
+
+      <!-- Right: 2×2 benefit cards -->
+      <div class="fin-benefits-grid">
+
+        <div class="fin-benefit-card">
+          <span class="fin-benefit-num" aria-hidden="true">01</span>
+          <div class="fin-benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M3 3h18v4H3zM3 10h18v4H3zM3 17h10v4H3z"/>
+            </svg>
+          </div>
+          <h3 class="fin-benefit-title">Flexible Project Planning</h3>
+          <p class="fin-benefit-body">Explore options that may help align your remodel investment with your timeline, goals, and comfort level.</p>
+        </div>
+
+        <div class="fin-benefit-card">
+          <span class="fin-benefit-num" aria-hidden="true">02</span>
+          <div class="fin-benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M5 12l5 5L20 7"/>
+            </svg>
+          </div>
+          <h3 class="fin-benefit-title">Clear Next Steps</h3>
+          <p class="fin-benefit-body">We help you understand what comes next, what decisions matter most, and how to plan your project with confidence.</p>
+        </div>
+
+        <div class="fin-benefit-card">
+          <span class="fin-benefit-num" aria-hidden="true">03</span>
+          <div class="fin-benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+            </svg>
+          </div>
+          <h3 class="fin-benefit-title">Helpful Budget Conversations</h3>
+          <p class="fin-benefit-body">Talk through your project range, materials, layout changes, and timing before making final decisions.</p>
+        </div>
+
+        <div class="fin-benefit-card">
+          <span class="fin-benefit-num" aria-hidden="true">04</span>
+          <div class="fin-benefit-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+            </svg>
+          </div>
+          <h3 class="fin-benefit-title">Built Around Real Remodels</h3>
+          <p class="fin-benefit-body">Financing conversations are shaped around practical remodeling needs like materials, labor, planning, and project scope.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── How It Works ─── -->
+  <section class="fin-steps-section section">
+    <div class="container">
+
+      <!-- Section header -->
+      <div class="fin-steps-head">
+        <p class="eyebrow mb-5">How It Works</p>
+        <h2 class="fin-steps-h2">Four simple steps<br><span>to get started.</span></h2>
+      </div>
+
+      <!-- Steps track -->
+      <div class="fin-steps-track">
+
+        <!-- Connector line (desktop) -->
+        <span class="fin-steps-line" aria-hidden="true"></span>
+
+        <!-- Step 1 -->
+        <div class="fin-step">
+          <div class="fin-step-num-wrap">
+            <span class="fin-step-ring" aria-hidden="true"></span>
+            <span class="fin-step-num">01</span>
+          </div>
+          <div class="fin-step-content">
+            <h3 class="fin-step-title">Explore Your Project</h3>
+            <p class="fin-step-body">Tell us what you are planning, what area of the home you want to improve, and what goals matter most.</p>
+          </div>
+        </div>
+
+        <!-- Arrow connector -->
+        <span class="fin-step-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 8" fill="none">
+            <path d="M0 4h20M16 1l4 3-4 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/>
+          </svg>
+        </span>
+
+        <!-- Step 2 -->
+        <div class="fin-step">
+          <div class="fin-step-num-wrap">
+            <span class="fin-step-ring" aria-hidden="true"></span>
+            <span class="fin-step-num">02</span>
+          </div>
+          <div class="fin-step-content">
+            <h3 class="fin-step-title">Review Your Range</h3>
+            <p class="fin-step-body">We help you understand the rough investment range based on your project type, finishes, layout, and timing.</p>
+          </div>
+        </div>
+
+        <!-- Arrow connector -->
+        <span class="fin-step-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 8" fill="none">
+            <path d="M0 4h20M16 1l4 3-4 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/>
+          </svg>
+        </span>
+
+        <!-- Step 3 -->
+        <div class="fin-step">
+          <div class="fin-step-num-wrap">
+            <span class="fin-step-ring" aria-hidden="true"></span>
+            <span class="fin-step-num">03</span>
+          </div>
+          <div class="fin-step-content">
+            <h3 class="fin-step-title">Discuss Options</h3>
+            <p class="fin-step-body">If financing is part of your plan, we can help you think through the next steps and what information may be needed.</p>
+          </div>
+        </div>
+
+        <!-- Arrow connector -->
+        <span class="fin-step-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 8" fill="none">
+            <path d="M0 4h20M16 1l4 3-4 3" stroke="currentColor" stroke-width="1.2" stroke-linecap="square"/>
+          </svg>
+        </span>
+
+        <!-- Step 4 -->
+        <div class="fin-step fin-step-last">
+          <div class="fin-step-num-wrap">
+            <span class="fin-step-ring fin-step-ring-active" aria-hidden="true"></span>
+            <span class="fin-step-num fin-step-num-active">04</span>
+          </div>
+          <div class="fin-step-content">
+            <h3 class="fin-step-title">Plan With Confidence</h3>
+            <p class="fin-step-body">Once the project direction is clear, we help you move forward with a more organized remodel plan.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bottom CTA strip -->
+      <div class="fin-steps-cta">
+        <p class="fin-steps-cta-text">Ready to start your remodel conversation?</p>
+        <a class="button button-light min-w-52 justify-between" href="/contact">
+          Plan My Remodel <span aria-hidden="true">-></span>
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Investment ─── -->
+  <section class="fin-invest-section">
+    <div class="fin-invest-layout">
+
+      <!-- Left: text content -->
+      <div class="fin-invest-text-panel">
+        <div class="fin-invest-text-inner">
+          <p class="eyebrow mb-5">Invest In What Matters</p>
+          <h2 class="fin-invest-h2">A home you love.<br><span>A plan that works for you.</span></h2>
+          <span class="cedar-separator mt-6" aria-hidden="true"></span>
+          <p class="fin-invest-body mt-8">
+            Remodeling should feel thoughtful, organized, and realistic. Financing can
+            be helpful for homeowners who want to update their space without delaying
+            the project for years. Cedarline helps you think through scope, timing,
+            and priorities so your remodel feels easier to plan from the beginning.
+          </p>
+
+          <!-- Supporting line with left brass bar -->
+          <blockquote class="fin-invest-quote">
+            No pressure. No confusing process. Just a clear conversation about your
+            home, your goals, and the best next step.
+          </blockquote>
+
+          <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+            <a class="button button-primary min-w-52 justify-between" href="/contact">
+              Plan My Remodel <span aria-hidden="true">-></span>
+            </a>
+            <a class="button button-secondary on-light min-w-52 justify-between" href="/contact#contact-form">
+              Talk With Our Team <span aria-hidden="true">-></span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: full-bleed image -->
+      <div class="fin-invest-image-panel" aria-hidden="true">
+        <img
+          src="/images/transformation-addition-wake-forest.webp"
+          alt=""
+          class="fin-invest-img"
+          loading="lazy"
+          decoding="async"
+        />
+        <!-- Brass corner frame accent -->
+        <span class="fin-invest-corner fin-invest-corner-tl" aria-hidden="true"></span>
+        <span class="fin-invest-corner fin-invest-corner-br" aria-hidden="true"></span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Common Projects ─── -->
+  <section class="fin-projects-section section">
+    <div class="container">
+      <div class="fin-projects-head">
+        <div>
+          <p class="eyebrow mb-5">Common Projects</p>
+          <h2 class="fin-projects-h2">Financing can support<br>many types of remodels.</h2>
+        </div>
+        <span class="cedar-separator" aria-hidden="true"></span>
+      </div>
+
+      <div class="fin-projects-grid">
+
+        <a class="fin-project-card" href="/kitchen-remodeling">
+          <div class="fin-project-img-wrap">
+            <img src="/images/cedarline-hero-kitchen.webp" alt="" loading="lazy" decoding="async" class="fin-project-img"/>
+          </div>
+          <div class="fin-project-body">
+            <span class="fin-project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M3 6h18M3 12h18M3 18h12"/><circle cx="19" cy="18" r="2"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="fin-project-title">Kitchen Remodeling</h3>
+              <p class="fin-project-desc">Cabinets, countertops, lighting, flooring, layout changes, and better storage for everyday living.</p>
+            </div>
+            <span class="fin-project-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="fin-project-card" href="/bathroom-remodeling">
+          <div class="fin-project-img-wrap">
+            <img src="/images/transformation-bath-apex.webp" alt="" loading="lazy" decoding="async" class="fin-project-img"/>
+          </div>
+          <div class="fin-project-body">
+            <span class="fin-project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M4 12h16M4 12V7a3 3 0 0 1 6 0v5M20 12v6H4v-6"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="fin-project-title">Bathroom Remodeling</h3>
+              <p class="fin-project-desc">Improve comfort, function, storage, lighting, and the overall feel of the space.</p>
+            </div>
+            <span class="fin-project-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="fin-project-card" href="/cabinet-refacing">
+          <div class="fin-project-img-wrap">
+            <img src="/images/transformation-cabinets-raleigh.webp" alt="" loading="lazy" decoding="async" class="fin-project-img"/>
+          </div>
+          <div class="fin-project-body">
+            <span class="fin-project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                <rect x="3" y="3" width="18" height="9"/><rect x="3" y="12" width="18" height="9"/>
+                <circle cx="12" cy="7.5" r="0.75" fill="currentColor" stroke="none"/>
+                <circle cx="12" cy="16.5" r="0.75" fill="currentColor" stroke="none"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="fin-project-title">Cabinet Refacing</h3>
+              <p class="fin-project-desc">Refresh the look of your kitchen while keeping the existing cabinet boxes in place.</p>
+            </div>
+            <span class="fin-project-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="fin-project-card" href="/custom-cabinets">
+          <div class="fin-project-img-wrap">
+            <img src="/images/before-after/ba-cabinets-garner-after.png" alt="" loading="lazy" decoding="async" class="fin-project-img"/>
+          </div>
+          <div class="fin-project-body">
+            <span class="fin-project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                <rect x="3" y="3" width="8" height="18"/><rect x="13" y="3" width="8" height="11"/>
+                <rect x="13" y="16" width="8" height="5"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="fin-project-title">Custom Cabinets</h3>
+              <p class="fin-project-desc">Better storage, cleaner organization, and a more tailored finish throughout the home.</p>
+            </div>
+            <span class="fin-project-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="fin-project-card" href="/countertops">
+          <div class="fin-project-img-wrap">
+            <img src="/images/before-after/ba-kitchen-cary-after.png" alt="" loading="lazy" decoding="async" class="fin-project-img"/>
+          </div>
+          <div class="fin-project-body">
+            <span class="fin-project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M3 9h18v2H3zM5 11v8M19 11v8M7 19h10"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="fin-project-title">Countertops</h3>
+              <p class="fin-project-desc">Change the entire feel of a kitchen or bathroom with durable, beautiful surfaces.</p>
+            </div>
+            <span class="fin-project-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+        <a class="fin-project-card" href="/home-additions">
+          <div class="fin-project-img-wrap">
+            <img src="/images/transformation-addition-wake-forest.webp" alt="" loading="lazy" decoding="async" class="fin-project-img"/>
+          </div>
+          <div class="fin-project-body">
+            <span class="fin-project-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                <path d="M3 12L12 4l9 8M5 10v10h14V10M10 22v-6h4v6"/>
+              </svg>
+            </span>
+            <div>
+              <h3 class="fin-project-title">Home Additions</h3>
+              <p class="fin-project-desc">Create more living space while improving the way your home works for your family.</p>
+            </div>
+            <span class="fin-project-arrow" aria-hidden="true">→</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FAQ ─── -->
+  <section class="fin-faq-section section">
+    <div class="container fin-faq-layout">
+
+      <!-- Left: sticky heading -->
+      <div class="fin-faq-head">
+        <p class="eyebrow mb-5">Financing Questions</p>
+        <h2 class="fin-faq-h2">Common questions<br>before you start.</h2>
+        <span class="cedar-separator mt-6" aria-hidden="true"></span>
+        <p class="fin-faq-sub mt-7">
+          Straightforward answers to help you think through financing before your first conversation.
+        </p>
+        <!-- Decorative diamond grid -->
+        <span class="fin-faq-diamond" aria-hidden="true"></span>
+      </div>
+
+      <!-- Right: Q&A list -->
+      <div class="fin-faq-list">
+
+        <div class="fin-faq-item">
+          <div class="fin-faq-q-row">
+            <span class="fin-faq-num" aria-hidden="true">01</span>
+            <h3 class="fin-faq-question">Do I need financing before talking to Cedarline?</h3>
+          </div>
+          <p class="fin-faq-answer">No. You can start with a simple remodel conversation first. We can help you understand the project scope and rough investment range before you decide how you want to pay for the work.</p>
+        </div>
+
+        <div class="fin-faq-item">
+          <div class="fin-faq-q-row">
+            <span class="fin-faq-num" aria-hidden="true">02</span>
+            <h3 class="fin-faq-question">Can financing be used for kitchens and larger remodels?</h3>
+          </div>
+          <p class="fin-faq-answer">Financing may be helpful for kitchens, bathrooms, cabinets, countertops, additions, and other larger home improvement projects. The best option depends on the scope, timeline, and your personal situation.</p>
+        </div>
+
+        <div class="fin-faq-item">
+          <div class="fin-faq-q-row">
+            <span class="fin-faq-num" aria-hidden="true">03</span>
+            <h3 class="fin-faq-question">Will I get an exact price online?</h3>
+          </div>
+          <p class="fin-faq-answer">No. Online ranges are only rough planning numbers. Final pricing depends on materials, layout, site conditions, project size, and an in-home consultation.</p>
+        </div>
+
+        <div class="fin-faq-item">
+          <div class="fin-faq-q-row">
+            <span class="fin-faq-num" aria-hidden="true">04</span>
+            <h3 class="fin-faq-question">Is there pressure to finance my remodel?</h3>
+          </div>
+          <p class="fin-faq-answer">No. Financing is simply one planning option. Our goal is to help you understand your choices and make a decision that feels right for your home and budget.</p>
+        </div>
+
+        <div class="fin-faq-item fin-faq-item-last">
+          <div class="fin-faq-q-row">
+            <span class="fin-faq-num" aria-hidden="true">05</span>
+            <h3 class="fin-faq-question">What is the first step?</h3>
+          </div>
+          <p class="fin-faq-answer">Start by sharing what you want to remodel, where you are located, your ideal timeline, and your rough budget range. From there, we can help you understand the next best step.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+
+</Layout>
+
+<style>
+  /* ── Hero layout ──────────────────────────────────────────── */
+  .fin-hero {
+    display: grid;
+    background: var(--color-ivory);
+    /* Mobile: image stacks above text */
+    grid-template-rows: 60vw 1fr;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-hero {
+      /* Image LEFT, text RIGHT — mirrored from about hero */
+      grid-template-columns: 1fr calc(max(1.5rem, (100vw - 92rem) / 2) + 44rem);
+      grid-template-rows: 1fr;
+      min-height: 100svh;
+    }
+  }
+
+  /* ── Image panel ──────────────────────────────────────────── */
+  .fin-hero-image-panel {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fin-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* ── Brass corner accents ─────────────────────────────────── */
+  .fin-corner {
+    position: absolute;
+    width: 2.25rem;
+    height: 2.25rem;
+    pointer-events: none;
+  }
+
+  .fin-corner-tr {
+    top: 1.5rem;
+    right: 1.5rem;
+    border-top: 1.5px solid var(--color-brass);
+    border-right: 1.5px solid var(--color-brass);
+  }
+
+  .fin-corner-bl {
+    bottom: 1.5rem;
+    left: 1.5rem;
+    border-bottom: 1.5px solid var(--color-brass);
+    border-left: 1.5px solid var(--color-brass);
+  }
+
+  /* ── Floating rate card (bottom-left on desktop, bottom-right mobile) ── */
+  .fin-rate-card {
+    position: absolute;
+    bottom: 2.5rem;
+    right: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    background: var(--color-charcoal);
+    border: 1px solid rgb(176 138 74 / 0.45);
+    padding: 1rem 1.25rem;
+    color: var(--color-ivory);
+    z-index: 2;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-rate-card {
+      bottom: 3.5rem;
+      right: auto;
+      left: 2rem;
+    }
+  }
+
+  .fin-rate-icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    color: var(--color-brass);
+    flex-shrink: 0;
+  }
+
+  .fin-rate-icon svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .fin-rate-label {
+    display: block;
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-ivory);
+    letter-spacing: 0.02em;
+  }
+
+  .fin-rate-sub {
+    display: block;
+    font-size: 0.72rem;
+    color: rgb(232 226 218 / 0.65);
+    margin-top: 0.15rem;
+  }
+
+  /* ── Text panel ───────────────────────────────────────────── */
+  .fin-hero-text-panel {
+    display: flex;
+    align-items: center;
+    background: var(--color-ivory);
+    padding-block: 3.5rem;
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-hero-text-panel {
+      padding-block: 7rem;
+      padding-left: 5rem;
+      padding-right: max(1.5rem, calc((100vw - 92rem) / 2));
+    }
+  }
+
+  .fin-hero-text-inner {
+    position: relative;
+    width: min(100%, 42rem);
+    margin-inline: auto;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-hero-text-inner {
+      margin-inline: 0;
+    }
+  }
+
+  /* ── Decorative bracket (top-left of text block, desktop only) ── */
+  .fin-bracket {
+    display: none;
+    position: absolute;
+    top: -3.5rem;
+    left: -3.5rem;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-top: 2px solid var(--color-brass);
+    border-left: 2px solid var(--color-brass);
+    opacity: 0.55;
+    pointer-events: none;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-bracket {
+      display: block;
+    }
+  }
+
+  /* ── H1 ───────────────────────────────────────────────────── */
+  .fin-h1 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2.35rem, 4.5vw, 4.75rem);
+    font-weight:    700;
+    line-height:    1.1;
+    letter-spacing: -0.02em;
+    color:          var(--color-charcoal);
+  }
+
+  .fin-h1 span {
+    color: var(--color-walnut);
+  }
+
+  /* ── Body copy ────────────────────────────────────────────── */
+  .fin-hero-body {
+    font-family: var(--font-body);
+    font-size:   1rem;
+    line-height: 1.8;
+    color:       var(--color-secondary);
+    max-width:   38rem;
+  }
+
+  /* ── Highlights row ───────────────────────────────────────── */
+  .fin-highlights {
+    display:     flex;
+    align-items: center;
+    flex-wrap:   wrap;
+    row-gap:     1.25rem;
+    border-top:  1px solid var(--border-section);
+    padding-top: 1.5rem;
+  }
+
+  .fin-highlight {
+    display:        flex;
+    flex-direction: column;
+    gap:            0.2rem;
+    padding-right:  2rem;
+  }
+
+  .fin-highlight-num {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.65rem, 2.5vw, 2.2rem);
+    font-weight:    700;
+    line-height:    1;
+    color:          var(--color-charcoal);
+    letter-spacing: -0.02em;
+  }
+
+  .fin-highlight-label {
+    font-family:    var(--font-body);
+    font-size:      0.72rem;
+    font-weight:    600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color:          var(--color-secondary);
+  }
+
+  .fin-highlight-divider {
+    width:        1px;
+    height:       2.5rem;
+    background:   var(--border-section);
+    margin-right: 2rem;
+    flex-shrink:  0;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     INTRO / BENEFITS SECTION
+  ══════════════════════════════════════════════════════════ */
+
+  .fin-benefits-section {
+    background: var(--color-stone);
+  }
+
+  /* Two-column layout: heading left, grid right */
+  .fin-benefits-layout {
+    display: grid;
+    gap: 3rem;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-benefits-layout {
+      grid-template-columns: 1fr 1.25fr;
+      gap: 5rem;
+      align-items: start;
+    }
+  }
+
+  /* ── Left: heading column ─────────────────────────────────── */
+  .fin-benefits-head {
+    position: static;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-benefits-head {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+
+  .fin-benefits-h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2rem, 3.2vw, 2.85rem);
+    font-weight:    700;
+    line-height:    1.18;
+    letter-spacing: -0.02em;
+    color:          var(--color-charcoal);
+  }
+
+  .fin-benefits-intro {
+    font-family: var(--font-body);
+    font-size:   1rem;
+    line-height: 1.8;
+    color:       var(--color-secondary);
+  }
+
+  /* Decorative vertical brass rule — desktop only */
+  .fin-benefits-rule {
+    display: none;
+    margin-top: 3rem;
+    width: 1px;
+    height: 4rem;
+    background: var(--color-brass);
+    opacity: 0.45;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-benefits-rule {
+      display: block;
+    }
+  }
+
+  /* ── Right: 2×2 benefit cards grid ───────────────────────── */
+  .fin-benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: rgb(31 35 40 / 0.1);
+  }
+
+  @media (min-width: 640px) {
+    .fin-benefits-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* ── Individual benefit card ──────────────────────────────── */
+  .fin-benefit-card {
+    position: relative;
+    background: var(--color-stone);
+    padding: 2.25rem 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    overflow: hidden;
+    transition: background 200ms ease;
+  }
+
+  .fin-benefit-card:hover {
+    background: rgb(232 226 218 / 0.6);
+  }
+
+  /* Large decorative number — top-right, very subtle */
+  .fin-benefit-num {
+    position: absolute;
+    top: 1rem;
+    right: 1.25rem;
+    font-family:    var(--font-heading);
+    font-size:      4.5rem;
+    font-weight:    700;
+    line-height:    1;
+    color:          var(--color-brass);
+    opacity:        0.1;
+    letter-spacing: -0.04em;
+    pointer-events: none;
+    user-select:    none;
+  }
+
+  /* Icon box */
+  .fin-benefit-icon {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid rgb(176 138 74 / 0.5);
+    color: var(--color-brass);
+    flex-shrink: 0;
+  }
+
+  .fin-benefit-icon svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .fin-benefit-title {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.1rem, 1.5vw, 1.3rem);
+    font-weight:    700;
+    line-height:    1.25;
+    letter-spacing: -0.01em;
+    color:          var(--color-charcoal);
+    margin-top:     0.35rem;
+  }
+
+  .fin-benefit-body {
+    font-family: var(--font-body);
+    font-size:   0.92rem;
+    line-height: 1.75;
+    color:       var(--color-secondary);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     HOW IT WORKS SECTION
+  ══════════════════════════════════════════════════════════ */
+
+  .fin-steps-section {
+    background: var(--color-charcoal);
+    color:      var(--color-ivory);
+    /* Brass radial glow top-right */
+    background:
+      radial-gradient(ellipse at 90% 0%, rgb(176 138 74 / 0.16), transparent 40rem),
+      var(--color-charcoal);
+  }
+
+  /* ── Section header ───────────────────────────────────────── */
+  .fin-steps-head {
+    margin-bottom: 4rem;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-steps-head {
+      margin-bottom: 5rem;
+    }
+  }
+
+  .fin-steps-h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2rem, 3.5vw, 3rem);
+    font-weight:    700;
+    line-height:    1.18;
+    letter-spacing: -0.02em;
+    color:          var(--color-ivory);
+    margin-top:     0.5rem;
+  }
+
+  .fin-steps-h2 span {
+    color: var(--color-brass);
+  }
+
+  /* ── Steps track ──────────────────────────────────────────── */
+  .fin-steps-track {
+    position: relative;
+    display:  grid;
+    gap:      2.5rem;
+    /* Mobile: single column */
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 768px) {
+    .fin-steps-track {
+      /* Tablet: 2 columns */
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      row-gap: 3rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .fin-steps-track {
+      /* Desktop: steps + arrows interleaved */
+      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
+      gap: 0;
+      align-items: start;
+    }
+  }
+
+  /* Horizontal connector line behind the numbers (desktop only) */
+  .fin-steps-line {
+    display: none;
+  }
+
+  /* Arrow connectors — hidden on mobile/tablet */
+  .fin-step-arrow {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-step-arrow {
+      display: flex;
+      align-items: center;
+      padding-top: 1.4rem; /* align with number center */
+      color: rgb(176 138 74 / 0.5);
+      width: 3rem;
+      justify-content: center;
+    }
+
+    .fin-step-arrow svg {
+      width: 2.5rem;
+      height: auto;
+    }
+  }
+
+  /* ── Individual step ──────────────────────────────────────── */
+  .fin-step {
+    display:        flex;
+    flex-direction: column;
+    gap:            1.25rem;
+    padding:        2rem 1.75rem;
+    border:         1px solid rgb(232 226 218 / 0.1);
+    background:     rgb(255 255 255 / 0.025);
+    position:       relative;
+    transition:     border-color 220ms ease, background 220ms ease;
+  }
+
+  .fin-step:hover {
+    border-color: rgb(176 138 74 / 0.4);
+    background:   rgb(255 255 255 / 0.05);
+  }
+
+  @media (min-width: 1024px) {
+    .fin-step {
+      padding: 2.25rem 2rem;
+    }
+  }
+
+  /* ── Number wrap ──────────────────────────────────────────── */
+  .fin-step-num-wrap {
+    position: relative;
+    width:    fit-content;
+  }
+
+  /* Outer brass ring */
+  .fin-step-ring {
+    display:       block;
+    width:         3.25rem;
+    height:        3.25rem;
+    border:        1px solid rgb(176 138 74 / 0.35);
+    background:    rgb(176 138 74 / 0.07);
+    position:      relative;
+  }
+
+  /* Active step (step 4) — filled brass ring */
+  .fin-step-ring-active {
+    border-color: var(--color-brass);
+    background:   rgb(176 138 74 / 0.18);
+  }
+
+  /* Number overlaid on ring */
+  .fin-step-num {
+    position:    absolute;
+    top:         50%;
+    left:        50%;
+    transform:   translate(-50%, -50%);
+    font-family: var(--font-heading);
+    font-size:   1.05rem;
+    font-weight: 700;
+    line-height: 1;
+    color:       rgb(176 138 74 / 0.75);
+    letter-spacing: 0.02em;
+  }
+
+  .fin-step-num-active {
+    color: var(--color-brass);
+  }
+
+  /* ── Step content ─────────────────────────────────────────── */
+  .fin-step-content {
+    display:        flex;
+    flex-direction: column;
+    gap:            0.6rem;
+  }
+
+  .fin-step-title {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.15rem, 1.6vw, 1.35rem);
+    font-weight:    700;
+    line-height:    1.25;
+    letter-spacing: -0.01em;
+    color:          var(--color-ivory);
+  }
+
+  .fin-step-body {
+    font-family: var(--font-body);
+    font-size:   0.92rem;
+    line-height: 1.75;
+    color:       rgb(232 226 218 / 0.65);
+  }
+
+  /* ── Bottom CTA strip ─────────────────────────────────────── */
+  .fin-steps-cta {
+    margin-top:  3.5rem;
+    padding-top: 2.5rem;
+    border-top:  1px solid rgb(232 226 218 / 0.12);
+    display:     flex;
+    flex-wrap:   wrap;
+    align-items: center;
+    gap:         1.5rem;
+    justify-content: space-between;
+  }
+
+  .fin-steps-cta-text {
+    font-family: var(--font-body);
+    font-size:   1rem;
+    color:       rgb(232 226 218 / 0.75);
+    max-width:   32rem;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     INVESTMENT SECTION
+  ══════════════════════════════════════════════════════════ */
+
+  .fin-invest-section {
+    background: var(--color-ivory);
+  }
+
+  /* Split layout: text left, image right bleeds to edge */
+  .fin-invest-layout {
+    display: grid;
+    grid-template-rows: auto 70vw;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-invest-layout {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr;
+      min-height: 80vh;
+    }
+  }
+
+  /* ── Text panel ───────────────────────────────────────────── */
+  .fin-invest-text-panel {
+    display:      flex;
+    align-items:  center;
+    padding-block: 5rem;
+    /* Left padding aligns with container */
+    padding-left:  max(1.5rem, calc((100vw - 92rem) / 2));
+    padding-right: 1.5rem;
+    background:   var(--color-ivory);
+  }
+
+  @media (min-width: 1024px) {
+    .fin-invest-text-panel {
+      padding-block:  7rem;
+      padding-right:  4rem;
+    }
+  }
+
+  .fin-invest-text-inner {
+    width:    min(100%, 42rem);
+  }
+
+  @media (min-width: 1024px) {
+    .fin-invest-text-inner {
+      margin-left: auto;
+      padding-right: 2rem;
+    }
+  }
+
+  /* ── H2 ───────────────────────────────────────────────────── */
+  .fin-invest-h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2rem, 3.2vw, 2.85rem);
+    font-weight:    700;
+    line-height:    1.18;
+    letter-spacing: -0.02em;
+    color:          var(--color-charcoal);
+  }
+
+  .fin-invest-h2 span {
+    color: var(--color-walnut);
+  }
+
+  /* ── Body ─────────────────────────────────────────────────── */
+  .fin-invest-body {
+    font-family: var(--font-body);
+    font-size:   1rem;
+    line-height: 1.8;
+    color:       var(--color-secondary);
+  }
+
+  /* ── Supporting blockquote ────────────────────────────────── */
+  .fin-invest-quote {
+    margin:      2rem 0 0 0;
+    padding:     1.25rem 1.5rem;
+    border-left: 2px solid var(--color-brass);
+    background:  rgb(176 138 74 / 0.05);
+    font-family: var(--font-body);
+    font-size:   0.95rem;
+    line-height: 1.75;
+    color:       var(--color-charcoal);
+    font-style:  italic;
+  }
+
+  /* ── Image panel ──────────────────────────────────────────── */
+  .fin-invest-image-panel {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fin-invest-img {
+    position:        absolute;
+    inset:           0;
+    width:           100%;
+    height:          100%;
+    object-fit:      cover;
+    object-position: center;
+  }
+
+  /* ── Brass corner accents ─────────────────────────────────── */
+  .fin-invest-corner {
+    position:      absolute;
+    width:         2.25rem;
+    height:        2.25rem;
+    pointer-events: none;
+    z-index:       2;
+  }
+
+  .fin-invest-corner-tl {
+    top:         1.5rem;
+    left:        1.5rem;
+    border-top:  1.5px solid var(--color-brass);
+    border-left: 1.5px solid var(--color-brass);
+  }
+
+  .fin-invest-corner-br {
+    bottom:        1.5rem;
+    right:         1.5rem;
+    border-bottom: 1.5px solid var(--color-brass);
+    border-right:  1.5px solid var(--color-brass);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     COMMON PROJECTS SECTION
+  ══════════════════════════════════════════════════════════ */
+
+  .fin-projects-section {
+    background: var(--color-stone);
+  }
+
+  .fin-projects-head {
+    display:         flex;
+    align-items:     flex-end;
+    justify-content: space-between;
+    flex-wrap:       wrap;
+    gap:             1.5rem;
+    margin-bottom:   3rem;
+  }
+
+  .fin-projects-h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2rem, 3.2vw, 2.85rem);
+    font-weight:    700;
+    line-height:    1.18;
+    letter-spacing: -0.02em;
+    color:          var(--color-charcoal);
+    margin-top:     0.5rem;
+  }
+
+  /* 3-col grid, gap-as-border */
+  .fin-projects-grid {
+    display:    grid;
+    gap:        1px;
+    background: rgb(31 35 40 / 0.12);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px) {
+    .fin-projects-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (min-width: 1024px) {
+    .fin-projects-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+
+  /* ── Project card ─────────────────────────────────────────── */
+  .fin-project-card {
+    display:        flex;
+    flex-direction: column;
+    background:     var(--color-stone);
+    text-decoration: none;
+    overflow:       hidden;
+    transition:     background 200ms ease;
+  }
+
+  .fin-project-card:hover {
+    background: var(--color-ivory);
+  }
+
+  /* Image wrapper — fixed height */
+  .fin-project-img-wrap {
+    position: relative;
+    height:   13rem;
+    overflow: hidden;
+  }
+
+  .fin-project-img {
+    position:        absolute;
+    inset:           0;
+    width:           100%;
+    height:          100%;
+    object-fit:      cover;
+    object-position: center;
+    transition:      transform 400ms ease;
+  }
+
+  .fin-project-card:hover .fin-project-img {
+    transform: scale(1.04);
+  }
+
+  /* Gradient overlay on image */
+  .fin-project-img-overlay {
+    position:   absolute;
+    inset:      auto 0 0 0;
+    height:     50%;
+    background: linear-gradient(to top, var(--color-stone) 0%, transparent 100%);
+    pointer-events: none;
+    transition: background 200ms ease;
+  }
+
+  .fin-project-card:hover .fin-project-img-overlay {
+    background: linear-gradient(to top, var(--color-ivory) 0%, transparent 100%);
+  }
+
+  /* No-image card: taller body area */
+  .fin-project-card-noimg {
+    justify-content: center;
+  }
+
+  .fin-project-card-noimg .fin-project-body {
+    padding-block: 3rem;
+  }
+
+  /* Body row */
+  .fin-project-body {
+    display:        flex;
+    flex-direction: column;
+    gap:            0.85rem;
+    padding:        1.5rem 1.75rem 2rem;
+    flex:           1;
+    position:       relative;
+  }
+
+  .fin-project-icon {
+    display:     grid;
+    place-items: center;
+    width:       2.75rem;
+    height:      2.75rem;
+    border:      1px solid rgb(176 138 74 / 0.45);
+    color:       var(--color-brass);
+    flex-shrink: 0;
+  }
+
+  .fin-project-icon svg {
+    width:  1.1rem;
+    height: 1.1rem;
+  }
+
+  .fin-project-title {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.15rem, 1.5vw, 1.3rem);
+    font-weight:    700;
+    line-height:    1.25;
+    letter-spacing: -0.01em;
+    color:          var(--color-charcoal);
+  }
+
+  .fin-project-desc {
+    font-family: var(--font-body);
+    font-size:   0.9rem;
+    line-height: 1.75;
+    color:       var(--color-secondary);
+    flex:        1;
+  }
+
+  .fin-project-arrow {
+    display:        inline-flex;
+    align-items:    center;
+    font-size:      1rem;
+    color:          var(--color-brass);
+    opacity:        0;
+    transform:      translateX(-6px);
+    transition:     opacity 200ms ease, transform 200ms ease;
+    margin-top:     0.25rem;
+  }
+
+  .fin-project-card:hover .fin-project-arrow {
+    opacity:   1;
+    transform: translateX(0);
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     FAQ SECTION
+  ══════════════════════════════════════════════════════════ */
+
+  .fin-faq-section {
+    background: var(--color-ivory);
+  }
+
+  .fin-faq-layout {
+    display: grid;
+    gap:     3rem;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-faq-layout {
+      grid-template-columns: 1fr 1.4fr;
+      gap:         5rem;
+      align-items: start;
+    }
+  }
+
+  /* ── Sticky heading ───────────────────────────────────────── */
+  .fin-faq-head {
+    position: static;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-faq-head {
+      position: sticky;
+      top: 6rem;
+    }
+  }
+
+  .fin-faq-h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2rem, 3.2vw, 2.85rem);
+    font-weight:    700;
+    line-height:    1.18;
+    letter-spacing: -0.02em;
+    color:          var(--color-charcoal);
+    margin-top:     0.5rem;
+  }
+
+  .fin-faq-sub {
+    font-family: var(--font-body);
+    font-size:   1rem;
+    line-height: 1.8;
+    color:       var(--color-secondary);
+    max-width:   26rem;
+  }
+
+  /* Decorative rotated diamond */
+  .fin-faq-diamond {
+    display:       none;
+    margin-top:    3rem;
+    width:         1.25rem;
+    height:        1.25rem;
+    border:        1.5px solid var(--color-brass);
+    transform:     rotate(45deg);
+    opacity:       0.5;
+  }
+
+  @media (min-width: 1024px) {
+    .fin-faq-diamond { display: block; }
+  }
+
+  /* ── Q&A list ─────────────────────────────────────────────── */
+  .fin-faq-list {
+    display:        flex;
+    flex-direction: column;
+  }
+
+  .fin-faq-item {
+    display:        flex;
+    flex-direction: column;
+    gap:            0.85rem;
+    padding-block:  2rem;
+    border-bottom:  1px solid var(--border-section);
+  }
+
+  .fin-faq-item:first-child {
+    border-top: 1px solid var(--border-section);
+  }
+
+  .fin-faq-item-last {
+    border-bottom: none;
+  }
+
+  .fin-faq-q-row {
+    display:     flex;
+    align-items: flex-start;
+    gap:         1.25rem;
+  }
+
+  .fin-faq-num {
+    font-family:    var(--font-heading);
+    font-size:      0.9rem;
+    font-weight:    700;
+    color:          var(--color-brass);
+    opacity:        0.6;
+    letter-spacing: 0.04em;
+    flex-shrink:    0;
+    margin-top:     0.15rem;
+  }
+
+  .fin-faq-question {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.1rem, 1.5vw, 1.25rem);
+    font-weight:    700;
+    line-height:    1.3;
+    letter-spacing: -0.01em;
+    color:          var(--color-charcoal);
+  }
+
+  .fin-faq-answer {
+    font-family:  var(--font-body);
+    font-size:    0.95rem;
+    line-height:  1.8;
+    color:        var(--color-secondary);
+    padding-left: 2.5rem; /* align under question text */
+  }
+
+</style>

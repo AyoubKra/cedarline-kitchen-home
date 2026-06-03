@@ -1,142 +1,178 @@
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap");
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/sora/400.css";
+@import "@fontsource/sora/600.css";
+@import "@fontsource/sora/700.css";
 @import "tailwindcss";
 
+/* ═══════════════════════════════════════════════════════════
+   CEDARLINE KITCHEN & HOME — DESIGN SYSTEM
+   Source of truth for all tokens, extracted from approved
+   HeroEditorial, CostCalculator, TransformationGallery,
+   ServicesPreview, FinancingPreview components.
+   Do NOT edit unless updating the approved design system.
+═══════════════════════════════════════════════════════════ */
+
 @theme {
-  --color-charcoal: #1f2328;
-  --color-walnut: #6b4e3d;
-  --color-brass: #b08a4a;
-  --color-ivory: #f7f3ee;
-  --color-stone: #e8e2da;
+  /* ── Colors ─────────────────────────────────────────────── */
+  --color-charcoal:  #1f2328;
+  --color-walnut:    #6b4e3d;
+  --color-brass:     #b08a4a;
+  --color-ivory:     #f7f3ee;
+  --color-stone:     #e8e2da;
   --color-secondary: #6b7280;
-  --color-muted: #8b8b8b;
-  --color-white: #ffffff;
+  --color-muted:     #8b8b8b;
+  --color-white:     #ffffff;
 
-  --font-heading: "Cormorant Garamond", Georgia, serif;
-  --font-body: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  /* ── Typography ─────────────────────────────────────────── */
+  --font-heading: "Cormorant Garamond",    ui-sans-serif, system-ui, sans-serif;
+  --font-body:    "Sora", ui-sans-serif, system-ui, sans-serif;
 
-  --spacing-section-mobile: 3rem;
-  --spacing-section-tablet: 4rem;
+  /* ── Section Spacing ────────────────────────────────────── */
+  --spacing-section-mobile:  3rem;
+  --spacing-section-tablet:  4rem;
   --spacing-section-desktop: 6rem;
 }
 
+/* ═══════════════════════════════════════════════════════════
+   BASE RESET
+═══════════════════════════════════════════════════════════ */
+
 @layer base {
   :root {
+    /* Border token for cards, panels, dividers */
     --border-section: rgb(31 35 40 / 0.14);
-    color: var(--color-charcoal);
-    background: var(--color-ivory);
+
+    color:       var(--color-charcoal);
+    background:  var(--color-ivory);
     font-family: var(--font-body);
-    font-size: 16px;
+    font-size:   16px;
     line-height: 1.6;
-    text-rendering: optimizeLegibility;
-    -webkit-font-smoothing: antialiased;
+    text-rendering:          optimizeLegibility;
+    -webkit-font-smoothing:  antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   html {
-    background: var(--color-ivory);
+    background:      var(--color-ivory);
     scroll-behavior: smooth;
   }
 
   body {
-    min-width: 320px;
-    margin: 0;
+    min-width:  320px;
+    margin:     0;
     background: var(--color-ivory);
-    color: var(--color-charcoal);
+    color:      var(--color-charcoal);
+    /* overflow-x clip on body only — does not break sticky children like overflow:hidden would */
+    overflow-x: clip;
   }
 
-  h1,
-  h2,
-  h3,
-  h4,
-  h5,
-  h6 {
-    margin: 0;
-    color: inherit;
-    font-family: var(--font-heading);
-    font-weight: 600;
-    letter-spacing: -0.035em;
+  /* ── Headings ── Sora, no radius, sharp corners ────────── */
+  h1, h2, h3, h4, h5, h6 {
+    margin:       0;
+    color:        inherit;
+    font-family:  var(--font-heading);
+    font-weight:  700;
+    letter-spacing: -0.02em;
+    /* NO border-radius — design uses sharp corners everywhere */
   }
 
   h1 {
-    font-size: clamp(3rem, 6vw, 4.3rem);
-    line-height: 1.3;
+    font-size:   clamp(2.35rem, 4.9vw, 5.05rem);
+    line-height: 1.12;
   }
 
   h2 {
-    font-size: clamp(2.25rem, 4vw, 3.75rem);
+    font-size:   clamp(2rem, 3.5vw, 3rem);
     line-height: 1.2;
   }
 
+  /* h3 has TWO roles — see .h3-title and .h3-label below */
   h3 {
-    font-size: clamp(1rem, 1.8vw, 1.2rem);
-    line-height: 1.2;
+    font-size:   clamp(1.1rem, 1.6vw, 1.35rem);
+    line-height: 1.3;
+  }
+
+  h4 {
+    /* Used for sublabels (scope-grid h4) — body font, uppercase */
+    font-family:    var(--font-body);
+    font-size:      0.9rem;
+    font-weight:    800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
   }
 
   p {
-    font-size: 1rem;
     line-height: 1.7;
-    color: var(--color-charcoal);
+    color:       var(--color-charcoal);
   }
 
   a {
-    color: inherit;
+    color:           inherit;
     text-decoration: none;
   }
 
-  img,
-  picture,
-  video,
-  canvas,
-  svg {
-    display: block;
+  img, picture, video, canvas, svg {
+    display:   block;
     max-width: 100%;
   }
 
-  button,
-  input,
-  textarea,
-  select {
+  button, input, textarea, select {
     font: inherit;
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brass);
+    outline:        2px solid var(--color-brass);
     outline-offset: 3px;
   }
 
-  *,
-  *::before,
-  *::after {
+  /* ── ZERO border-radius globally (approved design is sharp) */
+  *, *::before, *::after {
     border-radius: 0 !important;
   }
 }
 
-@layer components {
-  .container {
-    width: min(100% - 2rem, 76rem);
-    margin-inline: auto;
-  }
+/* ═══════════════════════════════════════════════════════════
+   COMPONENT TOKENS
+   All reusable patterns extracted from the 5 approved files.
+═══════════════════════════════════════════════════════════ */
 
-  @media (min-width: 768px) {
-    .container {
-      width: min(100% - 3rem, 76rem);
-    }
+/* ── Unlayered rules — beat @layer utilities (text-sm, etc.) ─────── */
+p {
+  font-size: 1rem !important; /* 16px everywhere — beats all utility classes */
+}
+
+/* ── Container — unlayered so it beats Tailwind's utility layer ── */
+.container {
+  width:         min(100% - 2rem, 90rem);
+  margin-inline: auto;
+}
+
+@media (min-width: 768px) {
+  .container {
+    width: min(90%, 90rem);
   }
+}
+
+@media (min-width: 1280px) {
+  .container {
+    width: min(88%, 92rem);
+  }
+}
+
+@layer components {
+
+  /* ── Layout ──────────────────────────────────────────────── */
 
   .section {
     padding-block: var(--spacing-section-mobile);
   }
 
   @media (min-width: 768px) {
-    .section {
-      padding-block: var(--spacing-section-tablet);
-    }
+    .section { padding-block: var(--spacing-section-tablet); }
   }
 
   @media (min-width: 1024px) {
-    .section {
-      padding-block: var(--spacing-section-desktop);
-    }
+    .section { padding-block: var(--spacing-section-desktop); }
   }
 
   .section-tight {
@@ -144,138 +180,360 @@
   }
 
   @media (min-width: 768px) {
-    .section-tight {
-      padding-block: 4rem;
-    }
+    .section-tight { padding-block: 4rem; }
   }
 
-  .section h2 {
-    font-family: var(--font-heading);
-    font-size: clamp(2.25rem, 4vw, 3.75rem) !important;
-    font-weight: 600;
-    line-height: 1.2 !important;
-  }
-
-  .section h3 {
-    font-family: var(--font-heading);
-    font-size: clamp(1rem, 1.8vw, 1.3rem);
-    font-weight: 700;
-    line-height: 1.2 !important;
-  }
-
-  .section p:not(.eyebrow):not(.step-number):not(.step-count):not(.time-note) {
-    font-family: var(--font-body);
-    font-size: 1rem !important;
-    font-weight: 400;
-    line-height: 1.7 !important;
-  }
-
-  .section .border {
-    border-color: var(--border-section);
-  }
+  /* ── Eyebrow label ───────────────────────────────────────── */
+  /* Used above every section h2. Always brass, always uppercase. */
 
   .eyebrow {
-    color: var(--color-brass);
-    font-family: var(--font-body);
-    font-size: 0.72rem;
-    font-weight: 700;
+    color:          var(--color-brass);
+    font-family:    var(--font-body);
+    font-size:      0.72rem;
+    font-weight:    600;
     letter-spacing: 0.26em;
-    line-height: 1.3;
+    line-height:    1.3;
     text-transform: uppercase;
   }
 
+  /* ── Cedar separator ─────────────────────────────────────── */
+  /* Brass line + rotated diamond. Used after h2, before intro p. */
+
   .cedar-separator {
-    display: flex;
-    width: fit-content;
+    display:     flex;
+    width:       fit-content;
     align-items: center;
-    gap: 0.9rem;
-    color: var(--color-brass);
+    gap:         0.9rem;
+    color:       var(--color-brass);
   }
 
   .cedar-separator::before {
-    content: "";
-    display: block;
-    height: 1px;
-    width: 3.75rem;
+    content:    "";
+    display:    block;
+    height:     1px;
+    width:      3.75rem;
     background: currentColor;
   }
 
   .cedar-separator::after {
-    content: "";
-    display: block;
-    height: 0.42rem;
-    width: 0.42rem;
-    border: 1px solid currentColor;
+    content:   "";
+    display:   block;
+    height:    0.42rem;
+    width:     0.42rem;
+    border:    1px solid currentColor;
     transform: rotate(45deg);
   }
 
+  /* ── H3 Typography Roles ─────────────────────────────────── */
+  /*
+     Role 1 — .h3-title: Large card heading (service cards, question headings)
+     Role 2 — .h3-label: Small label inside cards (trust cards, financing cards)
+     Use the appropriate class. Default h3 = label size.
+  */
+
+  .h3-title {
+    font-family:  var(--font-heading);
+    font-size:    clamp(1.55rem, 2.2vw, 2.2rem);
+    font-weight:  700;
+    line-height:  1.2;
+    letter-spacing: -0.02em;
+  }
+
+  .h3-label {
+    font-family:  var(--font-heading);
+    font-size:    clamp(1rem, 1.6vw, 1.2rem);
+    font-weight:  600;
+    line-height:  1.3;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── Section header pattern ──────────────────────────────── */
+  /* eyebrow → h2 → cedar-separator → p.section-intro */
+
+  .section-head {
+    width: 100%;
+  }
+
+  .section-intro {
+    margin-top:  1.25rem;
+    width:       100%;
+    font-size:   1rem;
+    line-height: 1.85;
+    color:       var(--color-charcoal);
+  }
+
+  /* ── Buttons ─────────────────────────────────────────────── */
+  /*
+     ALL buttons are sharp (no radius — enforced by * reset above).
+     Base class + one modifier. Never create one-off button styles.
+
+     Variants:
+       .button-primary   → Walnut bg, white text, darker walnut hover
+       .button-secondary → Transparent, brass/70 border, ivory text (for dark bg)
+                           OR transparent, charcoal border, charcoal text (for light bg)
+                           → Use .on-light modifier for light bg context
+       .button-light     → Ivory bg, charcoal text (for dark sections)
+       .button-dark      → Charcoal bg, white text, walnut hover
+  */
+
   .button {
-    display: inline-flex;
-    min-height: 3.35rem;
-    align-items: center;
+    display:         inline-flex;
+    min-height:      3.35rem;
+    align-items:     center;
     justify-content: center;
-    gap: 0.85rem;
-    border-radius: 0;
-    border: 1px solid transparent;
-    padding: 0.95rem 1.65rem;
-    font-family: var(--font-body);
-    font-size: 0.95rem;
-    font-weight: 700;
-    line-height: 1;
-    letter-spacing: 0.01em;
+    gap:             0.85rem;
+    border:          1px solid transparent;
+    padding:         0.95rem 1.65rem;
+    font-family:     var(--font-body);
+    font-size:       0.95rem;
+    font-weight:     700;
+    line-height:     1;
+    letter-spacing:  0.01em;
+    cursor:          pointer;
     transition:
-      transform 180ms ease,
+      transform        180ms ease,
       background-color 180ms ease,
-      border-color 180ms ease,
-      color 180ms ease;
+      border-color     180ms ease,
+      color            180ms ease;
   }
 
   .button:hover {
     transform: translateY(-1px);
   }
 
+  .button:disabled {
+    cursor:    not-allowed;
+    opacity:   0.42;
+    transform: none;
+  }
+
   .button-primary {
-    background: var(--color-walnut);
+    background:   var(--color-walnut);
     border-color: var(--color-walnut);
-    color: var(--color-white);
+    color:        var(--color-white);
   }
 
   .button-primary:hover {
-    background: var(--color-brass);
-    border-color: var(--color-brass);
-    color: var(--color-charcoal);
+    background:   #59402f;
+    border-color: #59402f;
   }
 
+  /* Default secondary: for dark backgrounds (hero, services section) */
   .button-secondary {
-    border-color: rgba(176, 138, 74, 0.7);
-    background: transparent;
-    color: inherit;
+    border-color: rgb(176 138 74 / 0.7);
+    background:   transparent;
+    color:        var(--color-ivory);
   }
 
   .button-secondary:hover {
-    background: rgba(176, 138, 74, 0.12);
+    background:   rgb(176 138 74 / 0.12);
     border-color: var(--color-brass);
+  }
+
+  /* Secondary on light backgrounds (calculator, financing) */
+  .button-secondary.on-light {
+    border-color: var(--color-charcoal);
+    color:        var(--color-charcoal);
+  }
+
+  .button-secondary.on-light:hover {
+    background:   var(--color-stone);
+    border-color: var(--color-charcoal);
   }
 
   .button-light {
-    background: var(--color-ivory);
+    background:   var(--color-ivory);
     border-color: var(--color-ivory);
-    color: var(--color-charcoal);
+    color:        var(--color-charcoal);
   }
 
   .button-light:hover {
-    background: var(--color-brass);
-    border-color: var(--color-brass);
+    background:   var(--color-stone);
+    border-color: var(--color-stone);
   }
 
   .button-dark {
-    background: var(--color-charcoal);
+    background:   var(--color-charcoal);
     border-color: var(--color-charcoal);
-    color: var(--color-white);
+    color:        var(--color-white);
   }
 
   .button-dark:hover {
-    background: var(--color-walnut);
+    background:   var(--color-walnut);
     border-color: var(--color-walnut);
+  }
+
+  /* ── Icon Boxes ──────────────────────────────────────────── */
+  /*
+     All icon boxes: square, sharp, brass border or brass-tint bg.
+     Three sizes used across approved components.
+  */
+
+  .icon-box {
+    display:     inline-grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  /* Small: trust cards in calculator (3.75rem) */
+  .icon-box-sm {
+    height:     3.75rem;
+    width:      3.75rem;
+    background: rgb(176 138 74 / 0.12);
+    color:      var(--color-brass);
+  }
+
+  /* Medium: question icons in calculator (4.25rem) */
+  .icon-box-md {
+    height:     4.25rem;
+    width:      4.25rem;
+    background: rgb(176 138 74 / 0.12);
+    color:      var(--color-brass);
+  }
+
+  /* Large: service cards, financing icons (4.4–5.7rem, brass border) */
+  .icon-box-lg {
+    height:       4.7rem;
+    width:        4.7rem;
+    border:       1px solid rgb(176 138 74 / 0.5);
+    color:        var(--color-brass);
+  }
+
+  .icon-box svg {
+    height:           1.65rem;
+    width:            1.65rem;
+    fill:             none;
+    stroke:           currentColor;
+    stroke-linecap:   square;
+    stroke-linejoin:  miter;
+    stroke-width:     1.8;
+  }
+
+  .icon-box-lg svg {
+    height:       3.2rem;
+    width:        3.2rem;
+    stroke-width: 1.45;
+  }
+
+  /* ── Cards — Light background context ───────────────────── */
+  /* Calculator option cards, transformation cards, financing cards */
+
+  .card-light {
+    border:     1px solid var(--border-section);
+    background: rgb(255 255 255 / 0.58);
+    /* NO border-radius */
+  }
+
+  /* ── Cards — Dark background context ────────────────────── */
+  /* Service cards on charcoal bg */
+
+  .card-dark {
+    border:     1px solid rgb(232 226 218 / 0.18);
+    background: rgb(255 255 255 / 0.035);
+    /* NO border-radius */
+  }
+
+  .card-dark:hover {
+    border-color: rgb(176 138 74 / 0.75);
+    background:   rgb(255 255 255 / 0.07);
+  }
+
+  /* ── SVG Icon system ─────────────────────────────────────── */
+  /* All inline SVGs across the design follow this exact stroke style */
+
+  .cedar-icon {
+    fill:            none;
+    stroke:          currentColor;
+    stroke-linecap:  square;
+    stroke-linejoin: miter;
+    stroke-width:    1.8;
+    display:         block;
+  }
+
+  /* ── Form Inputs ─────────────────────────────────────────── */
+  /* Sharp, 1px charcoal-tint border, walnut focus */
+
+  .input {
+    min-height:  3.25rem;
+    border:      1px solid var(--border-section);
+    background:  var(--color-white);
+    color:       var(--color-charcoal);
+    padding:     0.85rem 1rem;
+    font-family: var(--font-body);
+    font-size:   1rem;
+    transition:  border-color 180ms ease;
+    /* NO border-radius */
+  }
+
+  .input:focus {
+    outline:      none;
+    border-color: var(--color-walnut);
+  }
+
+  .input::placeholder {
+    color: var(--color-muted);
+  }
+
+  /* Input on dark background (footer) */
+  .input-dark {
+    border:     1px solid rgb(232 226 218 / 0.22);
+    background: rgb(255 255 255 / 0.04);
+    color:      var(--color-white);
+  }
+
+  .input-dark::placeholder {
+    color: rgb(232 226 218 / 0.68);
+  }
+
+  /* ── Brass decorative line ───────────────────────────────── */
+  /* Horizontal rule under card heading (service cards) */
+
+  .card-rule {
+    display:    block;
+    height:     1px;
+    width:      2rem;
+    background: var(--color-brass);
+  }
+
+  /* ── Section backgrounds ─────────────────────────────────── */
+
+  .bg-charcoal { background-color: var(--color-charcoal); }
+  .bg-ivory    { background-color: var(--color-ivory); }
+  .bg-stone    { background-color: var(--color-stone); }
+
+  /* Dark section with brass radial glow (services, hero) */
+  .bg-dark-premium {
+    background:
+      radial-gradient(circle at 86% 16%, rgb(176 138 74 / 0.18), transparent 24rem),
+      var(--color-charcoal);
+  }
+
+  /* Light section with brass radial glow (transformations) */
+  .bg-light-premium {
+    background:
+      radial-gradient(circle at 88% 18%, rgb(176 138 74 / 0.11), transparent 25rem),
+      var(--color-ivory);
+  }
+
+  /* ── Typography inside sections ──────────────────────────── */
+
+  .section h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2rem, 3.5vw, 3rem);
+    font-weight:    700;
+    line-height:    1.2;
+    letter-spacing: -0.02em;
+  }
+
+  /* Section p body copy */
+  .section p:not(.eyebrow):not(.step-count):not(.time-note) {
+    font-family: var(--font-body);
+    font-size:   1rem;
+    font-weight: 400;
+    line-height: 1.7;
+  }
+
+  .section .border {
+    border-color: var(--border-section);
   }
 }

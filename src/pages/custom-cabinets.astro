@@ -1,8 +1,209 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import CtaSection from "../components/CtaSection.astro";
+
+const benefits = [
+  { title: "Built to Your Space",  copy: "Every cabinet sized and configured to maximize your specific room — no fillers, no wasted inches.",  svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 34V10l14-6 14 6v24H6z"/><path d="M14 34V22h12v12"/></svg>` },
+  { title: "Handcrafted Quality",  copy: "Solid wood construction and dovetail joinery that holds up to daily family life for decades.",         svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 32L28 12m0 0l4-4 4 4-4 4M16 24l-4 8 8-4"/></svg>` },
+  { title: "Unlimited Style",      copy: "Hundreds of door styles, finishes, and hardware combinations — from shaker to modern slab.",           svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="24" height="24" rx="3"/><circle cx="28" cy="20" r="2" fill="currentColor"/></svg>` },
+  { title: "Smart Storage",        copy: "Pull-out shelves, deep drawers, lazy Susans — organizational features built in from day one.",         svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="28" height="8" rx="1"/><rect x="6" y="18" width="28" height="8" rx="1"/><rect x="6" y="30" width="12" height="4" rx="1"/></svg>` },
+  { title: "Lifetime Investment",  copy: "Custom cabinetry adds real, lasting value to your home — and looks better for longer.",                svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6,30 16,18 24,24 36,10"/><polyline points="28,10 36,10 36,18"/></svg>` },
+];
+
+const services = [
+  { title: "Kitchen Cabinetry",     copy: "Floor-to-ceiling custom storage designed around how you cook and gather.",            img: "/images/before-after/ba-cabinets-raleigh-after.png" },
+  { title: "Bathroom Vanities",     copy: "Custom vanity cabinetry built to fit your bathroom's exact footprint.",               img: "/images/before-after/ba-cabinets-morrisville-after.png" },
+  { title: "Pantry & Larder",       copy: "Walk-in pantry systems with designated zones for every category.",                   img: "/images/before-after/ba-cabinets-garner-after.png" },
+  { title: "Mudroom & Entryway",    copy: "Built-in lockers, hooks, and cubbies that make coming home easier.",                  img: "/images/transformation-cabinets-raleigh.webp" },
+  { title: "Home Office Built-Ins", copy: "Wall-to-wall shelving, desks, and file storage that look as good as they function.",  img: "/images/before-after/ba-cabinets-raleigh-before.png" },
+  { title: "Crown & Trim Details",  copy: "Crown molding, light rails, and furniture feet that elevate the entire installation.",img: "/images/before-after/ba-cabinets-garner-before.png" },
+];
+
+const steps = [
+  { num: "01", title: "Design Consultation", copy: "We measure your space and explore your style, storage needs, and budget.",          svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h24a1 1 0 011 1v14a1 1 0 01-1 1H10l-6 6V7a1 1 0 011-1z"/></svg>` },
+  { num: "02", title: "3D Layout",           copy: "We present a detailed rendering so you can see your cabinets before they're built.", svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M10 16h12M16 10v12"/></svg>` },
+  { num: "03", title: "Material Selection",  copy: "Choose your wood species, door style, finish, and hardware with our guidance.",      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2" width="20" height="28" rx="2"/><path d="M10 10h12M10 16h12M10 22h8"/></svg>` },
+  { num: "04", title: "Expert Installation", copy: "Certified installers bring every piece together with precision and care.",            svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 26L22 10m0 0l3-3 3 3-3 3M14 18l-4 6 6-4"/></svg>` },
+  { num: "05", title: "Final Inspection",    copy: "We adjust every hinge and drawer glide until everything is exactly right.",          svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="12"/><path d="M10 16l4 4 8-8"/></svg>` },
+];
 ---
 
 <Layout
   title="Custom Cabinets | Cedarline Kitchen & Home"
-  description="Custom cabinets page for Cedarline Kitchen & Home."
-/>
+  description="Cedarline builds custom cabinets for Triangle kitchens, bathrooms, and living spaces — handcrafted to your exact space, style, and storage needs."
+>
+
+  <!-- ─── Hero: wide image left (60%), narrow text right ─── -->
+  <section class="srv-hero">
+    <div class="srv-hero-img-wide">
+      <img src="/images/transformation-cabinets-raleigh.webp" alt="Custom cabinets by Cedarline" />
+    </div>
+    <div class="srv-hero-text">
+      <div class="srv-hero-text-inner">
+        <p class="eyebrow mb-5">Custom Cabinets</p>
+        <h1 class="srv-h1">Storage that's<br><span>built just for you.</span></h1>
+        <span class="cedar-separator mt-6" aria-hidden="true"></span>
+        <p class="srv-hero-body mt-8">No stock sizes. No compromises. Every cabinet we build is designed around your space, your style, and the way your family actually lives.</p>
+        <div class="srv-hero-buttons mt-10">
+          <a class="button button-primary min-w-48 justify-between" href="/contact">Design My Cabinets <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary min-w-48 justify-between" href="/our-work">View Our Work <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Benefits ─── -->
+  <section class="srv-benefits section">
+    <div class="container">
+      <p class="eyebrow mb-4">Why Go Custom?</p>
+      <h2 class="srv-section-h2">Cabinets designed for your home — not the average one.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <div class="srv-benefits-grid mt-14">
+        {benefits.map((b) => (
+          <div class="srv-benefit-card">
+            <div class="srv-benefit-icon" aria-hidden="true" set:html={b.svg}></div>
+            <h3 class="srv-benefit-title">{b.title}</h3>
+            <p class="srv-benefit-copy">{b.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── What We Do ─── -->
+  <section class="srv-services section">
+    <div class="container">
+      <p class="eyebrow mb-4">What We Build</p>
+      <h2 class="srv-section-h2">Custom cabinetry for every room in your home.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <p class="srv-services-intro mt-6">From the kitchen to the mudroom, every cabinet we install is built to your exact specifications with materials and hardware chosen by you.</p>
+      <div class="srv-services-grid mt-12">
+        {services.map((s) => (
+          <div class="srv-service-card">
+            <div class="srv-service-img-wrap"><img src={s.img} alt={s.title} /></div>
+            <h3 class="srv-service-title">{s.title}</h3>
+            <p class="srv-service-copy">{s.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Process ─── -->
+  <section class="srv-process section">
+    <div class="container">
+      <p class="eyebrow mb-4">Our Process</p>
+      <h2 class="srv-section-h2">From vision to installation — seamlessly handled.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <div class="srv-steps mt-14">
+        {steps.map((s) => (
+          <div class="srv-step">
+            <div class="srv-step-icon-wrap">
+              <span class="srv-step-num">{s.num}</span>
+              <div class="srv-step-icon" set:html={s.svg}></div>
+            </div>
+            <h3 class="srv-step-title">{s.title}</h3>
+            <p class="srv-step-copy">{s.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    eyebrow="Ready to Build?"
+    heading={"Let's design your\ncustom cabinets."}
+    body="Share your space and we'll design cabinetry that fits perfectly, looks beautiful, and works exactly the way you need it to."
+    primaryLabel="Design My Cabinets"
+    secondaryLabel="View Our Work"
+    secondaryHref="/our-work"
+  />
+
+</Layout>
+
+<style>
+  /* ── Hero: wide image left, text right ── */
+  .srv-hero {
+    display:    grid;
+    min-height: 76vh;
+    background: var(--color-charcoal);
+    overflow:   hidden;
+  }
+  @media (min-width: 1024px) { .srv-hero { grid-template-columns: 1.5fr 1fr; } }
+
+  .srv-hero-img-wide {
+    position: relative; overflow: hidden; max-height: 42vh;
+  }
+  @media (min-width: 1024px) { .srv-hero-img-wide { max-height: none; } }
+  .srv-hero-img-wide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+
+  .srv-hero-text {
+    display:         flex;
+    align-items:     center;
+    padding-block:   6rem 4rem;
+    padding-inline:  3rem max(1.5rem, (100vw - 92rem) / 2);
+    background:
+      radial-gradient(ellipse at 100% 40%, rgb(176 138 74 / 0.13), transparent 55%),
+      var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+  @media (max-width: 1023px) { .srv-hero-text { padding-inline: max(1.5rem, (100vw - 92rem) / 2); } }
+
+  .srv-hero-text-inner { max-width: 36rem; }
+
+  .srv-h1 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2.25rem, 4.5vw, 4.25rem);
+    font-weight:    700;
+    line-height:    1.08;
+    letter-spacing: -0.025em;
+    color:          var(--color-ivory);
+    margin-top:     0.75rem;
+  }
+  .srv-h1 span { color: var(--color-brass); }
+
+  .srv-hero-body { font-size: 1.0625rem; line-height: 1.8; color: rgb(232 226 218 / 0.75); max-width: 32rem; }
+  .srv-hero-buttons { display: flex; flex-wrap: wrap; flex-direction: row; gap: 1rem; }
+
+  /* ── Benefits ── */
+  .srv-benefits { background: var(--color-ivory); }
+  .srv-section-h2 { font-family: var(--font-heading); font-size: clamp(1.75rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-charcoal); max-width: 52rem; margin-top: 0.5rem; }
+  .srv-sep-center { display: block; margin-inline: auto; }
+  .srv-benefits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  @media (min-width: 768px)  { .srv-benefits-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .srv-benefits-grid { grid-template-columns: repeat(5, 1fr); } }
+  .srv-benefit-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.875rem; }
+  .srv-benefit-icon { width: 3rem; height: 3rem; color: var(--color-brass); background: rgb(176 138 74 / 0.08); border-radius: 50%; padding: 0.625rem; }
+  .srv-benefit-icon svg { width: 100%; height: 100%; }
+  .srv-benefit-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-charcoal); }
+  .srv-benefit-copy  { font-size: 0.875rem; line-height: 1.65; color: var(--color-secondary); }
+
+  /* ── What We Do ── */
+  .srv-services { background: var(--color-stone); }
+  .srv-services-intro { font-size: 1rem; line-height: 1.75; color: var(--color-secondary); max-width: 48rem; }
+  .srv-services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  @media (min-width: 768px)  { .srv-services-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .srv-services-grid { grid-template-columns: repeat(6, 1fr); gap: 1rem; } }
+  .srv-service-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.875rem; }
+  .srv-service-img-wrap { width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 0.375rem; }
+  .srv-service-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.4s ease; }
+  .srv-service-card:hover .srv-service-img-wrap img { transform: scale(1.04); }
+  .srv-service-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-charcoal); }
+  .srv-service-copy  { font-size: 0.8125rem; line-height: 1.65; color: var(--color-secondary); }
+
+  /* ── Process ── */
+  .srv-process { background: var(--color-ivory); }
+  .srv-steps { display: grid; position: relative; gap: 1px; background: rgb(31 35 40 / 0.08); }
+  @media (min-width: 640px)  { .srv-steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .srv-steps { grid-template-columns: repeat(5, 1fr); } }
+  @media (min-width: 1024px) {
+    .srv-steps::before { content: ""; position: absolute; top: 4rem; left: 10%; right: 10%; height: 1px; background: repeating-linear-gradient(to right, rgb(176 138 74 / 0.45) 0, rgb(176 138 74 / 0.45) 6px, transparent 6px, transparent 12px); z-index: 0; }
+  }
+  .srv-step { display: flex; flex-direction: column; align-items: flex-start; gap: 0.875rem; padding: 2.5rem 1.5rem; background: var(--color-ivory); position: relative; z-index: 1; }
+  .srv-step-icon-wrap { position: relative; width: 3.5rem; height: 3.5rem; border: 1px solid rgb(176 138 74 / 0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--color-ivory); }
+  .srv-step-num { position: absolute; top: -0.5rem; right: -0.5rem; font-family: var(--font-heading); font-size: 0.625rem; font-weight: 700; color: var(--color-brass); background: var(--color-ivory); padding: 0.1rem 0.25rem; line-height: 1; }
+  .srv-step-icon { width: 1.5rem; height: 1.5rem; color: var(--color-brass); }
+  .srv-step-icon svg { width: 100%; height: 100%; }
+  .srv-step-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-charcoal); }
+  .srv-step-copy  { font-size: 0.875rem; line-height: 1.65; color: var(--color-secondary); }
+</style>

@@ -1,29 +1,2321 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import BlogPreview from "../components/sections/BlogPreview.astro";
-import CostCalculator from "../components/sections/CostCalculator.astro";
-import FamilyTrust from "../components/sections/FamilyTrust.astro";
-import FinalCTA from "../components/sections/FinalCTA.astro";
-import FinancingPreview from "../components/sections/FinancingPreview.astro";
-import HeroEditorial from "../components/sections/HeroEditorial.astro";
-import ProcessSteps from "../components/sections/ProcessSteps.astro";
-import ServiceAreasPreview from "../components/sections/ServiceAreasPreview.astro";
-import ServicesPreview from "../components/sections/ServicesPreview.astro";
-import TransformationGallery from "../components/sections/TransformationGallery.astro";
+import CtaSection from "../components/CtaSection.astro";
+
+const trustBadges = [
+  {
+    title: "No email required",
+    copy: "See your range instantly before sharing any details.",
+    icon: "mail",
+  },
+  {
+    title: "Built for real remodels",
+    copy: "Planning ranges are based around $15K-$60K+ kitchen and home projects.",
+    icon: "home",
+  },
+  {
+    title: "Helpful for early planning",
+    copy: "Use the result to understand scope, finishes, and next steps.",
+    icon: "bulb",
+  },
+  {
+    title: "Financing-friendly",
+    copy: "A clear estimate helps homeowners plan timing and payment options.",
+    icon: "dollar",
+  },
+];
+
+const projectOptions = [
+  {
+    value: "Kitchen Remodel",
+    label: "Kitchen Remodel",
+    copy: "Transform your cooking and gathering space.",
+    image: "/images/transformation-kitchen-cary.webp",
+  },
+  {
+    value: "Bathroom Remodel",
+    label: "Bathroom Remodel",
+    copy: "Refresh comfort, storage, and daily function.",
+    image: "/images/transformation-bath-apex.webp",
+  },
+  {
+    value: "Home Addition",
+    label: "Home Addition",
+    copy: "Add connected space that feels original.",
+    image: "/images/transformation-addition-wake-forest.webp",
+  },
+  {
+    value: "Cabinet Refacing",
+    label: "Cabinet Refacing",
+    copy: "Update doors, hardware, trim, and finish.",
+    image: "/images/before-after/ba-cabinets-morrisville-after.png",
+  },
+  {
+    value: "Cabinets",
+    label: "Cabinets",
+    copy: "Plan built-in storage and tailored cabinet details.",
+    image: "/images/transformation-cabinets-raleigh.webp",
+  },
+  {
+    value: "Countertops",
+    label: "Countertops",
+    copy: "Plan durable surfaces with a polished look.",
+    image: "/images/cedarline-hero-kitchen.webp",
+  },
+];
+
+const sizeOptions = [
+  ["Small", "Focused updates, compact rooms, or single-surface improvements."],
+  ["Medium", "A fuller room remodel with several material and layout decisions."],
+  ["Large", "Whole-room, addition, or multi-area project planning."],
+];
+
+const finishOptions = [
+  ["Standard", "Durable materials, clean selections, and practical improvements."],
+  ["Premium", "Elevated finishes, upgraded details, and a more tailored feel."],
+  ["Luxury", "High-end materials, custom details, and broader project scope."],
+];
+
+const layoutOptions = [
+  "No layout change",
+  "Minor layout change",
+  "Major layout change",
+];
+
+const timelineOptions = [
+  "Flexible",
+  "1-3 months",
+  "As soon as possible",
+];
+
+const categories = [
+  { label: "All Projects", value: "all" },
+  { label: "Kitchens", value: "kitchens" },
+  { label: "Bathrooms", value: "bathrooms" },
+  { label: "Cabinets", value: "cabinets" },
+  { label: "Additions", value: "additions" },
+];
+
+const projects = [
+  {
+    category: "kitchens",
+    type: "Kitchen Remodel",
+    city: "Cary, NC",
+    beforeImage: "/images/before-after/ba-kitchen-cary-before.png",
+    afterImage:  "/images/before-after/ba-kitchen-cary-after.png",
+    copy: "From closed-off and dated to warm, open, and built for gatherings.",
+  },
+  {
+    category: "kitchens",
+    type: "Kitchen Remodel",
+    city: "Raleigh, NC",
+    beforeImage: "/images/before-after/ba-kitchen-raleigh-before.png",
+    afterImage:  "/images/before-after/ba-kitchen-raleigh-after.png",
+    copy: "Walnut cabinetry, brass details, and better flow for everyday family life.",
+  },
+  {
+    category: "kitchens",
+    type: "Kitchen Remodel",
+    city: "Wake Forest, NC",
+    beforeImage: "/images/before-after/ba-kitchen-wake-forest-before.png",
+    afterImage:  "/images/before-after/ba-kitchen-wake-forest-after.png",
+    copy: "A brighter cooking zone with improved storage, lighting, and sightlines.",
+  },
+  {
+    category: "bathrooms",
+    type: "Bathroom Remodel",
+    city: "Apex, NC",
+    beforeImage: "/images/before-after/ba-bathroom-apex-before.png",
+    afterImage:  "/images/before-after/ba-bathroom-apex-after.png",
+    copy: "Outdated layout transformed into a timeless, comfortable retreat.",
+  },
+  {
+    category: "bathrooms",
+    type: "Bathroom Remodel",
+    city: "Durham, NC",
+    beforeImage: "/images/before-after/ba-bathroom-durham-before.png",
+    afterImage:  "/images/before-after/ba-bathroom-durham-after.png",
+    copy: "Better storage, brighter finishes, and a calmer morning routine.",
+  },
+  {
+    category: "bathrooms",
+    type: "Bathroom Remodel",
+    city: "Chapel Hill, NC",
+    beforeImage: "/images/before-after/ba-bathroom-chapel-hill-before.png",
+    afterImage:  "/images/before-after/ba-bathroom-chapel-hill-after.png",
+    copy: "A practical bath refreshed with warm wood, stone, and brass details.",
+  },
+  {
+    category: "cabinets",
+    type: "Cabinet Refacing",
+    city: "Raleigh, NC",
+    beforeImage: "/images/before-after/ba-cabinets-raleigh-before.png",
+    afterImage:  "/images/before-after/ba-cabinets-raleigh-after.png",
+    copy: "A fresh new look with refaced cabinets and thoughtful details.",
+  },
+  {
+    category: "cabinets",
+    type: "Cabinet Refacing",
+    city: "Morrisville, NC",
+    beforeImage: "/images/before-after/ba-cabinets-morrisville-before.png",
+    afterImage:  "/images/before-after/ba-cabinets-morrisville-after.png",
+    copy: "Existing cabinet boxes upgraded with cleaner doors, trim, and hardware.",
+  },
+  {
+    category: "cabinets",
+    type: "Cabinet Refacing",
+    city: "Garner, NC",
+    beforeImage: "/images/before-after/ba-cabinets-garner-before.png",
+    afterImage:  "/images/before-after/ba-cabinets-garner-after.png",
+    copy: "A refined cabinet refresh that keeps the footprint and upgrades the feel.",
+  },
+  {
+    category: "additions",
+    type: "Home Addition",
+    city: "Wake Forest, NC",
+    beforeImage: "/images/before-after/ba-addition-wake-forest-before.png",
+    afterImage:  "/images/before-after/ba-addition-wake-forest-after.png",
+    copy: "Extra living space designed to feel connected to the original home.",
+  },
+  {
+    category: "additions",
+    type: "Home Addition",
+    city: "Holly Springs, NC",
+    beforeImage: "/images/before-after/ba-addition-holly-springs-before.png",
+    afterImage:  "/images/before-after/ba-addition-holly-springs-after.png",
+    copy: "A family room addition with natural light, warm finishes, and built-in storage.",
+  },
+  {
+    category: "additions",
+    type: "Home Addition",
+    city: "Fuquay-Varina, NC",
+    beforeImage: "/images/before-after/ba-addition-fuquay-varina-before.png",
+    afterImage:  "/images/before-after/ba-addition-fuquay-varina-after.png",
+    copy: "New square footage planned around gathering, comfort, and daily use.",
+  },
+];
+
+const initialProjects = [projects[0], projects[3], projects[6]];
+
+const services = [
+  {
+    title: "Kitchen Remodeling",
+    copy: "Warm, functional kitchens planned around storage, flow, gathering, and daily use.",
+    href: "/kitchen-remodeling",
+    icon: "kitchen",
+  },
+  {
+    title: "Bathroom Remodeling",
+    copy: "Brighter, more comfortable bathrooms with practical layouts and refined finishes.",
+    href: "/bathroom-remodeling",
+    icon: "bathroom",
+  },
+  {
+    title: "Home Additions",
+    copy: "New living space designed to feel connected to the original home.",
+    href: "/home-additions",
+    icon: "addition",
+  },
+  {
+    title: "Cabinet Refacing",
+    copy: "A cleaner high-end look using existing cabinet boxes, new doors, details, and hardware.",
+    href: "/cabinet-refacing",
+    icon: "cabinet",
+  },
+  {
+    title: "Custom Cabinets",
+    copy: "Built-in storage, cabinet details, and tailored solutions for the way your home works.",
+    href: "/custom-cabinets",
+    icon: "custom",
+  },
+  {
+    title: "Countertops",
+    copy: "Durable surfaces selected for warmth, daily use, and a polished finished look.",
+    href: "/countertops",
+    icon: "countertop",
+  },
+];
+
+const planningCards = [
+  {
+    title: "Flexible project planning",
+    text: "Financing options that adapt to your timeline and priorities.",
+    icon: "calendar",
+  },
+  {
+    title: "Clear next steps",
+    text: "Simple, straightforward process from start to finish.",
+    icon: "clipboard",
+  },
+  {
+    title: "Helpful investment guidance",
+    text: "Make informed decisions with confidence and clarity.",
+    icon: "chart",
+  },
+];
+
+const processSteps = [
+  {
+    number: "01",
+    title: "Plan",
+    copy: "We learn about your home, goals, budget, timeline, and the way your family uses the space.",
+    icon: "plan",
+  },
+  {
+    number: "02",
+    title: "Design",
+    copy: "We shape the layout, materials, finishes, and project scope before construction begins.",
+    icon: "design",
+  },
+  {
+    number: "03",
+    title: "Build",
+    copy: "Our team manages the work with clear communication, clean jobsite habits, and respect for your home.",
+    icon: "build",
+  },
+  {
+    number: "04",
+    title: "Walkthrough",
+    copy: "We review the finished space with you and make sure the details feel complete.",
+    icon: "walkthrough",
+  },
+];
+
+const trustPoints = [
+  { label: "Friendly planning conversations", icon: "chat" },
+  { label: "Respectful jobsite habits",       icon: "shield" },
+  { label: "Clear project expectations",      icon: "list" },
+  { label: "Premium materials and craftsmanship", icon: "gem" },
+  { label: "Local Triangle service",          icon: "pin" },
+];
+
+const serviceAreas = [
+  "Raleigh",
+  "Cary",
+  "Apex",
+  "Wake Forest",
+  "Holly Springs",
+  "Durham",
+  "Chapel Hill",
+  "Morrisville",
+  "Garner",
+  "Fuquay-Varina",
+];
+
+const blogPosts = [
+  "Kitchen Remodeling Costs in Raleigh and the Triangle",
+  "Cabinet Refacing vs. Cabinet Replacement",
+  "How to Plan a Kitchen Remodel Without Surprises",
+];
 ---
 
 <Layout
   title="Cedarline Kitchen & Home | Triangle Kitchen & Home Remodeling"
   description="Cedarline Kitchen & Home is a family-owned design-build remodeling concept for kitchens, bathrooms, additions, cabinets, and countertops across the Triangle."
 >
-  <HeroEditorial />
-  <CostCalculator />
-  <TransformationGallery />
-  <ServicesPreview />
-  <ProcessSteps />
-  <FinancingPreview />
-  <FamilyTrust />
-  <ServiceAreasPreview />
-  <BlogPreview />
-  <FinalCTA />
+  <!-- ─── Hero ─── -->
+  <section class="cedarline-hero relative isolate overflow-hidden bg-charcoal text-ivory">
+    <div class="absolute inset-0 -z-10 opacity-30" aria-hidden="true"></div>
+    <div class="container grid min-h-[760px] items-center gap-12 pb-12 pt-12 lg:min-h-[820px] lg:grid-cols-[0.9fr_1.1fr] lg:pb-20 lg:pt-20">
+      <div class="relative z-10 max-w-3xl">
+        <p class="eyebrow mb-6 text-brass">Family-owned. Design-build focused. Serving the Triangle.</p>
+        <h1 class="hero-title max-w-4xl text-ivory">
+          Premium kitchen and home remodeling for families across
+          <span>The Triangle.</span>
+        </h1>
+        <span class="cedar-separator mt-6" aria-hidden="true"></span>
+        <p class="mt-8 max-w-2xl text-lg leading-9 text-ivory/82">
+          Cedarline Kitchen &amp; Home is a family-owned design-build remodeling company creating warm, functional,
+          high-end kitchens, bathrooms, additions, cabinets, and countertops for homeowners in Raleigh, Cary, Apex, Wake
+          Forest, Durham, and nearby Triangle communities.
+        </p>
+        <div class="mt-10 flex flex-col gap-4 sm:flex-row">
+          <a class="button button-primary min-w-56 justify-between" href="/contact">Plan My Remodel <span aria-hidden="true">-></span></a>
+          <a class="button button-secondary min-w-64 justify-between text-ivory" href="#transformations">
+            View Transformations <span aria-hidden="true">-></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-media relative min-h-[450px] lg:min-h-[640px]" aria-label="Warm remodeled kitchen interior">
+        <div class="absolute right-0 top-0 h-[76%] w-[84%] border border-brass/30 bg-charcoal/30"></div>
+        <div class="absolute right-[7%] top-[10%] h-[67%] w-[82%] overflow-hidden border border-ivory/35 bg-stone">
+          <img
+            src="/images/cedarline-hero-kitchen.webp"
+            width="1400"
+            height="1400"
+            alt="Warm walnut kitchen remodel with stone countertops and brass details"
+            class="h-full w-full object-cover"
+            fetchpriority="high"
+          />
+        </div>
+        <div class="absolute left-0 top-[48%] w-[56%] border border-ivory/45 bg-charcoal p-0 shadow-none">
+          <div class="aspect-[4/3] overflow-hidden bg-stone">
+            <img
+              src="/images/transformation-cabinets-raleigh.webp"
+              width="900"
+              height="900"
+              alt="Walnut cabinet and countertop detail in a remodeled kitchen"
+              class="h-full w-full object-cover"
+              loading="lazy"
+            />
+          </div>
+        </div>
+        <div class="absolute bottom-5 right-[10%] hidden border border-brass/35 bg-charcoal/80 px-8 py-7 md:block">
+          <span class="absolute -left-1 -top-1 h-2 w-2 rotate-45 bg-brass" aria-hidden="true"></span>
+          <span class="absolute -left-1 -bottom-1 h-2 w-2 rotate-45 bg-brass" aria-hidden="true"></span>
+          <p class="max-w-64 text-lg leading-8 text-ivory">Designed for homes that are lived in every day.</p>
+        </div>
+        <span class="absolute left-[18%] top-[16%] hidden h-64 w-10 bg-walnut/50 lg:block" aria-hidden="true"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Cost Calculator ─── -->
+  <section class="section bg-stone" id="calculator">
+    <div class="container grid gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:items-start">
+      <div>
+        <p class="eyebrow mb-4">Remodel planning tool</p>
+        <h2>Get a rough idea of your remodel investment.</h2>
+        <span class="cedar-separator mt-5" aria-hidden="true"></span>
+        <p class="mt-5 max-w-xl text-lg leading-8">
+          Answer a few guided questions and see a planning range for your project. No email required.
+        </p>
+
+        <div class="mt-8 grid gap-4 sm:grid-cols-2">
+          {
+            trustBadges.map((badge) => (
+              <div class="trust-card">
+                <span class="trust-icon" aria-hidden="true">
+                  {badge.icon === "mail" && (
+                    <svg viewBox="0 0 24 24"><path d="M4 7h16v10H4V7Zm0 0 8 6 8-6" /></svg>
+                  )}
+                  {badge.icon === "home" && (
+                    <svg viewBox="0 0 24 24"><path d="m4 11 8-7 8 7v9H7v-7h10v7" /></svg>
+                  )}
+                  {badge.icon === "bulb" && (
+                    <svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M8 14a6 6 0 1 1 8 0c-.9.8-1.2 1.7-1.2 2H9.2c0-.3-.3-1.2-1.2-2Z" /></svg>
+                  )}
+                  {badge.icon === "dollar" && (
+                    <svg viewBox="0 0 24 24"><path d="M12 4v16M16 8.5C15.4 7.6 14.2 7 12.6 7h-1.1C9.6 7 8.4 8 8.4 9.4c0 1.5 1.2 2.2 3.6 2.6 2.4.4 3.6 1.1 3.6 2.6 0 1.4-1.2 2.4-3.1 2.4h-1.1c-1.6 0-2.8-.6-3.4-1.5" /></svg>
+                  )}
+                </span>
+                <h3>{badge.title}</h3>
+                <p>{badge.copy}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <div class="planner-card" data-planner>
+        <div class="planner-topline">
+          <p class="step-count" data-step-count>Step 1 of 4</p>
+          <div class="progress-track" aria-hidden="true">
+            <span data-progress-bar></span>
+          </div>
+          <p class="time-note">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6v-9Z" /></svg>
+            Takes 1-2 minutes
+          </p>
+        </div>
+
+        <div class="planner-body">
+          <div class="step-panel" data-step-panel="1">
+            <div class="question-heading">
+              <span class="question-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M6 10V5h12v5M4 10h16v10H4V10Zm4 3h3m2 0h3m-8 3h3m2 0h3" /></svg>
+              </span>
+              <div>
+                <p class="eyebrow">Question 1</p>
+                <h3 id="question-project">What are you planning?</h3>
+                <p>Choose the option that best describes your project.</p>
+              </div>
+            </div>
+
+            <div class="option-grid project-grid" role="group" aria-labelledby="question-project">
+              {
+                projectOptions.map((option) => (
+                  <button class="option-card image-option" type="button" data-option="projectType" data-value={option.value} aria-pressed="false">
+                    <span class="checkmark" aria-hidden="true">✓</span>
+                    <img src={option.image} width="900" height="900" alt="" loading="lazy" />
+                    <strong>{option.label}</strong>
+                    <span>{option.copy}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="step-panel hidden" data-step-panel="2">
+            <div class="question-heading">
+              <span class="question-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 16h16M6 16V8h12v8M9 8V5h6v3" /></svg>
+              </span>
+              <div>
+                <p class="eyebrow">Question 2</p>
+                <h3 id="question-size">How large is the project?</h3>
+                <p>Pick the size that feels closest right now.</p>
+              </div>
+            </div>
+
+            <div class="option-grid three-grid" role="group" aria-labelledby="question-size">
+              {
+                sizeOptions.map(([label, copy]) => (
+                  <button class="option-card text-option" type="button" data-option="projectSize" data-value={label} aria-pressed="false">
+                    <strong>{label}</strong>
+                    <span>{copy}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="step-panel hidden" data-step-panel="3">
+            <div class="question-heading">
+              <span class="question-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="m12 3 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7L6.8 19l1-5.8-4.2-4.1 5.8-.8L12 3Z" /></svg>
+              </span>
+              <div>
+                <p class="eyebrow">Question 3</p>
+                <h3 id="question-finish">What finish level are you considering?</h3>
+                <p>Choose the level that best matches your goals.</p>
+              </div>
+            </div>
+
+            <div class="option-grid three-grid" role="group" aria-labelledby="question-finish">
+              {
+                finishOptions.map(([label, copy]) => (
+                  <button class="option-card text-option" type="button" data-option="finishLevel" data-value={label} aria-pressed="false">
+                    <strong>{label}</strong>
+                    <span>{copy}</span>
+                  </button>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="step-panel hidden" data-step-panel="4">
+            <div class="question-heading">
+              <span class="question-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" /></svg>
+              </span>
+              <div>
+                <p class="eyebrow">Question 4</p>
+                <h3 id="question-scope">Scope &amp; timing</h3>
+                <p>These choices help shape the planning range.</p>
+              </div>
+            </div>
+
+            <div class="scope-grid">
+              <div>
+                <h4 id="question-layout">Layout Changes</h4>
+                <div class="stack-options" role="group" aria-labelledby="question-layout">
+                  {
+                    layoutOptions.map((label) => (
+                      <button class="option-card slim-option" type="button" data-option="layoutChanges" data-value={label} aria-pressed="false">
+                        {label}
+                      </button>
+                    ))
+                  }
+                </div>
+              </div>
+
+              <div>
+                <h4 id="question-timeline">Timeline</h4>
+                <div class="stack-options" role="group" aria-labelledby="question-timeline">
+                  {
+                    timelineOptions.map((label) => (
+                      <button class="option-card slim-option" type="button" data-option="timeline" data-value={label} aria-pressed="false">
+                        {label}
+                      </button>
+                    ))
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-panel hidden" data-result-panel aria-live="polite">
+            <p class="eyebrow">Estimated planning range</p>
+            <strong data-range-output>$25K-$45K</strong>
+            <p>
+              This is a rough planning range. Final pricing depends on materials, layout, project scope, and an in-home
+              consultation.
+            </p>
+            <div class="result-actions">
+              <a class="button button-primary" href="/contact">Plan My Remodel <span aria-hidden="true">-></span></a>
+              <button class="button button-secondary on-light" type="button" data-start-over>Start Over <span aria-hidden="true">-></span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="planner-footer">
+          <button class="back-button" type="button" data-back disabled>
+            <span aria-hidden="true">&lt;-</span> Back
+          </button>
+          <button class="button button-primary" type="button" data-next disabled>
+            Next <span aria-hidden="true">-></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const planner = document.querySelector("[data-planner]");
+
+    if (planner) {
+      const state = {
+        step: 1,
+        projectType: "",
+        projectSize: "",
+        finishLevel: "",
+        layoutChanges: "",
+        timeline: "",
+        result: false,
+      };
+
+      const panels = planner.querySelectorAll("[data-step-panel]");
+      const resultPanel = planner.querySelector("[data-result-panel]");
+      const stepCount = planner.querySelector("[data-step-count]");
+      const progressBar = planner.querySelector("[data-progress-bar]");
+      const nextButton = planner.querySelector("[data-next]");
+      const backButton = planner.querySelector("[data-back]");
+      const rangeOutput = planner.querySelector("[data-range-output]");
+
+      const ranges = {
+        small: "$15K-$25K",
+        medium: "$25K-$45K",
+        large: "$45K-$60K+",
+      };
+
+      const requiredForStep = {
+        1: ["projectType"],
+        2: ["projectSize"],
+        3: ["finishLevel"],
+        4: ["layoutChanges", "timeline"],
+      };
+
+      const isStepComplete = () => requiredForStep[state.step].every((key) => Boolean(state[key]));
+
+      const calculateRange = () => {
+        let range = state.projectSize === "Large" ? "large" : state.projectSize === "Small" ? "small" : "medium";
+        if (state.finishLevel === "Luxury" || state.layoutChanges === "Major layout change") range = "large";
+        if (state.projectSize === "Small" && state.finishLevel === "Standard" && state.layoutChanges !== "Major layout change") {
+          range = "small";
+        }
+        return ranges[range];
+      };
+
+      const render = () => {
+        panels.forEach((panel) => {
+          panel.classList.toggle("hidden", state.result || Number(panel.getAttribute("data-step-panel")) !== state.step);
+        });
+
+        resultPanel?.classList.toggle("hidden", !state.result);
+        if (rangeOutput) rangeOutput.textContent = calculateRange();
+
+        if (stepCount) stepCount.textContent = state.result ? "Result" : `Step ${state.step} of 4`;
+        if (progressBar) progressBar.style.width = state.result ? "100%" : `${state.step * 25}%`;
+
+        if (nextButton) {
+          nextButton.disabled = state.result || !isStepComplete();
+          nextButton.innerHTML = state.step === 4 ? 'See Range <span aria-hidden="true">-&gt;</span>' : 'Next <span aria-hidden="true">-&gt;</span>';
+        }
+
+        if (backButton) backButton.disabled = state.result || state.step === 1;
+      };
+
+      planner.querySelectorAll("[data-option]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const key = button.getAttribute("data-option");
+          const value = button.getAttribute("data-value");
+          if (!key || !value) return;
+
+          state[key] = value;
+
+          planner.querySelectorAll(`[data-option="${key}"]`).forEach((option) => {
+            const selected = option.getAttribute("data-value") === value;
+            option.classList.toggle("is-selected", selected);
+            option.setAttribute("aria-pressed", String(selected));
+          });
+
+          render();
+        });
+      });
+
+      nextButton?.addEventListener("click", () => {
+        if (!isStepComplete()) return;
+        if (state.step === 4) {
+          state.result = true;
+        } else {
+          state.step += 1;
+        }
+        render();
+      });
+
+      backButton?.addEventListener("click", () => {
+        if (state.step > 1) {
+          state.step -= 1;
+          render();
+        }
+      });
+
+      planner.querySelector("[data-start-over]")?.addEventListener("click", () => {
+        Object.assign(state, {
+          step: 1,
+          projectType: "",
+          projectSize: "",
+          finishLevel: "",
+          layoutChanges: "",
+          timeline: "",
+          result: false,
+        });
+        planner.querySelectorAll("[data-option]").forEach((option) => {
+          option.classList.remove("is-selected");
+          option.setAttribute("aria-pressed", "false");
+        });
+        render();
+      });
+
+      render();
+    }
+  </script>
+
+  <!-- ─── Transformation Gallery ─── -->
+  <section class="section transformations-section bg-ivory" id="transformations">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow mb-4">Project transformations</p>
+        <h2>See the difference thoughtful remodeling makes.</h2>
+        <span class="cedar-separator mt-5" aria-hidden="true"></span>
+        <p class="section-intro">
+          Explore real before &amp; after transformations across kitchens, bathrooms, cabinets, and additions - designed
+          for how you live.
+        </p>
+      </div>
+
+      <div class="gallery-controls">
+        <div class="category-tabs" role="tablist" aria-label="Transformation categories">
+          {
+            categories.map((category, index) => (
+              <button
+                class:list={["category-tab", { "is-active": index === 0 }]}
+                type="button"
+                role="tab"
+                aria-selected={index === 0 ? "true" : "false"}
+                aria-controls="project-gallery"
+                data-category-tab={category.value}
+              >
+                {category.label}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      <div
+        class="transformation-grid"
+        data-project-grid
+        id="project-gallery"
+        role="tabpanel"
+        tabindex="0"
+        aria-label="Project transformations"
+      >
+        {
+          initialProjects.map((project) => (
+            <article class="transformation-card" data-project-card>
+              <div class="comparison-frame" data-comparison-slider style="--split: 50%">
+                <div class="comparison-layer before-layer">
+                  <img src={project.beforeImage} width="900" height="900" alt="" loading="eager" />
+                  <span>Before</span>
+                </div>
+                <div class="comparison-layer after-layer">
+                  <img src={project.afterImage} width="900" height="900" alt={`${project.type} transformation in ${project.city}`} loading="eager" />
+                  <span>After</span>
+                </div>
+                <input
+                  class="comparison-range"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  aria-label={`${project.type} before and after comparison`}
+                  data-comparison-range
+                />
+                <div class="comparison-divider" aria-hidden="true"></div>
+                <div class="comparison-handle" aria-hidden="true">
+                  <svg class="handle-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                    <polyline points="10,3 5,8 10,13"/>
+                  </svg>
+                  <span class="handle-bar" aria-hidden="true"></span>
+                  <svg class="handle-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                    <polyline points="6,3 11,8 6,13"/>
+                  </svg>
+                </div>
+              </div>
+              <div class="project-content">
+                <div class="project-meta">
+                  <p class="eyebrow">{project.type}</p>
+                  <span>{project.city}</span>
+                </div>
+                <p>{project.copy}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+
+      <div class="gallery-footer">
+        <p>Designed for families.<br /><strong>Built to last.</strong></p>
+        <a class="button button-primary" href="/our-work">
+          Show Different Projects <span aria-hidden="true">-></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script define:vars={{ projects }}>
+    const galleryProjects = projects;
+    const grid = document.querySelector("[data-project-grid]");
+    const categoryButtons = document.querySelectorAll("[data-category-tab]");
+
+    let activeCategory = "all";
+    let randomProjects = [];
+
+    const connectSliders = () => {
+      document.querySelectorAll("[data-comparison-slider]").forEach((slider) => {
+        const range = slider.querySelector("[data-comparison-range]");
+        if (!range) return;
+
+        let dragging = false;
+
+        const updateSplit = () => {
+          slider.style.setProperty("--split", `${range.value}%`);
+        };
+
+        const updateFromPointer = (event) => {
+          const rect = slider.getBoundingClientRect();
+          const percent = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+          range.value = String(Math.round(percent));
+          updateSplit();
+        };
+
+        range.addEventListener("input", updateSplit);
+
+        slider.addEventListener("pointerdown", (e) => {
+          dragging = true;
+          slider.setPointerCapture(e.pointerId);
+          updateFromPointer(e);
+        });
+
+        slider.addEventListener("pointermove", (e) => {
+          if (dragging) updateFromPointer(e);
+        });
+
+        slider.addEventListener("pointerup", () => { dragging = false; });
+        slider.addEventListener("pointercancel", () => { dragging = false; });
+
+        updateSplit();
+      });
+    };
+
+    const randomAllProjects = () => {
+      const cats = [...new Set(galleryProjects.map((p) => p.category))];
+      return cats
+        .sort(() => Math.random() - 0.5)
+        .slice(0, 3)
+        .map((cat) => {
+          const catProjects = galleryProjects.filter((p) => p.category === cat);
+          return catProjects[Math.floor(Math.random() * catProjects.length)];
+        });
+    };
+
+    const filteredProjects = () => {
+      if (activeCategory === "all") {
+        if (!randomProjects.length) randomProjects = randomAllProjects();
+        return randomProjects;
+      }
+      return galleryProjects.filter((p) => p.category === activeCategory);
+    };
+
+    const renderProjects = () => {
+      if (!grid) return;
+
+      grid.innerHTML = filteredProjects().map((project) => `
+        <article class="transformation-card" data-project-card>
+          <div class="comparison-frame" data-comparison-slider style="--split: 50%">
+            <div class="comparison-layer before-layer">
+              <img src="${project.beforeImage}" width="900" height="900" alt="" loading="lazy" />
+              <span>Before</span>
+            </div>
+            <div class="comparison-layer after-layer">
+              <img src="${project.afterImage}" width="900" height="900" alt="${project.type} transformation in ${project.city}" loading="lazy" />
+              <span>After</span>
+            </div>
+            <input
+              class="comparison-range"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="${project.type} before and after comparison"
+              data-comparison-range
+            />
+            <div class="comparison-divider" aria-hidden="true"></div>
+            <div class="comparison-handle" aria-hidden="true">
+              <span>&lt;</span>
+              <span>&gt;</span>
+            </div>
+          </div>
+          <div class="project-content">
+            <div class="project-meta">
+              <p class="eyebrow">${project.type}</p>
+              <span>${project.city}</span>
+            </div>
+            <p>${project.copy}</p>
+          </div>
+        </article>
+      `).join("");
+
+      connectSliders();
+    };
+
+    categoryButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        activeCategory = button.getAttribute("data-category-tab") || "all";
+
+        categoryButtons.forEach((tab) => {
+          const isActive = tab === button;
+          tab.classList.toggle("is-active", isActive);
+          tab.setAttribute("aria-selected", String(isActive));
+        });
+
+        if (activeCategory === "all") randomProjects = [];
+        renderProjects();
+      });
+    });
+
+    // Wire up sliders for the SSR-rendered initial cards
+    connectSliders();
+  </script>
+
+  <!-- ─── Services Preview ─── -->
+  <section class="section services-preview">
+    <div class="container">
+      <div class="services-heading">
+        <p class="eyebrow mb-4">Our services</p>
+        <h2>Remodeling services built around the way your family lives.</h2>
+        <span class="cedar-separator mt-5" aria-hidden="true"></span>
+        <p class="services-intro">
+          From kitchen updates to full home improvements, Cedarline helps homeowners plan and build spaces that feel
+          warm, useful, and lasting.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        {
+          services.map((service, index) => (
+            <a class="service-card" href={service.href}>
+              <div class="service-icon" aria-hidden="true">
+                {service.icon === "kitchen" && (
+                  <svg viewBox="0 0 80 80">
+                    {/* Stove: body, two burners on cooktop, divider, oven door with handle */}
+                    <path d="M14 18h52v48H14V18Z" />
+                    <path d="M14 38h52" />
+                    <circle cx="28" cy="28" r="7" />
+                    <circle cx="52" cy="28" r="7" />
+                    <path d="M20 44h40v16H20V44Z" />
+                    <path d="M27 52h26" />
+                  </svg>
+                )}
+                {service.icon === "bathroom" && (
+                  <svg viewBox="0 0 80 80">
+                    {/* Bathtub: basin curve, rim, feet, faucet */}
+                    <path d="M10 52c0-14 4-20 10-20h40c6 0 10 6 10 20" />
+                    <path d="M10 52h60v8H10V52Z" />
+                    <path d="M20 60v8M60 60v8" />
+                    <path d="M22 32v20" />
+                    <path d="M16 32h14" />
+                    <circle cx="18" cy="32" r="2.5" />
+                    <circle cx="30" cy="32" r="2.5" />
+                  </svg>
+                )}
+                {service.icon === "addition" && (
+                  <svg viewBox="0 0 80 80">
+                    {/* Existing house + new attached room */}
+                    <path d="M8 40l22-18 22 18" />
+                    <path d="M12 38v24h36V38" />
+                    <path d="M22 62V48h10v14" />
+                    <path d="M48 50h22v12H48" />
+                    <path d="M54 56h10M59 51v10" />
+                  </svg>
+                )}
+                {service.icon === "cabinet" && (
+                  <svg viewBox="0 0 80 80">
+                    {/* 4-door cabinet: frame, cross dividers, handles */}
+                    <path d="M14 16h52v52H14V16Z" />
+                    <path d="M40 16v52" />
+                    <path d="M14 42h52" />
+                    <path d="M20 28h12M48 28h12" />
+                    <path d="M20 54h12M48 54h12" />
+                  </svg>
+                )}
+                {service.icon === "custom" && (
+                  <svg viewBox="0 0 80 80">
+                    {/* Open shelving unit: frame, 2 shelves, centered pulls */}
+                    <path d="M14 14h52v58H14V14Z" />
+                    <path d="M14 36h52" />
+                    <path d="M14 54h52" />
+                    <path d="M30 25h20" />
+                    <path d="M30 45h20" />
+                    <path d="M30 63h20" />
+                  </svg>
+                )}
+                {service.icon === "countertop" && (
+                  <svg viewBox="0 0 80 80">
+                    {/* Stone slab: surface, edge thickness, two veining curves */}
+                    <path d="M8 28h64v16H8V28Z" />
+                    <path d="M8 44h64v8H8V44Z" />
+                    <path d="M18 34c4 3 7-2 12 0s7 2 12 0 7-2 12 0" />
+                    <path d="M14 40c4 3 8-2 14 0s8 2 14 0 8-2 14 0" />
+                  </svg>
+                )}
+              </div>
+
+              <span class="service-number">{String(index + 1).padStart(2, "0")}</span>
+              <h3>{service.title}</h3>
+              <span class="card-rule" aria-hidden="true"></span>
+              <p>{service.copy}</p>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Financing Preview ─── -->
+  <section class="section bg-ivory text-charcoal">
+    <div class="container">
+      <div class="financing-panel">
+        <div class="financing-main">
+          <div class="financing-copy">
+            <p class="eyebrow mb-4">Financing</p>
+            <h2>Planning a larger remodel? Financing can help.</h2>
+            <span class="cedar-separator mt-5" aria-hidden="true"></span>
+            <p>
+              Cedarline helps homeowners think through project investment, timing, and financing options before making
+              major renovation decisions.
+            </p>
+            <a class="button button-primary mt-8 min-w-80 justify-between" href="/financing">
+              Explore Financing
+              <span aria-hidden="true">-></span>
+            </a>
+          </div>
+
+          <div class="financing-image-frame">
+            <img
+              src="/images/cedarline-financing-couple-planning.png"
+              alt="A couple reviewing remodeling plans in a warm walnut kitchen"
+              width="1536"
+              height="1024"
+              loading="lazy"
+            />
+          </div>
+        </div>
+
+        <div class="financing-cards" role="group" aria-label="Financing planning benefits">
+          {
+            planningCards.map((card) => (
+              <div class="financing-card">
+                <div class="financing-icon" aria-hidden="true">
+                  {card.icon === "calendar" && (
+                    <svg viewBox="0 0 48 48">
+                      <path d="M14 9v7M34 9v7M10 18h28M12 13h24a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4V17a4 4 0 0 1 4-4Z" />
+                      <path d="M16 25h5M27 25h5M16 32h5M27 32h5" />
+                    </svg>
+                  )}
+                  {card.icon === "clipboard" && (
+                    <svg viewBox="0 0 48 48">
+                      <path d="M17 12h14M18 10h12l2 5H16l2-5ZM13 14h22a4 4 0 0 1 4 4v20a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4V18a4 4 0 0 1 4-4Z" />
+                      <path d="m17 29 5 5 10-12" />
+                    </svg>
+                  )}
+                  {card.icon === "chart" && (
+                    <svg viewBox="0 0 48 48">
+                      <path d="M9 40h31M14 34V23h7v11M24 34V16h7v18M34 34V10h7v24" />
+                      <path d="m12 20 9-8 8 4 11-11" />
+                    </svg>
+                  )}
+                </div>
+                <div>
+                  <h3>{card.title}</h3>
+                  <p>{card.text}</p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Process Steps ─── -->
+  <section class="section process-section">
+    <div class="container">
+      <div class="section-head mb-12 lg:mb-16">
+        <p class="eyebrow mb-4">How we work</p>
+        <h2>Four steps from first call to finished space.</h2>
+        <span class="cedar-separator mt-5" aria-hidden="true"></span>
+      </div>
+
+      <div class="process-grid">
+        {
+          processSteps.map((step) => (
+            <div class="process-step">
+              <span class="step-num" aria-hidden="true">{step.number}</span>
+
+              <div class="icon-box icon-box-lg step-icon-box" aria-hidden="true">
+                {step.icon === "plan" && (
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+                    <rect x="13" y="9" width="22" height="30"/>
+                    <path d="M19 9V6h10v3"/>
+                    <line x1="19" y1="19" x2="29" y2="19"/>
+                    <line x1="19" y1="25" x2="29" y2="25"/>
+                    <line x1="19" y1="31" x2="25" y2="31"/>
+                  </svg>
+                )}
+                {step.icon === "design" && (
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+                    <rect x="7" y="7" width="34" height="34"/>
+                    <polyline points="7,27 22,27 22,7"/>
+                    <line x1="22" y1="27" x2="41" y2="27"/>
+                  </svg>
+                )}
+                {step.icon === "build" && (
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+                    <line x1="11" y1="37" x2="27" y2="21"/>
+                    <path d="M27 21 l3-4 9 7-3 4z"/>
+                    <line x1="7" y1="41" x2="11" y2="37"/>
+                  </svg>
+                )}
+                {step.icon === "walkthrough" && (
+                  <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+                    <rect x="10" y="10" width="28" height="28"/>
+                    <polyline points="19,24 23,29 30,20"/>
+                  </svg>
+                )}
+              </div>
+
+              <h3 class="step-title">{step.title}</h3>
+              <span class="card-rule mt-4" aria-hidden="true"></span>
+              <p>{step.copy}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Family Trust ─── -->
+  <section class="trust-section">
+    <div class="container">
+    <div class="trust-layout">
+
+      <!-- Image panel — stretches to match content column height via absolute fill -->
+      <div class="trust-image-panel">
+        <img
+          src="/images/cedarline-family-trust.png"
+          alt="A Cedarline team member meeting with a homeowner"
+          loading="lazy"
+          decoding="async"
+          class="trust-img"
+        />
+      </div>
+
+      <!-- Content panel -->
+      <div class="trust-content-panel">
+        <div class="trust-content-inner">
+          <p class="eyebrow mb-4">Family-owned trust</p>
+          <h2>Family-owned remodeling with a higher standard of care.</h2>
+          <span class="cedar-separator mt-5" aria-hidden="true"></span>
+          <p class="trust-body mt-6">
+            Cedarline Kitchen &amp; Home was built around a simple belief: remodeling should feel
+            organized, respectful, and personal. Homeowners deserve clear expectations, thoughtful
+            design, and a team that treats their home like it matters.
+          </p>
+
+          <ul class="trust-points mt-8" aria-label="What sets Cedarline apart">
+            {trustPoints.map((point) => (
+              <li class="trust-point">
+                <div class="icon-box icon-box-sm" aria-hidden="true">
+                  {point.icon === "chat" && (
+                    <svg viewBox="0 0 24 24"><path d="M3 4h14v8H3zM7 12v5l5-5"/></svg>
+                  )}
+                  {point.icon === "shield" && (
+                    <svg viewBox="0 0 24 24"><path d="M12 2L4 6v5c0 4.8 3.6 8.2 8 9.4 4.4-1.2 8-4.6 8-9.4V6z"/></svg>
+                  )}
+                  {point.icon === "list" && (
+                    <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18"/><line x1="9" y1="9" x2="15" y2="9"/><line x1="9" y1="12" x2="15" y2="12"/><line x1="9" y1="15" x2="12" y2="15"/></svg>
+                  )}
+                  {point.icon === "gem" && (
+                    <svg viewBox="0 0 24 24"><path d="M6 3h12l4 5-10 13L2 8zM2 8h20"/></svg>
+                  )}
+                  {point.icon === "pin" && (
+                    <svg viewBox="0 0 24 24"><path d="M12 2C8.7 2 6 4.7 6 8c0 5 6 14 6 14s6-9 6-14c0-3.3-2.7-6-6-6z"/><circle cx="12" cy="8" r="2"/></svg>
+                  )}
+                </div>
+                <span>{point.label}</span>
+              </li>
+            ))}
+          </ul>
+
+          <a class="button button-primary mt-10" href="/about">
+            Meet the team <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+    </div>
+  </section>
+
+  <!-- ─── Service Areas ─── -->
+  <section class="section area-section">
+    <div class="container">
+      <div class="area-header">
+        <p class="eyebrow mb-4">Service areas</p>
+        <h2>Serving homeowners across the Triangle.</h2>
+        <span class="cedar-separator mt-5" aria-hidden="true"></span>
+        <p class="area-intro mt-5">
+          From older Raleigh homes to newer builds in Apex, Cary, and Wake Forest,
+          Cedarline serves the families of the Triangle with thoughtful, organized remodeling.
+        </p>
+      </div>
+
+      <ul class="area-grid mt-12" aria-label="Cities we serve">
+        {serviceAreas.map((city) => (
+          <li class="area-city-card">
+            <span class="area-city-dot" aria-hidden="true"></span>
+            <span>{city}</span>
+          </li>
+        ))}
+      </ul>
+
+      <div class="area-footer mt-12">
+        <a class="button button-secondary on-light" href="/service-areas">
+          View all service areas <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <CtaSection secondaryLabel="See Our Work" secondaryHref="/our-work" />
+
+  <style is:global>
+    /* Overrides Tailwind's @layer utilities so out-of-layer component styles can't win */
+    .hidden { display: none !important; }
+
+    /* ─── SVG defaults for section icons ─── */
+    .section svg {
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+
+    /* ─── Hero ─── */
+    .cedarline-hero::before {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      content: "";
+      background:
+        radial-gradient(circle at 72% 24%, rgb(107 78 61 / 0.28), transparent 30rem),
+        radial-gradient(circle at 12% 44%, rgb(176 138 74 / 0.10), transparent 26rem),
+        var(--color-charcoal);
+    }
+
+    .cedarline-hero::after {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      content: "";
+      background:
+        linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+        linear-gradient(0deg, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+      background-size: 180px 180px;
+      mask-image: linear-gradient(to bottom, transparent, rgb(31 35 40) 12%, rgb(31 35 40) 82%, transparent);
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 4.9vw, 5.05rem);
+      line-height: 1.12;
+    }
+
+    .hero-title span {
+      display: block;
+      color: var(--color-brass);
+    }
+
+    @media (max-width: 767px) {
+      .hero-title {
+        font-size: clamp(2.35rem, 10.5vw, 2.85rem);
+        line-height: 1.06;
+      }
+
+      .hero-media {
+        min-height: 390px;
+      }
+    }
+
+    /* ─── Cost Calculator ─── */
+    .trust-card,
+    .planner-card {
+      border: 1px solid var(--border-section);
+      background: rgb(255 255 255 / 0.46);
+    }
+
+    .trust-card {
+      display: grid;
+      gap: 0.8rem;
+      min-height: 12rem;
+      padding: 1.25rem;
+    }
+
+    .trust-card h3 {
+      color: var(--color-charcoal);
+    }
+
+    .trust-card p {
+      color: var(--color-secondary);
+    }
+
+    .trust-icon,
+    .question-icon {
+      display: inline-grid;
+      place-items: center;
+      background: rgb(176 138 74 / 0.12);
+      color: var(--color-brass);
+    }
+
+    .trust-icon {
+      height: 3.75rem;
+      width: 3.75rem;
+    }
+
+    .trust-icon svg,
+    .question-icon svg,
+    .time-note svg {
+      height: 1.65rem;
+      width: 1.65rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+      stroke-width: 1.8;
+    }
+
+    .planner-card {
+      overflow: hidden;
+    }
+
+    .planner-topline,
+    .planner-footer {
+      display: grid;
+      align-items: center;
+      gap: 1rem;
+      padding: 1.25rem;
+    }
+
+    .planner-topline {
+      border-bottom: 1px solid rgb(31 35 40 / 0.12);
+    }
+
+    @media (min-width: 768px) {
+      .planner-topline {
+        grid-template-columns: auto 1fr auto;
+        padding: 1.5rem 1.75rem;
+      }
+    }
+
+    .step-count,
+    .time-note {
+      color: var(--color-charcoal);
+      font-weight: 600;
+    }
+
+    .time-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .time-note svg {
+      height: 1.25rem;
+      width: 1.25rem;
+      color: var(--color-brass);
+    }
+
+    .progress-track {
+      height: 0.25rem;
+      overflow: hidden;
+      background: rgb(31 35 40 / 0.10);
+    }
+
+    .progress-track span {
+      display: block;
+      height: 100%;
+      width: 25%;
+      background: var(--color-walnut);
+      transition: width 180ms ease;
+    }
+
+    .planner-body {
+      padding: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .planner-body {
+        padding: 1.75rem;
+      }
+    }
+
+    .question-heading {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1rem;
+      align-items: start;
+      margin-bottom: 1.5rem;
+    }
+
+    .question-icon {
+      height: 4.25rem;
+      width: 4.25rem;
+    }
+
+    .question-heading h3 {
+      margin-top: 0.45rem;
+      color: var(--color-charcoal);
+      font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+    }
+
+    .question-heading p:not(.eyebrow) {
+      margin-top: 0.4rem;
+      color: var(--color-secondary);
+    }
+
+    .option-grid {
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .project-grid {
+      grid-template-columns: repeat(auto-fit, minmax(12.25rem, 1fr));
+    }
+
+    .three-grid {
+      grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    }
+
+    .option-card {
+      position: relative;
+      border: 1px solid var(--border-section);
+      background: rgb(255 255 255 / 0.62);
+      color: var(--color-charcoal);
+      text-align: left;
+      transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+    }
+
+    .option-card:hover,
+    .option-card:focus-visible,
+    .option-card.is-selected {
+      border-color: var(--color-walnut);
+      background: rgb(247 243 238 / 0.95);
+    }
+
+    .option-card.is-selected {
+      box-shadow: inset 0 0 0 1px var(--color-walnut);
+    }
+
+    .image-option {
+      display: grid;
+      gap: 0.85rem;
+      padding: 0.75rem 0.75rem 1rem;
+    }
+
+    .image-option img {
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .image-option strong {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      line-height: 1.2;
+    }
+
+    .text-option strong {
+      font-family: var(--font-body);
+      font-size: 1.35rem;
+      line-height: 1.15;
+    }
+
+    .image-option span:not(.checkmark),
+    .text-option span {
+      color: var(--color-secondary);
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .checkmark {
+      position: absolute;
+      left: 0.8rem;
+      top: 0.8rem;
+      display: none;
+      height: 1.9rem;
+      width: 1.9rem;
+      place-items: center;
+      background: var(--color-walnut);
+      color: var(--color-white);
+      font-weight: 700;
+    }
+
+    .is-selected .checkmark {
+      display: grid;
+    }
+
+    .text-option {
+      display: grid;
+      gap: 0.65rem;
+      min-height: 10rem;
+      padding: 1.25rem;
+    }
+
+    .scope-grid {
+      display: grid;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 768px) {
+      .scope-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .stack-options {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .slim-option {
+      min-height: 3.5rem;
+      padding: 0.95rem 1rem;
+      font-weight: 700;
+    }
+
+    .result-panel {
+      display: grid;
+      gap: 1rem;
+      border: 1px solid var(--border-section);
+      background: rgb(255 255 255 / 0.58);
+      padding: 1.5rem;
+    }
+
+    .result-panel strong {
+      color: var(--color-charcoal);
+      font-family: var(--font-body);
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      line-height: 1;
+    }
+
+    .result-actions {
+      display: grid;
+      gap: 0.85rem;
+      margin-top: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .result-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .planner-footer {
+      border-top: 1px solid rgb(31 35 40 / 0.12);
+      grid-template-columns: 1fr auto;
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--color-charcoal);
+      font-weight: 700;
+    }
+
+    .back-button:disabled,
+    .planner-footer .button:disabled {
+      cursor: not-allowed;
+      opacity: 0.42;
+      transform: none;
+    }
+
+    /* ─── Transformation Gallery ─── */
+    .transformations-section {
+      background:
+        radial-gradient(circle at 88% 18%, rgb(176 138 74 / 0.11), transparent 25rem),
+        var(--color-ivory);
+    }
+
+    .gallery-controls {
+      display: grid;
+      gap: 1rem;
+      margin-top: 2.4rem;
+    }
+
+    @media (min-width: 1024px) {
+      .gallery-controls {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+    }
+
+    .category-tabs {
+      display: inline-flex;
+      gap: 0.5rem;
+      width: fit-content;
+      max-width: 100%;
+      overflow-x: auto;
+      background: transparent;
+    }
+
+    .category-tab {
+      min-height: 3.5rem;
+      flex: 0 0 auto;
+      border: 1px solid var(--border-section);
+      background: rgb(255 255 255 / 0.48);
+      color: var(--color-charcoal);
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1rem;
+      transition:
+        background-color 160ms ease,
+        border-color 160ms ease,
+        color 160ms ease;
+      cursor: pointer;
+    }
+
+    .category-tab:hover:not(.is-active) {
+      background: rgb(107 78 61 / 0.08);
+      border-color: rgb(107 78 61 / 0.35);
+      color: var(--color-walnut);
+    }
+
+    .category-tab.is-active {
+      background: var(--color-walnut);
+      border-color: var(--color-walnut);
+      color: var(--color-white);
+    }
+
+    .transformation-grid {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+      outline: none;
+    }
+
+    .transformation-grid:focus-visible {
+      outline: 2px solid var(--color-brass);
+      outline-offset: 4px;
+    }
+
+    @media (min-width: 900px) {
+      .transformation-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .transformation-card {
+      overflow: hidden;
+      border: 1px solid var(--border-section);
+      background: rgb(255 255 255 / 0.58);
+    }
+
+    .comparison-frame {
+      position: relative;
+      aspect-ratio: 1.55 / 1;
+      overflow: hidden;
+      background: var(--color-stone);
+      touch-action: pan-y;
+    }
+
+    .comparison-layer {
+      position: absolute;
+      inset: 0;
+    }
+
+    .comparison-layer img {
+      height: 100%;
+      width: 100%;
+      object-fit: cover;
+    }
+
+    .before-layer {
+      clip-path: inset(0 calc(100% - var(--split)) 0 0);
+      z-index: 2;
+    }
+
+    .before-layer img {
+      filter: sepia(0.28) saturate(0.68) contrast(0.92) brightness(0.86);
+    }
+
+    .after-layer {
+      z-index: 1;
+    }
+
+    .comparison-layer span {
+      position: absolute;
+      top: 0.9rem;
+      z-index: 4;
+      background: rgb(31 35 40 / 0.76);
+      color: var(--color-white);
+      padding: 0.45rem 0.65rem;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .before-layer span {
+      left: 0.9rem;
+    }
+
+    .after-layer span {
+      right: 0.9rem;
+    }
+
+    .comparison-range {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      width: 100%;
+      cursor: ew-resize;
+      opacity: 0;
+    }
+
+    .comparison-range:focus-visible + .comparison-divider {
+      outline: 2px solid var(--color-brass);
+      outline-offset: 3px;
+    }
+
+    .comparison-divider {
+      position: absolute;
+      inset-block: 0;
+      left: var(--split);
+      z-index: 3;
+      width: 2px;
+      background: rgb(255 255 255 / 0.88);
+      transform: translateX(-50%);
+    }
+
+    .comparison-handle {
+      position: absolute;
+      left: var(--split);
+      top: 50%;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.55rem 0.7rem;
+      background: var(--color-charcoal);
+      border: 1px solid rgb(176 138 74 / 0.65);
+      color: var(--color-ivory);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 2px 12px rgb(0 0 0 / 0.35);
+    }
+
+    .handle-arrow {
+      display: block;
+      width: 1rem;
+      height: 1rem;
+      color: var(--color-brass);
+    }
+
+    .handle-bar {
+      display: block;
+      width: 1px;
+      height: 1.1rem;
+      background: rgb(176 138 74 / 0.45);
+    }
+
+    .project-content {
+      display: grid;
+      gap: 1rem;
+      padding: 1.25rem;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .project-meta .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .project-meta > span {
+      color: var(--color-secondary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .project-content > p {
+      color: var(--color-secondary);
+    }
+
+    .gallery-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .gallery-footer .button {
+      width: min(100%, 28rem);
+      justify-content: space-between;
+    }
+
+    .gallery-footer p {
+      color: var(--color-walnut);
+      font-family: var(--font-body);
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 500;
+      line-height: 1.4;
+      letter-spacing: -0.02em;
+    }
+
+    @media (max-width: 640px) {
+      .project-meta {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .gallery-footer {
+        align-items: stretch;
+        flex-direction: column;
+      }
+    }
+
+    /* ─── Services Preview ─── */
+    .services-preview {
+      background:
+        radial-gradient(circle at 86% 16%, rgb(176 138 74 / 0.18), transparent 24rem),
+        var(--color-charcoal);
+      color: var(--color-ivory);
+    }
+
+    .services-heading {
+      width: 100%;
+    }
+
+    .services-heading h2 {
+      max-width: 100%;
+      color: var(--color-ivory);
+    }
+
+    .services-intro {
+      margin-top: 1.25rem;
+      width: 100%;
+      color: rgb(247 243 238 / 0.78);
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    .services-grid {
+      display: grid;
+      gap: 1.25rem;
+      margin-top: 3rem;
+    }
+
+    @media (min-width: 768px) {
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1100px) {
+      .services-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .service-card {
+      position: relative;
+      display: grid;
+      min-height: 17rem;
+      align-content: start;
+      gap: 0.9rem;
+      border: 1px solid rgb(232 226 218 / 0.18);
+      background: rgb(255 255 255 / 0.035);
+      padding: 2rem;
+      transition:
+        border-color 180ms ease,
+        background-color 180ms ease,
+        transform 180ms ease;
+    }
+
+    .service-card:hover {
+      border-color: rgb(176 138 74 / 0.75);
+      background: rgb(255 255 255 / 0.07);
+      transform: translateY(-2px);
+    }
+
+    .service-icon {
+      display: grid;
+      place-items: center;
+      height: 4.7rem;
+      width: 4.7rem;
+      border: 1px solid rgb(176 138 74 / 0.5);
+      color: var(--color-brass);
+    }
+
+    .service-icon svg {
+      height: 3.2rem;
+      width: 3.2rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+      stroke-width: 1.45;
+    }
+
+    .service-number {
+      position: absolute;
+      right: 2rem;
+      top: 2rem;
+      color: var(--color-brass);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .service-number::after {
+      display: block;
+      height: 1px;
+      width: 1.5rem;
+      margin-top: 0.65rem;
+      margin-left: auto;
+      background: currentColor;
+      content: "";
+    }
+
+    .service-card h3 {
+      margin-top: 1rem;
+      color: var(--color-ivory);
+    }
+
+    .service-card p {
+      max-width: 28rem;
+      color: rgb(247 243 238 / 0.76);
+      line-height: 1.65;
+    }
+
+    /* ─── Financing Preview ─── */
+    .financing-panel {
+      border: 1px solid var(--border-section);
+      background: #fff;
+      padding: clamp(1.25rem, 2.3vw, 2.75rem);
+    }
+
+    .financing-main {
+      display: grid;
+      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+      gap: clamp(2rem, 4vw, 5rem);
+      align-items: center;
+    }
+
+    .financing-copy {
+      max-width: 34rem;
+      padding-block: clamp(1rem, 2vw, 2rem);
+    }
+
+    .financing-copy h2 {
+      max-width: 100%;
+    }
+
+    .financing-copy p:not(.eyebrow) {
+      margin-top: 1.5rem;
+      color: var(--color-charcoal);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .financing-image-frame {
+      position: relative;
+      overflow: hidden;
+      min-height: clamp(23rem, 39vw, 40rem);
+      border: 1px solid var(--border-section);
+      background: var(--color-stone);
+    }
+
+    .financing-image-frame::before {
+      content: "";
+      position: absolute;
+      inset: 0.75rem auto auto 0.75rem;
+      width: 46%;
+      aspect-ratio: 1;
+      border-top: 1px solid var(--color-brass);
+      border-left: 1px solid var(--color-brass);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .financing-image-frame img {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      object-fit: cover;
+      display: block;
+    }
+
+    .financing-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1rem, 1.6vw, 1.35rem);
+      margin-top: clamp(1.25rem, 2vw, 1.8rem);
+    }
+
+    .financing-card {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: clamp(1rem, 1.8vw, 1.6rem);
+      align-items: center;
+      min-height: 9rem;
+      border: 1px solid var(--border-section);
+      background: rgba(247, 243, 238, 0.58);
+      padding: clamp(1.2rem, 2vw, 1.8rem);
+    }
+
+    .financing-icon {
+      display: grid;
+      place-items: center;
+      width: clamp(4.4rem, 6vw, 5.7rem);
+      aspect-ratio: 1;
+      border: 1px solid var(--color-brass);
+      color: var(--color-brass);
+    }
+
+    .financing-icon svg {
+      width: 58%;
+      height: 58%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: square;
+      stroke-linejoin: miter;
+    }
+
+    .financing-card > div:last-child {
+      border-left: 1px solid var(--border-section);
+      padding-left: clamp(1rem, 1.8vw, 1.55rem);
+    }
+
+    .financing-card h3 {
+      color: var(--color-charcoal);
+    }
+
+    .financing-card p {
+      margin-top: 0.6rem;
+      color: var(--color-charcoal);
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 992px) {
+      .financing-main {
+        grid-template-columns: 1fr;
+      }
+
+      .financing-copy {
+        max-width: 44rem;
+      }
+
+      .financing-cards {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 672px) {
+      .financing-panel {
+        padding: 1rem;
+      }
+
+      .financing-image-frame {
+        min-height: 19rem;
+      }
+
+      .financing-cards {
+        margin-top: 1rem;
+      }
+
+      .financing-card {
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+
+      .financing-card > div:last-child {
+        border-left: 0;
+        border-top: 1px solid var(--border-section);
+        padding-top: 1rem;
+        padding-left: 0;
+      }
+    }
+
+    /* ─── Process Steps ─── */
+    .process-section {
+      background:
+        radial-gradient(circle at 50% 0%, rgb(176 138 74 / 0.08), transparent 28rem),
+        var(--color-ivory);
+    }
+
+    .process-grid {
+      display: grid;
+      gap: 3rem 2rem;
+    }
+
+    @media (min-width: 760px) {
+      .process-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1120px) {
+      .process-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        position: relative;
+      }
+
+      /* horizontal connector line at icon center height */
+      .process-grid::before {
+        content: "";
+        position: absolute;
+        top: calc(1.6rem + 2.35rem); /* step-num ~1.6rem + half icon 4.7/2 */
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: rgb(176 138 74 / 0.28);
+        pointer-events: none;
+      }
+    }
+
+    .process-step {
+      display: grid;
+      justify-items: start;
+      align-content: start;
+      text-align: left;
+      padding-inline: 0;
+      padding-right: clamp(0.5rem, 2vw, 1.5rem);
+    }
+
+    .step-num {
+      display: block;
+      margin-bottom: 0.85rem;
+      color: var(--color-brass);
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+    }
+
+    .step-icon-box {
+      position: relative;
+      z-index: 1;
+      background: var(--color-ivory);
+    }
+
+    .step-title {
+      margin-top: 1.35rem;
+      color: var(--color-charcoal);
+    }
+
+    .process-step > p {
+      max-width: 19rem;
+      margin-top: 0.75rem;
+      color: var(--color-charcoal);
+      line-height: 1.65;
+    }
+
+    /* ─── Service Areas ─── */
+    .area-section {
+      background: var(--color-stone);
+      color: var(--color-charcoal);
+    }
+
+    .area-section h2 {
+      color: var(--color-charcoal);
+    }
+
+    .area-header {
+      width: 100%;
+    }
+
+    .area-intro {
+      color: var(--color-secondary);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .area-grid {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: rgb(31 35 40 / 0.12);
+      border: 1px solid rgb(31 35 40 / 0.12);
+    }
+
+    @media (min-width: 640px) {
+      .area-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .area-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .area-city-card {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.25rem 1.5rem;
+      background: var(--color-stone);
+      font-family: var(--font-heading);
+      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      font-weight: 600;
+      color: var(--color-charcoal);
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .area-city-card:hover {
+      background: rgb(176 138 74 / 0.1);
+      color: var(--color-brass);
+    }
+
+    .area-city-dot {
+      display: block;
+      flex-shrink: 0;
+      width: 0.32rem;
+      height: 0.32rem;
+      background: var(--color-brass);
+    }
+
+    .area-footer {
+      display: flex;
+    }
+
+    /* ─── Family Trust ─── */
+    .trust-section {
+      background: var(--color-stone);
+      padding-block: var(--spacing-section-mobile);
+    }
+
+    @media (min-width: 768px) {
+      .trust-section { padding-block: var(--spacing-section-tablet); }
+    }
+
+    @media (min-width: 1024px) {
+      .trust-section { padding-block: var(--spacing-section-desktop); }
+    }
+
+    .trust-layout {
+      display: grid;
+      gap: 3rem;
+    }
+
+    @media (min-width: 1024px) {
+      .trust-layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: stretch;
+      }
+    }
+
+    /* Image panel — position:relative so the absolute image crops to grid row height */
+    .trust-image-panel {
+      position: relative;
+      min-height: 320px;
+      overflow: hidden;
+    }
+
+    .trust-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Content panel */
+    .trust-content-panel {
+      display: flex;
+      align-items: center;
+      background: transparent;
+    }
+
+    .trust-content-inner {
+      width: 100%;
+      max-width: 38rem;
+    }
+
+    .trust-body {
+      color: var(--color-charcoal);
+      font-size: 1rem;
+      line-height: 1.85;
+    }
+
+    /* Trust points list */
+    .trust-points {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--border-section);
+    }
+
+    .trust-point {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--border-section);
+      font-size: 0.95rem;
+      color: var(--color-charcoal);
+    }
+
+  </style>
 </Layout>

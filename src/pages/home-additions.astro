@@ -1,8 +1,250 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import CtaSection from "../components/CtaSection.astro";
+
+const benefits = [
+  { title: "More Space",           copy: "Add the square footage your family needs without the cost or hassle of moving.",       svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 4L4 16v20h10V24h12v12h10V16L20 4z"/><path d="M30 16v-6h4l-6-6-6 6h4v6"/></svg>` },
+  { title: "Seamless Integration", copy: "New spaces that feel like they were always part of your home — not tacked on.",        svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="16" width="18" height="20" rx="1"/><rect x="18" y="8" width="18" height="28" rx="1"/></svg>` },
+  { title: "Expert Engineering",   copy: "Structural planning and permitting handled from the very first conversation.",         svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="28" height="28" rx="2"/><path d="M14 14h12M14 20h12M14 26h8"/></svg>` },
+  { title: "Premium Materials",    copy: "We source and install materials that match or exceed the quality of your existing home.", svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 4l4 12h12l-10 7 4 12-10-7-10 7 4-12L4 16h12z"/></svg>` },
+  { title: "Long-Term Value",      copy: "A thoughtfully designed addition is among the highest-ROI home investments available.", svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6,30 16,18 24,24 36,10"/><polyline points="28,10 36,10 36,18"/></svg>` },
+];
+
+const services = [
+  { title: "Room Additions",              copy: "Extra bedrooms, home offices, or flexible living spaces built to last.",         img: "/images/before-after/ba-addition-wake-forest-after.png" },
+  { title: "Sunrooms & Screened Porches", copy: "Year-round outdoor living with natural light and comfort.",                    img: "/images/before-after/ba-addition-holly-springs-after.png" },
+  { title: "Second-Story Additions",      copy: "Double your footprint without touching your yard or lot line.",                 img: "/images/before-after/ba-addition-fuquay-varina-after.png" },
+  { title: "Garage Conversions",          copy: "Transform underused space into a functional room your family actually uses.",   img: "/images/before-after/ba-addition-wake-forest-before.png" },
+  { title: "In-Law Suites",              copy: "Private, comfortable suites designed for multi-generational living.",           img: "/images/before-after/ba-addition-holly-springs-before.png" },
+  { title: "Structural & Permits",        copy: "Full permitting, engineering coordination, and code compliance — handled for you.", img: "/images/transformation-addition-wake-forest.webp" },
+];
+
+const steps = [
+  { num: "01", title: "Vision Meeting",     copy: "We explore your goals, budget, and how the addition fits your home.",           svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h24a1 1 0 011 1v14a1 1 0 01-1 1H10l-6 6V7a1 1 0 011-1z"/></svg>` },
+  { num: "02", title: "Design & Permits",   copy: "Architectural plans and all permits secured before work ever begins.",          svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M10 16h12M16 10v12"/></svg>` },
+  { num: "03", title: "Detailed Estimate",  copy: "A transparent cost breakdown with no hidden fees or surprises.",               svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2" width="20" height="28" rx="2"/><path d="M10 10h12M10 16h12M10 22h8"/></svg>` },
+  { num: "04", title: "Expert Build",       copy: "Our crew builds with precision, keeping your home livable throughout.",          svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 26L22 10m0 0l3-3 3 3-3 3M14 18l-4 6 6-4"/></svg>` },
+  { num: "05", title: "Final Inspection",   copy: "We walk through every inch together and don't leave until it's perfect.",       svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="12"/><path d="M10 16l4 4 8-8"/></svg>` },
+];
 ---
 
 <Layout
   title="Home Additions | Cedarline Kitchen & Home"
-  description="Home additions page for Cedarline Kitchen & Home."
-/>
+  description="Cedarline builds beautiful, seamlessly integrated home additions for Triangle homeowners — room additions, sunrooms, second stories, and more."
+>
+
+  <!-- ─── Hero: full-bleed image with overlay text panel ─── -->
+  <section class="srv-hero">
+    <div class="srv-hero-bg">
+      <img src="/images/transformation-addition-wake-forest.webp" alt="Home addition by Cedarline" />
+      <div class="srv-hero-scrim" aria-hidden="true"></div>
+    </div>
+    <div class="container srv-hero-content">
+      <div class="srv-hero-panel">
+        <p class="eyebrow mb-5">Home Additions</p>
+        <h1 class="srv-h1">More home.<br><span>No moving required.</span></h1>
+        <span class="cedar-separator mt-6" aria-hidden="true"></span>
+        <p class="srv-hero-body mt-8">When your family outgrows your space, we build additions that feel like they were always part of your home — thoughtfully designed, expertly built, and seamlessly integrated.</p>
+        <div class="srv-hero-buttons mt-10">
+          <a class="button button-primary min-w-52 justify-between" href="/contact">Plan My Addition <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary min-w-52 justify-between" href="/our-work">View Our Work <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Benefits ─── -->
+  <section class="srv-benefits section">
+    <div class="container">
+      <p class="eyebrow mb-4">Built for How You Live</p>
+      <h2 class="srv-section-h2">Expand your home without ever leaving it.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <div class="srv-benefits-grid mt-14">
+        {benefits.map((b) => (
+          <div class="srv-benefit-card">
+            <div class="srv-benefit-icon" aria-hidden="true" set:html={b.svg}></div>
+            <h3 class="srv-benefit-title">{b.title}</h3>
+            <p class="srv-benefit-copy">{b.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── What We Do ─── -->
+  <section class="srv-services section">
+    <div class="container">
+      <p class="eyebrow mb-4">What We Build</p>
+      <h2 class="srv-section-h2">Every type of addition, done right.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <p class="srv-services-intro mt-6">From a simple bump-out to a full second story, our team manages design, permits, structural work, and finishes — all under one roof.</p>
+      <div class="srv-services-grid mt-12">
+        {services.map((s) => (
+          <div class="srv-service-card">
+            <div class="srv-service-img-wrap">
+              <img src={s.img} alt={s.title} />
+            </div>
+            <h3 class="srv-service-title">{s.title}</h3>
+            <p class="srv-service-copy">{s.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Process ─── -->
+  <section class="srv-process section">
+    <div class="container">
+      <p class="eyebrow mb-4">Our Process</p>
+      <h2 class="srv-section-h2">Bigger home. Smaller headache.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <div class="srv-steps mt-14">
+        {steps.map((s) => (
+          <div class="srv-step">
+            <div class="srv-step-icon-wrap">
+              <span class="srv-step-num">{s.num}</span>
+              <div class="srv-step-icon" set:html={s.svg}></div>
+            </div>
+            <h3 class="srv-step-title">{s.title}</h3>
+            <p class="srv-step-copy">{s.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    eyebrow="Ready To Expand?"
+    heading={"Let's plan your\nhome addition."}
+    body="Tell us what space you're missing and we'll help you design an addition that fits your home, your family, and your budget."
+    primaryLabel="Plan My Addition"
+    secondaryLabel="View Our Work"
+    secondaryHref="/our-work"
+  />
+
+</Layout>
+
+<style>
+  /* ── Hero: full-bleed image ── */
+  .srv-hero {
+    position:    relative;
+    min-height:  76vh;
+    display:     flex;
+    align-items: stretch;
+    overflow:    hidden;
+  }
+
+  .srv-hero-bg {
+    position: absolute;
+    inset:    0;
+  }
+  .srv-hero-bg img {
+    width:  100%; height: 100%;
+    object-fit: cover; object-position: center;
+  }
+  .srv-hero-scrim {
+    position:   absolute;
+    inset:      0;
+    background: linear-gradient(
+      to right,
+      rgb(31 35 40 / 0.92) 0%,
+      rgb(31 35 40 / 0.72) 45%,
+      rgb(31 35 40 / 0.18) 100%
+    );
+  }
+
+  .srv-hero-content {
+    position:    relative;
+    z-index:     1;
+    display:     flex;
+    align-items: center;
+    padding-block: 8rem 6rem;
+  }
+
+  .srv-hero-panel {
+    max-width: 44rem;
+    color:     var(--color-ivory);
+  }
+
+  .srv-h1 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2.5rem, 5vw, 4.75rem);
+    font-weight:    700;
+    line-height:    1.08;
+    letter-spacing: -0.025em;
+    color:          var(--color-ivory);
+    margin-top:     0.75rem;
+  }
+  .srv-h1 span { color: var(--color-brass); }
+
+  .srv-hero-body {
+    font-size:   1.0625rem;
+    line-height: 1.8;
+    color:       rgb(232 226 218 / 0.78);
+    max-width:   36rem;
+  }
+
+  .srv-hero-buttons {
+    display: flex; flex-wrap: wrap; flex-direction: row; gap: 1rem;
+  }
+
+  /* ── Benefits ── */
+  .srv-benefits { background: var(--color-ivory); }
+
+  .srv-section-h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.75rem, 3.5vw, 3rem);
+    font-weight:    700;
+    line-height:    1.15;
+    letter-spacing: -0.02em;
+    color:          var(--color-charcoal);
+    max-width:      52rem;
+    margin-top:     0.5rem;
+  }
+
+  .srv-benefits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  @media (min-width: 768px)  { .srv-benefits-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .srv-benefits-grid { grid-template-columns: repeat(5, 1fr); } }
+
+  .srv-benefit-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.875rem; }
+  .srv-benefit-icon { width: 3rem; height: 3rem; color: var(--color-brass); background: rgb(176 138 74 / 0.08); border-radius: 50%; padding: 0.625rem; }
+  .srv-benefit-icon svg { width: 100%; height: 100%; }
+  .srv-benefit-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-charcoal); }
+  .srv-benefit-copy  { font-size: 0.875rem; line-height: 1.65; color: var(--color-secondary); }
+
+  /* ── What We Do ── */
+  .srv-services { background: var(--color-stone); }
+  .srv-services-intro { font-size: 1rem; line-height: 1.75; color: var(--color-secondary); max-width: 48rem; }
+  .srv-services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  @media (min-width: 768px)  { .srv-services-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .srv-services-grid { grid-template-columns: repeat(6, 1fr); gap: 1rem; } }
+
+  .srv-service-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.875rem; }
+  .srv-service-img-wrap { width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 0.375rem; }
+  .srv-service-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.4s ease; }
+  .srv-service-card:hover .srv-service-img-wrap img { transform: scale(1.04); }
+  .srv-service-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-charcoal); }
+  .srv-service-copy  { font-size: 0.8125rem; line-height: 1.65; color: var(--color-secondary); }
+
+  /* ── Process ── */
+  .srv-process { background: var(--color-ivory); }
+  .srv-steps { display: grid; position: relative; gap: 1px; background: rgb(31 35 40 / 0.08); }
+  @media (min-width: 640px)  { .srv-steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .srv-steps { grid-template-columns: repeat(5, 1fr); } }
+
+  @media (min-width: 1024px) {
+    .srv-steps::before {
+      content: ""; position: absolute; top: 4rem; left: 10%; right: 10%; height: 1px;
+      background: repeating-linear-gradient(to right, rgb(176 138 74 / 0.45) 0, rgb(176 138 74 / 0.45) 6px, transparent 6px, transparent 12px);
+      z-index: 0;
+    }
+  }
+
+  .srv-step { display: flex; flex-direction: column; align-items: flex-start; gap: 0.875rem; padding: 2.5rem 1.5rem; background: var(--color-ivory); position: relative; z-index: 1; }
+  .srv-step-icon-wrap { position: relative; width: 3.5rem; height: 3.5rem; border: 1px solid rgb(176 138 74 / 0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--color-ivory); }
+  .srv-step-num { position: absolute; top: -0.5rem; right: -0.5rem; font-family: var(--font-heading); font-size: 0.625rem; font-weight: 700; color: var(--color-brass); background: var(--color-ivory); padding: 0.1rem 0.25rem; line-height: 1; }
+  .srv-step-icon { width: 1.5rem; height: 1.5rem; color: var(--color-brass); }
+  .srv-step-icon svg { width: 100%; height: 100%; }
+  .srv-step-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-charcoal); }
+  .srv-step-copy  { font-size: 0.875rem; line-height: 1.65; color: var(--color-secondary); }
+</style>

@@ -1,0 +1,121 @@
+---
+interface Props {
+  eyebrow?: string;
+  heading?: string;
+  body?: string;
+  primaryLabel?: string;
+  primaryHref?: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  eyebrow       = "Ready To Plan?",
+  heading       = "Let's talk about your remodel.",
+  body          = "Tell us what you are thinking about, what space you want to improve, and when you hope to get started. Cedarline will help you understand your project range, planning options, and next step.",
+  primaryLabel  = "Plan My Remodel",
+  primaryHref   = "/contact",
+  secondaryLabel = "Contact Us",
+  secondaryHref  = "/contact",
+} = Astro.props;
+---
+
+<section class="cta-block section">
+  <div class="container cta-block-inner">
+
+    <!-- Decorative vertical brass lines -->
+    <span class="cta-block-line cta-block-line-l" aria-hidden="true"></span>
+    <span class="cta-block-line cta-block-line-r" aria-hidden="true"></span>
+
+    <div class="cta-block-content">
+      <p class="eyebrow mb-6">{eyebrow}</p>
+      <h2 class="cta-block-h2" set:html={heading.replace(/\n/g, "<br>")}></h2>
+      <span class="cedar-separator mt-7 cta-block-separator" aria-hidden="true"></span>
+      <p class="cta-block-body mt-8">{body}</p>
+      <div class="cta-block-buttons mt-10">
+        <a class="button button-primary min-w-52 justify-between" href={primaryHref}>
+          {primaryLabel} <span aria-hidden="true">→</span>
+        </a>
+        <a class="button button-secondary min-w-52 justify-between" href={secondaryHref}>
+          {secondaryLabel} <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  .cta-block {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgb(176 138 74 / 0.2), transparent 36rem),
+      var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+
+  .cta-block-inner {
+    position:        relative;
+    display:         flex;
+    justify-content: center;
+  }
+
+  /* Vertical brass gradient lines flanking content */
+  .cta-block-line {
+    display:    none;
+    position:   absolute;
+    top:        0;
+    bottom:     0;
+    width:      1px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgb(176 138 74 / 0.35) 30%,
+      rgb(176 138 74 / 0.35) 70%,
+      transparent
+    );
+  }
+
+  @media (min-width: 768px) {
+    .cta-block-line     { display: block; }
+    .cta-block-line-l   { left:  0; }
+    .cta-block-line-r   { right: 0; }
+  }
+
+  .cta-block-content {
+    display:         flex;
+    flex-direction:  column;
+    align-items:     center;
+    text-align:      center;
+    max-width:       48rem;
+    padding-inline:  1.5rem;
+  }
+
+  .cta-block-h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2.35rem, 4.5vw, 4.25rem);
+    font-weight:    700;
+    line-height:    1.1;
+    letter-spacing: -0.02em;
+    color:          var(--color-ivory);
+  }
+
+  .cta-block-separator {
+    color: var(--color-brass);
+  }
+
+  .cta-block-body {
+    font-family: var(--font-body);
+    font-size:   1rem;
+    line-height: 1.8;
+    color:       rgb(232 226 218 / 0.72);
+    max-width:   38rem;
+  }
+
+  .cta-block-buttons {
+    display:         flex;
+    flex-wrap:       wrap;
+    flex-direction:  row;
+    gap:             1rem;
+    justify-content: center;
+  }
+</style>

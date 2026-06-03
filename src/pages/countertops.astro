@@ -1,8 +1,218 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import CtaSection from "../components/CtaSection.astro";
+
+const benefits = [
+  { title: "Durable Surfaces",     copy: "Quartz, granite, and marble surfaces built to handle daily use without losing their beauty.",    svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="24" width="32" height="8" rx="1"/><path d="M10 24V14a2 2 0 012-2h16a2 2 0 012 2v10"/></svg>` },
+  { title: "Design Impact",        copy: "The right countertop transforms the entire feel of your kitchen or bathroom in an instant.",      svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="20" cy="20" r="14"/><path d="M14 20h12M20 14v12"/></svg>` },
+  { title: "Expert Fabrication",   copy: "Precision cutting and edge profiling that ensures a perfect fit every time.",                    svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 32L28 12m0 0l4-4 4 4-4 4M16 24l-4 8 8-4"/></svg>` },
+  { title: "Material Variety",     copy: "Quartz, granite, quartzite, marble, butcher block — we carry and install them all.",             svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="14" height="14" rx="2"/><rect x="22" y="4" width="14" height="14" rx="2"/><rect x="4" y="22" width="14" height="14" rx="2"/><rect x="22" y="22" width="14" height="14" rx="2"/></svg>` },
+  { title: "High Resale Value",    copy: "Premium countertops are among the top features buyers notice and value most.",                   svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6,30 16,18 24,24 36,10"/><polyline points="28,10 36,10 36,18"/></svg>` },
+];
+
+const services = [
+  { title: "Quartz Countertops",    copy: "Non-porous, low-maintenance surfaces in hundreds of colors and patterns.",                  img: "/images/before-after/ba-kitchen-cary-after.png" },
+  { title: "Granite Countertops",   copy: "Natural stone slabs with unique veining — no two are exactly alike.",                      img: "/images/before-after/ba-kitchen-raleigh-after.png" },
+  { title: "Marble & Quartzite",    copy: "Timeless luxury stone for kitchens and bathrooms that make a statement.",                   img: "/images/before-after/ba-kitchen-wake-forest-after.png" },
+  { title: "Butcher Block",         copy: "Warm, organic hardwood surfaces perfect for prep areas and kitchen islands.",               img: "/images/before-after/ba-cabinets-garner-after.png" },
+  { title: "Bathroom Vanity Tops",  copy: "Coordinated stone tops for vanities — single or double sink cutouts handled precisely.",    img: "/images/before-after/ba-bathroom-apex-after.png" },
+  { title: "Custom Edge Profiles",  copy: "Eased, beveled, ogee, waterfall — we fabricate the edge that completes your design.",      img: "/images/transformation-kitchen-cary.webp" },
+];
+
+const steps = [
+  { num: "01", title: "Material Selection",  copy: "We help you choose the right stone for your lifestyle, budget, and aesthetic.",        svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h24a1 1 0 011 1v14a1 1 0 01-1 1H10l-6 6V7a1 1 0 011-1z"/></svg>` },
+  { num: "02", title: "Precise Templates",   copy: "We template your space to the millimeter for a seamless, gap-free fit.",              svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M10 16h12M16 10v12"/></svg>` },
+  { num: "03", title: "Expert Fabrication",  copy: "Your slab is cut, shaped, and edge-profiled in our facility with precision equipment.", svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2" width="20" height="28" rx="2"/><path d="M10 10h12M10 16h12M10 22h8"/></svg>` },
+  { num: "04", title: "Professional Install",copy: "Our crew handles delivery, removal of old tops, and careful installation.",           svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 26L22 10m0 0l3-3 3 3-3 3M14 18l-4 6 6-4"/></svg>` },
+  { num: "05", title: "Final Seal & Clean",  copy: "Sealing, polishing, and a thorough clean so your new surface is ready to use.",      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="12"/><path d="M10 16l4 4 8-8"/></svg>` },
+];
 ---
 
 <Layout
   title="Countertops | Cedarline Kitchen & Home"
-  description="Countertops page for Cedarline Kitchen & Home."
-/>
+  description="Cedarline supplies and installs premium countertops for Triangle kitchens and bathrooms — quartz, granite, marble, quartzite, and more."
+>
+
+  <!-- ─── Hero: image as background, centered frosted text card ─── -->
+  <section class="srv-hero">
+    <div class="srv-hero-bg">
+      <img src="/images/before-after/ba-kitchen-cary-after.png" alt="Beautiful kitchen countertops by Cedarline" />
+      <div class="srv-hero-scrim" aria-hidden="true"></div>
+    </div>
+    <div class="container srv-hero-content">
+      <div class="srv-hero-card">
+        <p class="eyebrow mb-5">Countertops</p>
+        <h1 class="srv-h1">The surface that<br><span>defines the room.</span></h1>
+        <span class="cedar-separator mt-6" aria-hidden="true"></span>
+        <p class="srv-hero-body mt-7">From a bold quartz statement to a timeless marble slab, we supply, fabricate, and install countertops that become the centerpiece of your kitchen or bathroom.</p>
+        <div class="srv-hero-buttons mt-10">
+          <a class="button button-primary min-w-52 justify-between" href="/contact">Explore My Options <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary min-w-52 justify-between" href="/our-work">View Our Work <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Benefits ─── -->
+  <section class="srv-benefits section">
+    <div class="container">
+      <p class="eyebrow mb-4">More Than a Surface</p>
+      <h2 class="srv-section-h2">The right countertop changes everything.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <div class="srv-benefits-grid mt-14">
+        {benefits.map((b) => (
+          <div class="srv-benefit-card">
+            <div class="srv-benefit-icon" aria-hidden="true" set:html={b.svg}></div>
+            <h3 class="srv-benefit-title">{b.title}</h3>
+            <p class="srv-benefit-copy">{b.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── What We Do ─── -->
+  <section class="srv-services section">
+    <div class="container">
+      <p class="eyebrow mb-4">What We Offer</p>
+      <h2 class="srv-section-h2">Every surface. Expertly installed.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <p class="srv-services-intro mt-6">We source premium stone, fabricate it in-house, and install it with precision — from a single bathroom vanity top to a full kitchen transformation.</p>
+      <div class="srv-services-grid mt-12">
+        {services.map((s) => (
+          <div class="srv-service-card">
+            <div class="srv-service-img-wrap"><img src={s.img} alt={s.title} /></div>
+            <h3 class="srv-service-title">{s.title}</h3>
+            <p class="srv-service-copy">{s.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Process ─── -->
+  <section class="srv-process section">
+    <div class="container">
+      <p class="eyebrow mb-4">Our Process</p>
+      <h2 class="srv-section-h2">From slab selection to a perfect install.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <div class="srv-steps mt-14">
+        {steps.map((s) => (
+          <div class="srv-step">
+            <div class="srv-step-icon-wrap">
+              <span class="srv-step-num">{s.num}</span>
+              <div class="srv-step-icon" set:html={s.svg}></div>
+            </div>
+            <h3 class="srv-step-title">{s.title}</h3>
+            <p class="srv-step-copy">{s.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    eyebrow="Ready To Choose?"
+    heading={"Let's find your\nperfect countertop."}
+    body="Tell us your style, budget, and which room you're updating — we'll walk you through every option and get you a clear quote."
+    primaryLabel="Explore My Options"
+    secondaryLabel="View Our Work"
+    secondaryHref="/our-work"
+  />
+
+</Layout>
+
+<style>
+  /* ── Hero: full image bg, centered card ── */
+  .srv-hero {
+    position:    relative;
+    min-height:  76vh;
+    display:     flex;
+    align-items: center;
+    overflow:    hidden;
+  }
+
+  .srv-hero-bg {
+    position: absolute;
+    inset:    0;
+  }
+  .srv-hero-bg img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+  .srv-hero-scrim {
+    position:   absolute;
+    inset:      0;
+    background: rgb(31 35 40 / 0.62);
+  }
+
+  .srv-hero-content {
+    position:    relative;
+    z-index:     1;
+    padding-block: 8rem 6rem;
+  }
+
+  .srv-hero-card {
+    background:     rgb(31 35 40 / 0.72);
+    backdrop-filter: blur(8px);
+    border:         1px solid rgb(176 138 74 / 0.25);
+    border-radius:  0.5rem;
+    padding:        3rem;
+    max-width:      48rem;
+    color:          var(--color-ivory);
+  }
+  @media (max-width: 640px) { .srv-hero-card { padding: 2rem 1.5rem; } }
+
+  .srv-h1 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2.5rem, 5vw, 4.5rem);
+    font-weight:    700;
+    line-height:    1.08;
+    letter-spacing: -0.025em;
+    color:          var(--color-ivory);
+    margin-top:     0.75rem;
+  }
+  .srv-h1 span { color: var(--color-brass); }
+
+  .srv-hero-body { font-size: 1.0625rem; line-height: 1.8; color: rgb(232 226 218 / 0.78); max-width: 36rem; }
+  .srv-hero-buttons { display: flex; flex-wrap: wrap; flex-direction: row; gap: 1rem; }
+
+  /* ── Benefits ── */
+  .srv-benefits { background: var(--color-ivory); }
+  .srv-section-h2 { font-family: var(--font-heading); font-size: clamp(1.75rem, 3.5vw, 3rem); font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; color: var(--color-charcoal); max-width: 52rem; margin-top: 0.5rem; }
+  .srv-sep-center { display: block; margin-inline: auto; }
+  .srv-benefits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  @media (min-width: 768px)  { .srv-benefits-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .srv-benefits-grid { grid-template-columns: repeat(5, 1fr); } }
+  .srv-benefit-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.875rem; }
+  .srv-benefit-icon { width: 3rem; height: 3rem; color: var(--color-brass); background: rgb(176 138 74 / 0.08); border-radius: 50%; padding: 0.625rem; }
+  .srv-benefit-icon svg { width: 100%; height: 100%; }
+  .srv-benefit-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-charcoal); }
+  .srv-benefit-copy  { font-size: 0.875rem; line-height: 1.65; color: var(--color-secondary); }
+
+  /* ── What We Do ── */
+  .srv-services { background: var(--color-stone); }
+  .srv-services-intro { font-size: 1rem; line-height: 1.75; color: var(--color-secondary); max-width: 48rem; }
+  .srv-services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  @media (min-width: 768px)  { .srv-services-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .srv-services-grid { grid-template-columns: repeat(6, 1fr); gap: 1rem; } }
+  .srv-service-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.875rem; }
+  .srv-service-img-wrap { width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 0.375rem; }
+  .srv-service-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.4s ease; }
+  .srv-service-card:hover .srv-service-img-wrap img { transform: scale(1.04); }
+  .srv-service-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-charcoal); }
+  .srv-service-copy  { font-size: 0.8125rem; line-height: 1.65; color: var(--color-secondary); }
+
+  /* ── Process ── */
+  .srv-process { background: var(--color-ivory); }
+  .srv-steps { display: grid; position: relative; gap: 1px; background: rgb(31 35 40 / 0.08); }
+  @media (min-width: 640px)  { .srv-steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .srv-steps { grid-template-columns: repeat(5, 1fr); } }
+  @media (min-width: 1024px) {
+    .srv-steps::before { content: ""; position: absolute; top: 4rem; left: 10%; right: 10%; height: 1px; background: repeating-linear-gradient(to right, rgb(176 138 74 / 0.45) 0, rgb(176 138 74 / 0.45) 6px, transparent 6px, transparent 12px); z-index: 0; }
+  }
+  .srv-step { display: flex; flex-direction: column; align-items: flex-start; gap: 0.875rem; padding: 2.5rem 1.5rem; background: var(--color-ivory); position: relative; z-index: 1; }
+  .srv-step-icon-wrap { position: relative; width: 3.5rem; height: 3.5rem; border: 1px solid rgb(176 138 74 / 0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--color-ivory); }
+  .srv-step-num { position: absolute; top: -0.5rem; right: -0.5rem; font-family: var(--font-heading); font-size: 0.625rem; font-weight: 700; color: var(--color-brass); background: var(--color-ivory); padding: 0.1rem 0.25rem; line-height: 1; }
+  .srv-step-icon { width: 1.5rem; height: 1.5rem; color: var(--color-brass); }
+  .srv-step-icon svg { width: 100%; height: 100%; }
+  .srv-step-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-charcoal); }
+  .srv-step-copy  { font-size: 0.875rem; line-height: 1.65; color: var(--color-secondary); }
+</style>

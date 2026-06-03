@@ -1,8 +1,377 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import CtaSection from "../components/CtaSection.astro";
+
+const benefits = [
+  { title: "Spa-Like Comfort",    copy: "Transform your daily routine with a bathroom that feels like a retreat.",          svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 24h24v2a6 6 0 01-6 6H14a6 6 0 01-6-6v-2z"/><path d="M8 24V14a4 4 0 014-4h2v14"/><path d="M28 10a2 2 0 012 2v12"/></svg>` },
+  { title: "Smart Storage",       copy: "Built-in niches, vanity organizers, and clever layouts that maximize every inch.", svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="28" height="8" rx="1"/><rect x="6" y="18" width="28" height="8" rx="1"/><rect x="6" y="30" width="28" height="4" rx="1"/></svg>` },
+  { title: "Quality Materials",   copy: "Porcelain, natural stone, and premium fixtures chosen to last a lifetime.",       svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 4l4 12h12l-10 7 4 12-10-7-10 7 4-12L4 16h12z"/></svg>` },
+  { title: "Improved Function",   copy: "Thoughtful layouts that make mornings easier and evenings more relaxing.",         svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="20" cy="20" r="14"/><path d="M20 12v8l5 5"/></svg>` },
+  { title: "Lasting Value",       copy: "A beautifully renovated bathroom is one of the best investments you can make.",   svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 4L4 16v20h10V24h12v12h10V16L20 4z"/></svg>` },
+];
+
+const services = [
+  { title: "Layout Design",         copy: "We optimize your floor plan for flow, privacy, and functionality.",                    img: "/images/before-after/ba-bathroom-apex-after.png" },
+  { title: "Custom Tile Work",      copy: "Floor-to-ceiling tile installations with precision and artistry.",                      img: "/images/before-after/ba-bathroom-durham-after.png" },
+  { title: "Vanities & Cabinetry",  copy: "Custom and semi-custom vanities designed to your style and storage needs.",            img: "/images/before-after/ba-bathroom-chapel-hill-after.png" },
+  { title: "Fixtures & Plumbing",   copy: "Premium faucets, showerheads, and hardware that elevate the entire room.",              img: "/images/before-after/ba-bathroom-apex-before.png" },
+  { title: "Lighting & Mirrors",    copy: "Task and ambient lighting paired with mirrors that make the space shine.",              img: "/images/before-after/ba-bathroom-durham-before.png" },
+  { title: "Full Installation",     copy: "Everything handled under one roof — from demo to final polish.",                        img: "/images/transformation-bath-apex.webp" },
+];
+
+const steps = [
+  { num: "01", title: "Discovery Call",      copy: "We listen to your vision, lifestyle, and wish list.",                          svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h24a1 1 0 011 1v14a1 1 0 01-1 1H10l-6 6V7a1 1 0 011-1z"/></svg>` },
+  { num: "02", title: "Design Session",      copy: "We craft a layout and material palette tailored to your home.",                svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M10 16h12M16 10v12"/></svg>` },
+  { num: "03", title: "Detailed Proposal",   copy: "A clear scope, timeline, and investment estimate before any work begins.",     svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2" width="20" height="28" rx="2"/><path d="M10 10h12M10 16h12M10 22h8"/></svg>` },
+  { num: "04", title: "Expert Build",        copy: "Our crew transforms your bathroom with precision and respect for your home.",   svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 26L22 10m0 0l3-3 3 3-3 3M14 18l-4 6 6-4"/></svg>` },
+  { num: "05", title: "Final Reveal",        copy: "We walk through every detail together until you're completely delighted.",      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="12"/><path d="M10 16l4 4 8-8"/></svg>` },
+];
 ---
 
 <Layout
   title="Bathroom Remodeling | Cedarline Kitchen & Home"
-  description="Bathroom remodeling page for Cedarline Kitchen & Home."
-/>
+  description="Cedarline transforms Triangle bathrooms into beautiful, functional spaces. Custom tile, vanities, fixtures, and full installation."
+>
+
+  <!-- ─── Hero: image left / text right ─── -->
+  <section class="srv-hero srv-hero--bath">
+    <div class="srv-hero-image">
+      <img src="/images/transformation-bath-apex.webp" alt="Luxury bathroom remodel by Cedarline" />
+      <div class="srv-hero-img-overlay" aria-hidden="true"></div>
+    </div>
+    <div class="srv-hero-text">
+      <p class="eyebrow mb-5">Bathroom Remodeling</p>
+      <h1 class="srv-h1">Your bathroom,<br><span>reimagined.</span></h1>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <p class="srv-hero-body mt-8">From a quick refresh to a complete gut renovation, we design and build bathrooms that combine beauty, function, and the quiet luxury you deserve every day.</p>
+      <div class="srv-hero-buttons mt-10">
+        <a class="button button-primary min-w-52 justify-between" href="/contact">Start My Bathroom Project <span aria-hidden="true">→</span></a>
+        <a class="button button-secondary min-w-52 justify-between" href="/our-work">View Our Work <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Benefits ─── -->
+  <section class="srv-benefits section">
+    <div class="container">
+      <p class="eyebrow mb-4">Built for Every Day</p>
+      <h2 class="srv-section-h2">Beautiful bathrooms that work as hard as you do.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <div class="srv-benefits-grid mt-14">
+        {benefits.map((b) => (
+          <div class="srv-benefit-card">
+            <div class="srv-benefit-icon" aria-hidden="true" set:html={b.svg}></div>
+            <h3 class="srv-benefit-title">{b.title}</h3>
+            <p class="srv-benefit-copy">{b.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── What We Do ─── -->
+  <section class="srv-services section">
+    <div class="container">
+      <p class="eyebrow mb-4">What We Do</p>
+      <h2 class="srv-section-h2">Full-service bathroom renovation.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <p class="srv-services-intro mt-6">Every element — tile, fixtures, lighting, cabinetry — is coordinated by our team so the result feels cohesive, elevated, and entirely yours.</p>
+      <div class="srv-services-grid mt-12">
+        {services.map((s) => (
+          <div class="srv-service-card">
+            <div class="srv-service-img-wrap">
+              <img src={s.img} alt={s.title} />
+            </div>
+            <h3 class="srv-service-title">{s.title}</h3>
+            <p class="srv-service-copy">{s.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Process ─── -->
+  <section class="srv-process section">
+    <div class="container">
+      <p class="eyebrow mb-4">Our Process</p>
+      <h2 class="srv-section-h2">Stress-free from first tile to final reveal.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <div class="srv-steps mt-14">
+        {steps.map((s) => (
+          <div class="srv-step">
+            <div class="srv-step-icon-wrap">
+              <span class="srv-step-num">{s.num}</span>
+              <div class="srv-step-icon" set:html={s.svg}></div>
+            </div>
+            <h3 class="srv-step-title">{s.title}</h3>
+            <p class="srv-step-copy">{s.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    eyebrow="Ready To Start?"
+    heading={"Let's design your\nperfect bathroom."}
+    body="Share your vision and we'll help you plan a bathroom remodel that fits your lifestyle, your home, and your budget."
+    primaryLabel="Start My Bathroom Project"
+    secondaryLabel="View Our Work"
+    secondaryHref="/our-work"
+  />
+
+</Layout>
+
+<style>
+  /* ── Hero: image LEFT, text RIGHT ── */
+  .srv-hero--bath {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 76vh;
+    background: var(--color-charcoal);
+    overflow: hidden;
+  }
+  @media (min-width: 1024px) {
+    .srv-hero--bath { grid-template-columns: 1fr 1fr; }
+  }
+
+  .srv-hero-image {
+    position:   relative;
+    overflow:   hidden;
+    max-height: 42vh;
+  }
+  @media (min-width: 1024px) {
+    .srv-hero-image { max-height: none; }
+  }
+  .srv-hero-image img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+  }
+
+  .srv-hero-img-overlay {
+    position:   absolute;
+    inset:      0;
+    background: linear-gradient(to right, transparent 60%, var(--color-charcoal));
+    display:    none;
+  }
+  @media (min-width: 1024px) {
+    .srv-hero-img-overlay { display: block; }
+  }
+
+  .srv-hero-text {
+    display:        flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block:  6rem 4rem;
+    padding-inline: 4rem max(1.5rem, (100vw - 92rem) / 2);
+    background:
+      radial-gradient(ellipse at 100% 60%, rgb(176 138 74 / 0.12), transparent 55%),
+      var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+  @media (max-width: 1023px) {
+    .srv-hero-text { padding-inline: max(1.5rem, (100vw - 92rem) / 2); }
+  }
+
+  .srv-h1 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2.5rem, 5vw, 4.75rem);
+    font-weight:    700;
+    line-height:    1.08;
+    letter-spacing: -0.025em;
+    color:          var(--color-ivory);
+    margin-top:     0.75rem;
+  }
+  .srv-h1 span { color: var(--color-brass); }
+
+  .srv-hero-body {
+    font-size:   1.0625rem;
+    line-height: 1.8;
+    color:       rgb(232 226 218 / 0.75);
+    max-width:   36rem;
+  }
+
+  .srv-hero-buttons {
+    display:        flex;
+    flex-wrap:      wrap;
+    flex-direction: row;
+    gap:            1rem;
+  }
+
+  /* ── Benefits ── */
+  .srv-benefits { background: var(--color-ivory); }
+
+  .srv-section-h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.75rem, 3.5vw, 3rem);
+    font-weight:    700;
+    line-height:    1.15;
+    letter-spacing: -0.02em;
+    color:          var(--color-charcoal);
+    max-width:      52rem;
+    margin-top:     0.5rem;
+  }
+
+  .srv-benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  @media (min-width: 768px)  { .srv-benefits-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .srv-benefits-grid { grid-template-columns: repeat(5, 1fr); } }
+
+  .srv-benefit-card {
+    display:        flex;
+    flex-direction: column;
+    align-items:    flex-start;
+    gap:            0.875rem;
+  }
+
+  .srv-benefit-icon {
+    width: 3rem; height: 3rem;
+    color: var(--color-brass);
+    background: rgb(176 138 74 / 0.08);
+    border-radius: 50%;
+    padding: 0.625rem;
+    flex-shrink: 0;
+  }
+  .srv-benefit-icon svg { width: 100%; height: 100%; }
+
+  .srv-benefit-title {
+    font-family: var(--font-heading);
+    font-size:   1rem;
+    font-weight: 600;
+    color:       var(--color-charcoal);
+  }
+  .srv-benefit-copy {
+    font-size:   0.875rem;
+    line-height: 1.65;
+    color:       var(--color-secondary);
+  }
+
+  /* ── What We Do ── */
+  .srv-services { background: var(--color-stone); }
+
+  .srv-services-intro {
+    font-size:   1rem;
+    line-height: 1.75;
+    color:       var(--color-secondary);
+    max-width:   48rem;
+  }
+
+  .srv-services-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  @media (min-width: 768px)  { .srv-services-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .srv-services-grid { grid-template-columns: repeat(6, 1fr); gap: 1rem; } }
+
+  .srv-service-card {
+    display:        flex;
+    flex-direction: column;
+    align-items:    flex-start;
+    gap:            0.875rem;
+  }
+
+  .srv-service-img-wrap {
+    width:         100%;
+    aspect-ratio:  3 / 4;
+    overflow:      hidden;
+    border-radius: 0.375rem;
+  }
+  .srv-service-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    transition: transform 0.4s ease;
+  }
+  .srv-service-card:hover .srv-service-img-wrap img { transform: scale(1.04); }
+
+  .srv-service-title {
+    font-family: var(--font-heading);
+    font-size:   1rem;
+    font-weight: 600;
+    color:       var(--color-charcoal);
+  }
+  .srv-service-copy {
+    font-size:   0.8125rem;
+    line-height: 1.65;
+    color:       var(--color-secondary);
+  }
+
+  /* ── Process ── */
+  .srv-process { background: var(--color-ivory); }
+
+  .srv-steps {
+    display:    grid;
+    position:   relative;
+    gap:        1px;
+    background: rgb(31 35 40 / 0.08);
+  }
+  @media (min-width: 640px)  { .srv-steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .srv-steps { grid-template-columns: repeat(5, 1fr); } }
+
+  @media (min-width: 1024px) {
+    .srv-steps::before {
+      content: "";
+      position: absolute;
+      top: 4rem; left: 10%; right: 10%;
+      height: 1px;
+      background: repeating-linear-gradient(
+        to right,
+        rgb(176 138 74 / 0.45) 0, rgb(176 138 74 / 0.45) 6px,
+        transparent 6px, transparent 12px
+      );
+      z-index: 0;
+    }
+  }
+
+  .srv-step {
+    display:        flex;
+    flex-direction: column;
+    align-items:    flex-start;
+    gap:            0.875rem;
+    padding:        2.5rem 1.5rem;
+    background:     var(--color-ivory);
+    position:       relative;
+    z-index:        1;
+  }
+
+  .srv-step-icon-wrap {
+    position:        relative;
+    width:           3.5rem;
+    height:          3.5rem;
+    border:          1px solid rgb(176 138 74 / 0.4);
+    border-radius:   50%;
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    background:      var(--color-ivory);
+    flex-shrink:     0;
+  }
+  .srv-step-num {
+    position:    absolute;
+    top:         -0.5rem;
+    right:       -0.5rem;
+    font-family: var(--font-heading);
+    font-size:   0.625rem;
+    font-weight: 700;
+    color:       var(--color-brass);
+    background:  var(--color-ivory);
+    padding:     0.1rem 0.25rem;
+    line-height: 1;
+  }
+  .srv-step-icon { width: 1.5rem; height: 1.5rem; color: var(--color-brass); }
+  .srv-step-icon svg { width: 100%; height: 100%; }
+  .srv-step-title {
+    font-family: var(--font-heading);
+    font-size:   1rem;
+    font-weight: 600;
+    color:       var(--color-charcoal);
+  }
+  .srv-step-copy {
+    font-size:   0.875rem;
+    line-height: 1.65;
+    color:       var(--color-secondary);
+  }
+</style>

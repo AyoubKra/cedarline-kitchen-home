@@ -1,8 +1,261 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import CtaSection from "../components/CtaSection.astro";
+
+const benefits = [
+  { title: "Half the Cost",       copy: "Get the look of a brand-new kitchen for a fraction of the full remodel price.",        svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="20" cy="20" r="14"/><path d="M20 10v10l7 4"/></svg>` },
+  { title: "Days, Not Weeks",     copy: "Most refacing projects are completed in 3–5 days with minimal disruption.",             svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="8" width="28" height="26" rx="2"/><path d="M6 16h28M14 4v8M26 4v8"/></svg>` },
+  { title: "Premium Finishes",    copy: "Choose from dozens of door styles, wood species, and custom colors.",                   svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="8" y="8" width="24" height="24" rx="3"/><circle cx="28" cy="20" r="2" fill="currentColor"/></svg>` },
+  { title: "Eco-Friendly Choice", copy: "Keep your existing cabinet boxes out of the landfill while achieving a fresh look.",    svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 6c-8 0-14 7-12 16 1 4 4 7 8 9 0-4 2-7 4-9 2 2 4 5 4 9 4-2 7-5 8-9 2-9-4-16-12-16z"/></svg>` },
+  { title: "No Demo Mess",        copy: "No tear-out, no dust, no plaster — your kitchen stays intact from start to finish.",    svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 32l8-8 4 4 12-16"/></svg>` },
+];
+
+const services = [
+  { title: "Door Replacement",     copy: "New cabinet doors in the style and finish that fits your vision.",                     img: "/images/before-after/ba-cabinets-raleigh-after.png" },
+  { title: "Veneer Application",   copy: "Precision-cut veneer applied to cabinet frames for a seamless, consistent look.",      img: "/images/before-after/ba-cabinets-morrisville-after.png" },
+  { title: "Drawer Fronts",        copy: "Matching drawer fronts installed to complete the cohesive new look.",                  img: "/images/before-after/ba-cabinets-garner-after.png" },
+  { title: "Hardware Upgrade",     copy: "New pulls and hinges that tie the whole design together.",                             img: "/images/transformation-cabinets-raleigh.webp" },
+  { title: "New Cabinet Boxes",    copy: "Add new boxes where needed to expand storage alongside the refacing project.",         img: "/images/before-after/ba-cabinets-raleigh-before.png" },
+  { title: "Finishing & Touch-Up", copy: "Every edge and seam finished with precision so the result looks custom-built.",        img: "/images/before-after/ba-cabinets-morrisville-before.png" },
+];
+
+const steps = [
+  { num: "01", title: "Style Consultation",  copy: "We help you choose door profiles, finishes, and hardware that fit your home.", svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h24a1 1 0 011 1v14a1 1 0 01-1 1H10l-6 6V7a1 1 0 011-1z"/></svg>` },
+  { num: "02", title: "Precise Measuring",   copy: "Every door and drawer is measured to the millimeter for a perfect fit.",      svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M10 16h12M16 10v12"/></svg>` },
+  { num: "03", title: "Custom Fabrication",  copy: "Your new doors and veneers are precision-crafted to your specifications.",     svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="2" width="20" height="28" rx="2"/><path d="M10 10h12M10 16h12M10 22h8"/></svg>` },
+  { num: "04", title: "Professional Install",copy: "Our team installs everything in days — frames, doors, hardware, and trim.",   svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 26L22 10m0 0l3-3 3 3-3 3M14 18l-4 6 6-4"/></svg>` },
+  { num: "05", title: "Final Review",        copy: "We inspect and adjust every door and drawer until alignment is perfect.",     svg: `<svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="16" cy="16" r="12"/><path d="M10 16l4 4 8-8"/></svg>` },
+];
 ---
 
 <Layout
   title="Cabinet Refacing | Cedarline Kitchen & Home"
-  description="Cabinet refacing page for Cedarline Kitchen & Home."
-/>
+  description="Cedarline refreshes Triangle kitchens with premium cabinet refacing — new doors, veneers, and hardware at a fraction of a full remodel cost."
+>
+
+  <!-- ─── Hero: centered text + 3-image strip below ─── -->
+  <section class="srv-hero">
+    <div class="srv-hero-center">
+      <div class="srv-hero-bracket-l" aria-hidden="true"><span></span><span></span></div>
+      <div class="srv-hero-text-center">
+        <p class="eyebrow mb-5">Cabinet Refacing</p>
+        <h1 class="srv-h1">Same great bones.<br><span>Brand-new look.</span></h1>
+        <span class="cedar-separator mt-6" aria-hidden="true"></span>
+        <p class="srv-hero-body mt-8">Cabinet refacing gives your kitchen a dramatic transformation in days — not weeks — at a fraction of the cost. New doors, fresh veneers, updated hardware. Same solid structure underneath.</p>
+        <div class="srv-hero-buttons mt-10">
+          <a class="button button-primary min-w-52 justify-between" href="/contact">Get a Refacing Estimate <span aria-hidden="true">→</span></a>
+          <a class="button button-secondary min-w-52 justify-between" href="/our-work">View Our Work <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="srv-hero-stats mt-14">
+          <div class="srv-hero-stat"><span class="srv-hero-stat-num">3–5</span><span class="srv-hero-stat-label">Days to complete</span></div>
+          <div class="srv-hero-stat-div" aria-hidden="true"></div>
+          <div class="srv-hero-stat"><span class="srv-hero-stat-num">50%</span><span class="srv-hero-stat-label">Less than full remodel</span></div>
+          <div class="srv-hero-stat-div" aria-hidden="true"></div>
+          <div class="srv-hero-stat"><span class="srv-hero-stat-num">30+</span><span class="srv-hero-stat-label">Door styles available</span></div>
+        </div>
+      </div>
+      <div class="srv-hero-bracket-r" aria-hidden="true"><span></span><span></span></div>
+    </div>
+    <div class="srv-hero-strip">
+      <img src="/images/before-after/ba-cabinets-garner-after.png" alt="Refaced cabinets" />
+      <img src="/images/transformation-cabinets-raleigh.webp"      alt="Cabinet refacing" />
+      <img src="/images/before-after/ba-cabinets-raleigh-after.png" alt="New cabinet doors" />
+    </div>
+  </section>
+
+  <!-- ─── Benefits ─── -->
+  <section class="srv-benefits section">
+    <div class="container">
+      <p class="eyebrow mb-4">Why Reface?</p>
+      <h2 class="srv-section-h2">The smartest kitchen upgrade you haven't tried yet.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <div class="srv-benefits-grid mt-14">
+        {benefits.map((b) => (
+          <div class="srv-benefit-card">
+            <div class="srv-benefit-icon" aria-hidden="true" set:html={b.svg}></div>
+            <h3 class="srv-benefit-title">{b.title}</h3>
+            <p class="srv-benefit-copy">{b.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── What We Do ─── -->
+  <section class="srv-services section">
+    <div class="container">
+      <p class="eyebrow mb-4">What We Do</p>
+      <h2 class="srv-section-h2">Everything your cabinets need. Nothing they don't.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <p class="srv-services-intro mt-6">We strip back the old look and apply precision craftsmanship — new doors, veneers, and hardware that make your kitchen feel brand new.</p>
+      <div class="srv-services-grid mt-12">
+        {services.map((s) => (
+          <div class="srv-service-card">
+            <div class="srv-service-img-wrap"><img src={s.img} alt={s.title} /></div>
+            <h3 class="srv-service-title">{s.title}</h3>
+            <p class="srv-service-copy">{s.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Process ─── -->
+  <section class="srv-process section">
+    <div class="container">
+      <p class="eyebrow mb-4">Our Process</p>
+      <h2 class="srv-section-h2">Done right. Done fast.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <div class="srv-steps mt-14">
+        {steps.map((s) => (
+          <div class="srv-step">
+            <div class="srv-step-icon-wrap">
+              <span class="srv-step-num">{s.num}</span>
+              <div class="srv-step-icon" set:html={s.svg}></div>
+            </div>
+            <h3 class="srv-step-title">{s.title}</h3>
+            <p class="srv-step-copy">{s.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection
+    eyebrow="Ready for a Fresh Look?"
+    heading={"Let's give your\ncabinets new life."}
+    body="Tell us about your kitchen and we'll walk you through your refacing options — styles, finishes, and a clear estimate."
+    primaryLabel="Get My Estimate"
+    secondaryLabel="See Before & Afters"
+    secondaryHref="/our-work"
+  />
+
+</Layout>
+
+<style>
+  /* ── Hero: centered text, image strip below ── */
+  .srv-hero {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgb(176 138 74 / 0.18), transparent 40rem),
+      var(--color-charcoal);
+    color:    var(--color-ivory);
+    overflow: hidden;
+  }
+
+  .srv-hero-center {
+    display:         flex;
+    align-items:     center;
+    justify-content: center;
+    padding-block:   7rem 4rem;
+    padding-inline:  max(1.5rem, (100vw - 92rem) / 2);
+  }
+
+  .srv-hero-text-center {
+    display:        flex;
+    flex-direction: column;
+    align-items:    center;
+    text-align:     center;
+    max-width:      52rem;
+  }
+
+  .srv-hero-bracket-l,
+  .srv-hero-bracket-r { display: none; flex-direction: column; gap: 0.25rem; flex-shrink: 0; }
+  @media (min-width: 1024px) {
+    .srv-hero-bracket-l,
+    .srv-hero-bracket-r { display: flex; }
+    .srv-hero-bracket-l { margin-right: 3rem; }
+    .srv-hero-bracket-r { margin-left:  3rem; transform: scaleX(-1); }
+  }
+  .srv-hero-bracket-l span,
+  .srv-hero-bracket-r span { display: block; width: 1.5rem; height: 1px; background: var(--color-brass); opacity: 0.55; }
+
+  .srv-h1 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2.5rem, 5vw, 4.75rem);
+    font-weight:    700;
+    line-height:    1.08;
+    letter-spacing: -0.025em;
+    color:          var(--color-ivory);
+    margin-top:     0.75rem;
+  }
+  .srv-h1 span { color: var(--color-brass); }
+  .srv-sep-center { display: block; margin-inline: auto; }
+
+  .srv-hero-body {
+    font-size:   1.0625rem;
+    line-height: 1.8;
+    color:       rgb(232 226 218 / 0.75);
+    max-width:   38rem;
+  }
+
+  .srv-hero-buttons {
+    display: flex; flex-wrap: wrap; flex-direction: row;
+    gap: 1rem; justify-content: center;
+  }
+
+  .srv-hero-stats {
+    display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; justify-content: center;
+  }
+  .srv-hero-stat { display: flex; flex-direction: column; align-items: center; gap: 0.25rem; }
+  .srv-hero-stat-num   { font-family: var(--font-heading); font-size: 2rem; font-weight: 700; color: var(--color-brass); line-height: 1; }
+  .srv-hero-stat-label { font-size: 0.8125rem; color: rgb(232 226 218 / 0.6); letter-spacing: 0.04em; }
+  .srv-hero-stat-div   { width: 1px; height: 2.5rem; background: rgb(176 138 74 / 0.3); }
+
+  .srv-hero-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    height:  28rem;
+    gap:     2px;
+  }
+  @media (max-width: 640px) { .srv-hero-strip { height: 16rem; } }
+  .srv-hero-strip img { width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: 0.78; }
+
+  /* ── Benefits ── */
+  .srv-benefits { background: var(--color-ivory); }
+  .srv-section-h2 {
+    font-family: var(--font-heading); font-size: clamp(1.75rem, 3.5vw, 3rem); font-weight: 700;
+    line-height: 1.15; letter-spacing: -0.02em; color: var(--color-charcoal);
+    max-width: 52rem; margin-top: 0.5rem;
+  }
+  .srv-benefits-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+  @media (min-width: 768px)  { .srv-benefits-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .srv-benefits-grid { grid-template-columns: repeat(5, 1fr); } }
+  .srv-benefit-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.875rem; }
+  .srv-benefit-icon { width: 3rem; height: 3rem; color: var(--color-brass); background: rgb(176 138 74 / 0.08); border-radius: 50%; padding: 0.625rem; }
+  .srv-benefit-icon svg { width: 100%; height: 100%; }
+  .srv-benefit-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-charcoal); }
+  .srv-benefit-copy  { font-size: 0.875rem; line-height: 1.65; color: var(--color-secondary); }
+
+  /* ── What We Do ── */
+  .srv-services { background: var(--color-stone); }
+  .srv-services-intro { font-size: 1rem; line-height: 1.75; color: var(--color-secondary); max-width: 48rem; }
+  .srv-services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  @media (min-width: 768px)  { .srv-services-grid { grid-template-columns: repeat(3, 1fr); } }
+  @media (min-width: 1024px) { .srv-services-grid { grid-template-columns: repeat(6, 1fr); gap: 1rem; } }
+  .srv-service-card { display: flex; flex-direction: column; align-items: flex-start; gap: 0.875rem; }
+  .srv-service-img-wrap { width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border-radius: 0.375rem; }
+  .srv-service-img-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.4s ease; }
+  .srv-service-card:hover .srv-service-img-wrap img { transform: scale(1.04); }
+  .srv-service-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-charcoal); }
+  .srv-service-copy  { font-size: 0.8125rem; line-height: 1.65; color: var(--color-secondary); }
+
+  /* ── Process ── */
+  .srv-process { background: var(--color-ivory); }
+  .srv-steps { display: grid; position: relative; gap: 1px; background: rgb(31 35 40 / 0.08); }
+  @media (min-width: 640px)  { .srv-steps { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .srv-steps { grid-template-columns: repeat(5, 1fr); } }
+  @media (min-width: 1024px) {
+    .srv-steps::before {
+      content: ""; position: absolute; top: 4rem; left: 10%; right: 10%; height: 1px;
+      background: repeating-linear-gradient(to right, rgb(176 138 74 / 0.45) 0, rgb(176 138 74 / 0.45) 6px, transparent 6px, transparent 12px);
+      z-index: 0;
+    }
+  }
+  .srv-step { display: flex; flex-direction: column; align-items: flex-start; gap: 0.875rem; padding: 2.5rem 1.5rem; background: var(--color-ivory); position: relative; z-index: 1; }
+  .srv-step-icon-wrap { position: relative; width: 3.5rem; height: 3.5rem; border: 1px solid rgb(176 138 74 / 0.4); border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--color-ivory); }
+  .srv-step-num { position: absolute; top: -0.5rem; right: -0.5rem; font-family: var(--font-heading); font-size: 0.625rem; font-weight: 700; color: var(--color-brass); background: var(--color-ivory); padding: 0.1rem 0.25rem; line-height: 1; }
+  .srv-step-icon { width: 1.5rem; height: 1.5rem; color: var(--color-brass); }
+  .srv-step-icon svg { width: 100%; height: 100%; }
+  .srv-step-title { font-family: var(--font-heading); font-size: 1rem; font-weight: 600; color: var(--color-charcoal); }
+  .srv-step-copy  { font-size: 0.875rem; line-height: 1.65; color: var(--color-secondary); }
+</style>

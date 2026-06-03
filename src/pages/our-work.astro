@@ -1,8 +1,884 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import CtaSection from "../components/CtaSection.astro";
+
+const projects = [
+  {
+    category: "kitchens",
+    tab: "Kitchen Remodeling",
+    type: "Kitchen Remodel",
+    title: "Timeless Warmth",
+    city: "Cary, NC",
+    beforeImage: "/images/before-after/ba-kitchen-cary-before.png",
+    afterImage:  "/images/before-after/ba-kitchen-cary-after.png",
+    copy: "From closed-off and dated to warm, open, and built for gatherings.",
+  },
+  {
+    category: "bathrooms",
+    tab: "Bathroom Remodeling",
+    type: "Bathroom Remodel",
+    title: "Modern Serenity",
+    city: "Apex, NC",
+    beforeImage: "/images/before-after/ba-bathroom-apex-before.png",
+    afterImage:  "/images/before-after/ba-bathroom-apex-after.png",
+    copy: "Outdated layout transformed into a timeless, comfortable retreat.",
+  },
+  {
+    category: "kitchens",
+    tab: "Kitchen Remodeling",
+    type: "Kitchen Remodel",
+    title: "Classic Contrast",
+    city: "Raleigh, NC",
+    beforeImage: "/images/before-after/ba-kitchen-raleigh-before.png",
+    afterImage:  "/images/before-after/ba-kitchen-raleigh-after.png",
+    copy: "Walnut cabinetry, brass details, and better flow for everyday family life.",
+  },
+  {
+    category: "cabinets",
+    tab: "Cabinet Refacing",
+    type: "Cabinet Refacing",
+    title: "Refreshed & Transformed",
+    city: "Morrisville, NC",
+    beforeImage: "/images/before-after/ba-cabinets-morrisville-before.png",
+    afterImage:  "/images/before-after/ba-cabinets-morrisville-after.png",
+    copy: "Existing cabinet boxes upgraded with cleaner doors, trim, and hardware.",
+  },
+  {
+    category: "cabinets",
+    tab: "Cabinet Refacing",
+    type: "Custom Cabinets",
+    title: "Crafted for Living",
+    city: "Garner, NC",
+    beforeImage: "/images/before-after/ba-cabinets-garner-before.png",
+    afterImage:  "/images/before-after/ba-cabinets-garner-after.png",
+    copy: "A refined cabinet refresh that keeps the footprint and upgrades the feel.",
+  },
+  {
+    category: "bathrooms",
+    tab: "Bathroom Remodeling",
+    type: "Bathroom Remodel",
+    title: "Spa-Inspired Retreat",
+    city: "Wake Forest, NC",
+    beforeImage: "/images/before-after/ba-bathroom-chapel-hill-before.png",
+    afterImage:  "/images/before-after/ba-bathroom-chapel-hill-after.png",
+    copy: "A practical bath refreshed with warm wood, stone, and brass details.",
+  },
+  {
+    category: "kitchens",
+    tab: "Kitchen Remodeling",
+    type: "Kitchen Remodel",
+    title: "Open & Bright",
+    city: "Wake Forest, NC",
+    beforeImage: "/images/before-after/ba-kitchen-wake-forest-before.png",
+    afterImage:  "/images/before-after/ba-kitchen-wake-forest-after.png",
+    copy: "A brighter cooking zone with improved storage, lighting, and sightlines.",
+  },
+  {
+    category: "bathrooms",
+    tab: "Bathroom Remodeling",
+    type: "Bathroom Remodel",
+    title: "Clean & Considered",
+    city: "Durham, NC",
+    beforeImage: "/images/before-after/ba-bathroom-durham-before.png",
+    afterImage:  "/images/before-after/ba-bathroom-durham-after.png",
+    copy: "Better storage, brighter finishes, and a calmer morning routine.",
+  },
+  {
+    category: "cabinets",
+    tab: "Cabinet Refacing",
+    type: "Cabinet Refacing",
+    title: "Sharp & Refined",
+    city: "Raleigh, NC",
+    beforeImage: "/images/before-after/ba-cabinets-raleigh-before.png",
+    afterImage:  "/images/before-after/ba-cabinets-raleigh-after.png",
+    copy: "A fresh new look with refaced cabinets and thoughtful details.",
+  },
+  {
+    category: "additions",
+    tab: "Home Additions",
+    type: "Home Addition",
+    title: "Room to Grow",
+    city: "Wake Forest, NC",
+    beforeImage: "/images/before-after/ba-addition-wake-forest-before.png",
+    afterImage:  "/images/before-after/ba-addition-wake-forest-after.png",
+    copy: "Extra living space designed to feel connected to the original home.",
+  },
+  {
+    category: "additions",
+    tab: "Home Additions",
+    type: "Home Addition",
+    title: "Light-Filled Living",
+    city: "Holly Springs, NC",
+    beforeImage: "/images/before-after/ba-addition-holly-springs-before.png",
+    afterImage:  "/images/before-after/ba-addition-holly-springs-after.png",
+    copy: "A family room addition with natural light, warm finishes, and built-in storage.",
+  },
+  {
+    category: "additions",
+    tab: "Home Additions",
+    type: "Home Addition",
+    title: "Everyday Comfort",
+    city: "Fuquay-Varina, NC",
+    beforeImage: "/images/before-after/ba-addition-fuquay-varina-before.png",
+    afterImage:  "/images/before-after/ba-addition-fuquay-varina-after.png",
+    copy: "New square footage planned around gathering, comfort, and daily use.",
+  },
+];
+
+const tabs = [
+  { label: "All Projects",        value: "all"       },
+  { label: "Kitchen Remodeling",  value: "kitchens"  },
+  { label: "Bathroom Remodeling", value: "bathrooms" },
+  { label: "Cabinet Refacing",    value: "cabinets"  },
+  { label: "Home Additions",      value: "additions" },
+];
+
+const processSteps = [
+  { num: "01", title: "Consultation",    icon: "chat",    copy: "We learn about your goals, budget, and vision for your home." },
+  { num: "02", title: "Design & Planning", icon: "pencil", copy: "We create a plan that fits your style, needs, and investment." },
+  { num: "03", title: "Selections",     icon: "list",    copy: "We help you choose materials and finishes with confidence." },
+  { num: "04", title: "Construction",   icon: "hammer",  copy: "Our team builds with care, quality, and attention to every detail." },
+  { num: "05", title: "Completion",     icon: "home",    copy: "We walk through the finished space to ensure it's everything you hoped." },
+];
 ---
 
 <Layout
   title="Our Work | Cedarline Kitchen & Home"
-  description="Our Work page for Cedarline Kitchen & Home."
-/>
+  description="Explore real kitchen, bathroom, cabinet, and home addition projects by Cedarline Kitchen & Home across the Triangle."
+>
+
+  <!-- ─── Hero ─── -->
+  <section class="ow-hero">
+    <!-- Left: text -->
+    <div class="ow-hero-text">
+      <div class="ow-hero-text-inner">
+        <p class="eyebrow mb-5">Our Work</p>
+        <h1 class="ow-h1">
+          Thoughtful design.<br>
+          Expert craftsmanship.<br>
+          <span>Real results.</span>
+        </h1>
+        <span class="cedar-separator mt-6 ow-separator" aria-hidden="true"></span>
+        <p class="ow-hero-body mt-7">
+          Every project we build is unique. Explore our work to see how we help
+          homeowners across the Triangle create beautiful, functional spaces they love.
+        </p>
+        <div class="mt-10">
+          <a class="button button-light min-w-52 justify-between" href="#browse">
+            Browse Projects <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: hero image -->
+    <div class="ow-hero-image" aria-hidden="true">
+      <img
+        src="/images/ChatGPT Image Jun 2, 2026, 08_37_40 PM.png"
+        alt=""
+        class="ow-hero-img"
+        fetchpriority="high"
+        decoding="async"
+      />
+    </div>
+  </section>
+
+  <!-- ─── Browse Projects ─── -->
+  <section class="ow-browse section" id="browse">
+    <div class="container">
+
+      <!-- Header + tabs row -->
+      <div class="ow-browse-head">
+        <div>
+          <p class="eyebrow mb-4">Browse Projects</p>
+          <h2 class="ow-browse-h2">Find inspiration<br>for your home.</h2>
+          <span class="cedar-separator mt-5" aria-hidden="true"></span>
+        </div>
+
+        <!-- Filter tabs -->
+        <div class="ow-tabs" role="tablist" aria-label="Project categories">
+          {tabs.map((tab, i) => (
+            <button
+              class:list={["ow-tab", { "ow-tab-active": i === 0 }]}
+              type="button"
+              role="tab"
+              aria-selected={i === 0 ? "true" : "false"}
+              data-ow-tab={tab.value}
+            >
+              {tab.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Project grid -->
+      <div class="ow-grid" data-ow-grid id="ow-project-gallery">
+        {projects.map((project) => (
+          <article
+            class="ow-card"
+            data-ow-card
+            data-category={project.category}
+          >
+            <!-- Before/After slider -->
+            <div class="ow-comparison" data-comparison-slider style="--split: 50%">
+              <div class="comparison-layer before-layer">
+                <img src={project.beforeImage} width="900" height="600" alt="" loading="lazy" decoding="async" />
+                <span>Before</span>
+              </div>
+              <div class="comparison-layer after-layer">
+                <img src={project.afterImage} width="900" height="600" alt={`${project.type} — ${project.city}`} loading="lazy" decoding="async" />
+                <span>After</span>
+              </div>
+              <input
+                class="comparison-range"
+                type="range"
+                min="0" max="100" value="50"
+                aria-label={`${project.type} before and after slider`}
+                data-comparison-range
+              />
+              <div class="comparison-divider" aria-hidden="true"></div>
+              <div class="comparison-handle" aria-hidden="true">
+                <svg class="handle-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                  <polyline points="10,3 5,8 10,13"/>
+                </svg>
+                <span class="handle-bar" aria-hidden="true"></span>
+                <svg class="handle-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter">
+                  <polyline points="6,3 11,8 6,13"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Card content -->
+            <div class="ow-card-body">
+              <div class="ow-card-top">
+                <p class="eyebrow">{project.type}</p>
+                <h3 class="ow-card-title">{project.title}</h3>
+              </div>
+              <div class="ow-card-bottom">
+                <span class="ow-card-city">{project.city}</span>
+                <a class="ow-card-link" href="/contact">
+                  View Project <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Load more -->
+      <div class="ow-load-more">
+        <button class="button button-primary min-w-64 justify-between" type="button" id="ow-load-more-btn">
+          View More Projects <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Our Process ─── -->
+  <section class="ow-process section">
+    <div class="container">
+      <div class="ow-process-head">
+        <p class="eyebrow mb-5">Our Process</p>
+        <h2 class="ow-process-h2">A better remodeling experience<br><span>from start to finish.</span></h2>
+        <span class="cedar-separator mt-6 ow-process-separator" aria-hidden="true"></span>
+      </div>
+
+      <div class="ow-steps">
+        {processSteps.map((step) => (
+          <div class="ow-step">
+            <div class="ow-step-icon-wrap">
+              {step.icon === "chat" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              )}
+              {step.icon === "pencil" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/>
+                </svg>
+              )}
+              {step.icon === "list" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                </svg>
+              )}
+              {step.icon === "hammer" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="m15 12-8.5 8.5a2.121 2.121 0 1 1-3-3L12 9"/>
+                  <path d="M17.64 15 22 10.64"/>
+                  <path d="m20.91 11.7-1.25-1.25c.037-.318.04-.641 0-.966L21 7l-2-2-1.75 1.34c-.325-.04-.648-.037-.966 0L15 5l-2 1.5v1l-2 3 1 1.5 2-1 1.5 1.5-1 2 1.5 1 3-2h1l1.5-2Z"/>
+                </svg>
+              )}
+              {step.icon === "home" && (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter">
+                  <path d="M3 12L12 4l9 8M5 10v10h14V10M10 22v-6h4v6"/>
+                </svg>
+              )}
+            </div>
+            <span class="ow-step-num">{step.num}</span>
+            <h3 class="ow-step-title">{step.title}</h3>
+            <p class="ow-step-body">{step.copy}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaSection />
+
+</Layout>
+
+<script is:inline define:vars={{ projects }}>
+  const allProjects = projects;
+
+  /* ── Filter tabs ── */
+  const tabs = document.querySelectorAll("[data-ow-tab]");
+  const grid = document.querySelector("[data-ow-grid]");
+  const loadMoreBtn = document.getElementById("ow-load-more-btn");
+  const PAGE_SIZE = 6;
+
+  let activeCategory = "all";
+  let visibleCount = PAGE_SIZE;
+
+  const getFiltered = () =>
+    activeCategory === "all"
+      ? allProjects
+      : allProjects.filter((p) => p.category === activeCategory);
+
+  const renderCard = (project) => `
+    <article class="ow-card" data-ow-card data-category="${project.category}">
+      <div class="ow-comparison" data-comparison-slider style="--split: 50%">
+        <div class="comparison-layer before-layer">
+          <img src="${project.beforeImage}" width="900" height="600" alt="" loading="lazy" />
+          <span>Before</span>
+        </div>
+        <div class="comparison-layer after-layer">
+          <img src="${project.afterImage}" width="900" height="600" alt="${project.type} — ${project.city}" loading="lazy" />
+          <span>After</span>
+        </div>
+        <input class="comparison-range" type="range" min="0" max="100" value="50"
+          aria-label="${project.type} before and after slider" data-comparison-range />
+        <div class="comparison-divider" aria-hidden="true"></div>
+        <div class="comparison-handle" aria-hidden="true">
+          <svg class="handle-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <polyline points="10,3 5,8 10,13"/>
+          </svg>
+          <span class="handle-bar"></span>
+          <svg class="handle-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square">
+            <polyline points="6,3 11,8 6,13"/>
+          </svg>
+        </div>
+      </div>
+      <div class="ow-card-body">
+        <div class="ow-card-top">
+          <p class="eyebrow">${project.type}</p>
+          <h3 class="ow-card-title">${project.title}</h3>
+        </div>
+        <div class="ow-card-bottom">
+          <span class="ow-card-city">${project.city}</span>
+          <a class="ow-card-link" href="/contact">View Project →</a>
+        </div>
+      </div>
+    </article>
+  `;
+
+  const connectSliders = () => {
+    document.querySelectorAll("[data-comparison-slider]").forEach((slider) => {
+      if (slider._sliderConnected) return;
+      slider._sliderConnected = true;
+
+      const range = slider.querySelector("[data-comparison-range]");
+      if (!range) return;
+
+      let dragging = false;
+
+      const updateSplit = () => slider.style.setProperty("--split", `${range.value}%`);
+      const updateFromPointer = (e) => {
+        const rect = slider.getBoundingClientRect();
+        const pct = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        range.value = String(Math.round(pct));
+        updateSplit();
+      };
+
+      range.addEventListener("input", updateSplit);
+      slider.addEventListener("pointerdown", (e) => { dragging = true; slider.setPointerCapture(e.pointerId); updateFromPointer(e); });
+      slider.addEventListener("pointermove", (e) => { if (dragging) updateFromPointer(e); });
+      slider.addEventListener("pointerup", () => { dragging = false; });
+      slider.addEventListener("pointercancel", () => { dragging = false; });
+      updateSplit();
+    });
+  };
+
+  const render = () => {
+    const filtered = getFiltered();
+    const visible = filtered.slice(0, visibleCount);
+    if (grid) grid.innerHTML = visible.map(renderCard).join("");
+    if (loadMoreBtn) loadMoreBtn.style.display = visibleCount >= filtered.length ? "none" : "";
+    connectSliders();
+  };
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => { t.classList.remove("ow-tab-active"); t.setAttribute("aria-selected", "false"); });
+      tab.classList.add("ow-tab-active");
+      tab.setAttribute("aria-selected", "true");
+      activeCategory = tab.dataset.owTab || "all";
+      visibleCount = PAGE_SIZE;
+      render();
+    });
+  });
+
+  loadMoreBtn?.addEventListener("click", () => {
+    visibleCount += PAGE_SIZE;
+    render();
+  });
+
+  /* Initial render */
+  render();
+</script>
+
+<style is:global>
+  .ow-comparison {
+    position:     relative;
+    aspect-ratio: 3 / 2;
+    overflow:     hidden;
+    background:   var(--color-stone);
+    touch-action: pan-y;
+    flex-shrink:  0;
+  }
+
+  .ow-comparison .comparison-layer {
+    position: absolute;
+    inset: 0;
+  }
+
+  .ow-comparison .comparison-layer img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+  }
+
+  .ow-comparison .before-layer {
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    z-index: 2;
+  }
+
+  .ow-comparison .before-layer img {
+    filter: sepia(0.28) saturate(0.68) contrast(0.92) brightness(0.86);
+  }
+
+  .ow-comparison .after-layer { z-index: 1; }
+
+  .ow-comparison .comparison-layer span {
+    position:       absolute;
+    top:            0.75rem;
+    z-index:        4;
+    background:     rgb(31 35 40 / 0.76);
+    color:          #fff;
+    padding:        0.35rem 0.55rem;
+    font-size:      0.65rem;
+    font-weight:    800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .ow-comparison .before-layer span { left: 0.75rem; }
+  .ow-comparison .after-layer  span { right: 0.75rem; }
+
+  .ow-comparison .comparison-range {
+    position: absolute;
+    inset:    0;
+    z-index:  5;
+    width:    100%;
+    cursor:   ew-resize;
+    opacity:  0;
+  }
+
+  .ow-comparison .comparison-divider {
+    position:    absolute;
+    inset-block: 0;
+    left:        var(--split);
+    z-index:     3;
+    width:       2px;
+    background:  rgb(255 255 255 / 0.88);
+    transform:   translateX(-50%);
+  }
+
+  .ow-comparison .comparison-handle {
+    position:       absolute;
+    left:           var(--split);
+    top:            50%;
+    z-index:        3;
+    display:        inline-flex;
+    align-items:    center;
+    gap:            0.3rem;
+    padding:        0.5rem 0.6rem;
+    background:     var(--color-charcoal);
+    border:         1px solid rgb(176 138 74 / 0.65);
+    color:          var(--color-ivory);
+    pointer-events: none;
+    transform:      translate(-50%, -50%);
+  }
+
+  .ow-comparison .handle-arrow {
+    display: block;
+    width:   0.9rem;
+    height:  0.9rem;
+    color:   var(--color-brass);
+    fill:    none;
+    stroke:  currentColor;
+    stroke-width: 2;
+    stroke-linecap: square;
+  }
+
+  .ow-comparison .handle-bar {
+    display:    block;
+    width:      1px;
+    height:     1rem;
+    background: rgb(176 138 74 / 0.45);
+  }
+
+  /* Card shells — also need global so JS innerHTML picks them up */
+  .ow-card {
+    background: var(--color-white);
+    border:     1px solid var(--border-section);
+    overflow:   hidden;
+    display:    flex;
+    flex-direction: column;
+    transition: border-color 200ms ease;
+  }
+
+  .ow-card:hover { border-color: rgb(176 138 74 / 0.45); }
+
+  .ow-card-body {
+    display:         flex;
+    flex-direction:  column;
+    justify-content: space-between;
+    gap:             1rem;
+    padding:         1.25rem 1.5rem 1.5rem;
+    flex:            1;
+  }
+
+  .ow-card-top {
+    display:        flex;
+    flex-direction: column;
+    gap:            0.35rem;
+  }
+
+  .ow-card-title {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.15rem, 1.5vw, 1.3rem);
+    font-weight:    700;
+    line-height:    1.2;
+    letter-spacing: -0.01em;
+    color:          var(--color-charcoal);
+  }
+
+  .ow-card-bottom {
+    display:         flex;
+    align-items:     center;
+    justify-content: space-between;
+    padding-top:     0.85rem;
+    border-top:      1px solid var(--border-section);
+  }
+
+  .ow-card-city {
+    font-family:    var(--font-body);
+    font-size:      0.82rem;
+    font-weight:    600;
+    color:          var(--color-secondary);
+    letter-spacing: 0.02em;
+  }
+
+  .ow-card-link {
+    font-family:     var(--font-body);
+    font-size:       0.8rem;
+    font-weight:     700;
+    color:           var(--color-brass);
+    letter-spacing:  0.02em;
+    transition:      color 150ms ease;
+    text-decoration: none;
+    display:         flex;
+    align-items:     center;
+    gap:             0.35rem;
+  }
+
+  .ow-card-link:hover { color: var(--color-walnut); }
+</style>
+
+<style>
+  /* ══════════════════════════════════════════════════════════
+     HERO
+  ══════════════════════════════════════════════════════════ */
+
+  .ow-hero {
+    display: grid;
+    min-height: 100svh;
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+    grid-template-rows: 62vw 1fr;
+  }
+
+  @media (min-width: 1024px) {
+    .ow-hero {
+      grid-template-columns: 1fr 1.15fr;
+      grid-template-rows: 1fr;
+    }
+  }
+
+  .ow-hero-text {
+    display: flex;
+    align-items: center;
+    padding: 5rem 1.5rem 4rem;
+    background:
+      radial-gradient(ellipse at 0% 100%, rgb(176 138 74 / 0.12), transparent 30rem),
+      var(--color-charcoal);
+  }
+
+  @media (min-width: 1024px) {
+    .ow-hero-text {
+      padding-block: 7rem;
+      padding-left: max(1.5rem, calc((100vw - 92rem) / 2));
+      padding-right: 5rem;
+    }
+  }
+
+  .ow-hero-text-inner { width: min(100%, 44rem); }
+
+  .ow-h1 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2.4rem, 4.5vw, 4.75rem);
+    font-weight:    700;
+    line-height:    1.08;
+    letter-spacing: -0.025em;
+    color:          var(--color-ivory);
+  }
+
+  .ow-h1 span    { color: var(--color-brass); }
+  .ow-separator  { color: var(--color-brass); }
+
+  .ow-hero-body {
+    font-size:   1rem;
+    line-height: 1.8;
+    color:       rgb(232 226 218 / 0.72);
+    max-width:   34rem;
+  }
+
+  .ow-hero-image {
+    position: relative;
+    overflow: hidden;
+    order: -1;
+  }
+
+  @media (min-width: 1024px) { .ow-hero-image { order: unset; } }
+
+  .ow-hero-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     BROWSE PROJECTS
+  ══════════════════════════════════════════════════════════ */
+
+  .ow-browse {
+    background:
+      radial-gradient(circle at 88% 18%, rgb(176 138 74 / 0.09), transparent 25rem),
+      var(--color-ivory);
+  }
+
+  .ow-browse-head {
+    display:        flex;
+    flex-direction: column;
+    gap:            2rem;
+    margin-bottom:  3rem;
+    align-items:    flex-start;
+  }
+
+  @media (min-width: 1024px) {
+    .ow-browse-head {
+      flex-direction:  row;
+      align-items:     flex-end;
+      justify-content: space-between;
+      gap:             3rem;
+    }
+  }
+
+  .ow-browse-h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2rem, 3vw, 2.75rem);
+    font-weight:    700;
+    line-height:    1.15;
+    letter-spacing: -0.02em;
+    color:          var(--color-charcoal);
+    margin-top:     0.5rem;
+  }
+
+  /* ── Filter tabs ─────────────────────────────────────────── */
+  .ow-tabs {
+    display:     flex;
+    flex-wrap:   wrap;
+    gap:         0.5rem;
+    flex-shrink: 0;
+  }
+
+  @media (min-width: 1024px) {
+    .ow-tabs { flex-wrap: nowrap; padding-bottom: 0.35rem; }
+  }
+
+  .ow-tab {
+    height:         3rem;
+    flex:           0 0 auto;
+    border:         1px solid var(--border-section);
+    background:     rgb(255 255 255 / 0.55);
+    color:          var(--color-charcoal);
+    font-family:    var(--font-body);
+    font-size:      0.8rem;
+    font-weight:    700;
+    letter-spacing: 0.03em;
+    padding:        0 1rem;
+    cursor:         pointer;
+    white-space:    nowrap;
+    transition:     background 150ms ease, border-color 150ms ease, color 150ms ease;
+  }
+
+  .ow-tab:hover:not(.ow-tab-active) {
+    background:   rgb(107 78 61 / 0.08);
+    border-color: rgb(107 78 61 / 0.3);
+    color:        var(--color-walnut);
+  }
+
+  .ow-tab-active {
+    background:   var(--color-walnut);
+    border-color: var(--color-walnut);
+    color:        var(--color-white);
+  }
+
+  /* ── Project grid ────────────────────────────────────────── */
+  .ow-grid {
+    display: grid;
+    gap:     1.25rem;
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px)  { .ow-grid { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .ow-grid { grid-template-columns: repeat(3, 1fr); } }
+
+  /* Load more */
+  .ow-load-more {
+    display:         flex;
+    justify-content: flex-start;
+    margin-top:      2.5rem;
+  }
+
+  /* ══════════════════════════════════════════════════════════
+     OUR PROCESS
+  ══════════════════════════════════════════════════════════ */
+
+  .ow-process {
+    background: var(--color-stone);
+    color: var(--color-charcoal);
+  }
+
+  .ow-process-head {
+    margin-bottom: 4rem;
+  }
+
+  .ow-process-h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.9rem, 3vw, 2.75rem);
+    font-weight:    700;
+    line-height:    1.18;
+    letter-spacing: -0.02em;
+    color:          var(--color-charcoal);
+    margin-top:     0.5rem;
+  }
+
+  .ow-process-h2 span   { color: var(--color-walnut); }
+  .ow-process-separator { color: var(--color-brass); margin-top: 1.25rem; }
+
+  /* Steps — gap-as-border grid, no connector spans */
+  .ow-steps {
+    position:   relative;
+    display:    grid;
+    gap:        1px;
+    background: rgb(31 35 40 / 0.1);
+    grid-template-columns: 1fr;
+  }
+
+  @media (min-width: 640px)  { .ow-steps { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1024px) { .ow-steps { grid-template-columns: repeat(5, 1fr); } }
+
+  /* Dashed brass line behind icon row — desktop only */
+  @media (min-width: 1024px) {
+    .ow-steps::before {
+      content:    "";
+      position:   absolute;
+      top:        4.25rem; /* padding-top 2.5rem + half icon 1.75rem */
+      left:       10%;
+      right:      10%;
+      height:     1px;
+      background: repeating-linear-gradient(
+        to right,
+        rgb(176 138 74 / 0.5) 0,
+        rgb(176 138 74 / 0.5) 6px,
+        transparent 6px,
+        transparent 12px
+      );
+      z-index: 0;
+      pointer-events: none;
+    }
+  }
+
+  .ow-step {
+    display:        flex;
+    flex-direction: column;
+    align-items:    flex-start;
+    gap:            0.75rem;
+    padding:        2.5rem 1.5rem;
+    background:     var(--color-stone);
+    position:       relative;
+  }
+
+  .ow-step-icon-wrap {
+    display:     grid;
+    place-items: center;
+    width:       3.5rem;
+    height:      3.5rem;
+    border:      1px solid rgb(176 138 74 / 0.5);
+    color:       var(--color-brass);
+    background:  var(--color-stone); /* solid so it sits above dashed line */
+    position:    relative;
+    z-index:     1;
+    flex-shrink: 0;
+  }
+
+  .ow-step-icon-wrap svg { width: 1.25rem; height: 1.25rem; }
+
+  .ow-step-num {
+    font-family:    var(--font-heading);
+    font-size:      0.78rem;
+    font-weight:    700;
+    color:          var(--color-brass);
+    opacity:        0.65;
+    letter-spacing: 0.1em;
+  }
+
+  .ow-step-title {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1rem, 1.3vw, 1.15rem);
+    font-weight:    700;
+    line-height:    1.25;
+    letter-spacing: -0.01em;
+    color:          var(--color-charcoal);
+  }
+
+  .ow-step-body {
+    font-size:   0.85rem;
+    line-height: 1.75;
+    color:       var(--color-secondary);
+    max-width:   14rem;
+  }
+</style>

@@ -1,0 +1,497 @@
+---
+import Layout from "./Layout.astro";
+import CtaSection from "../components/CtaSection.astro";
+
+interface Props {
+  title:        string;
+  description?: string;
+  date:         string;
+  readTime:     string;
+  category:     string;
+  categoryHref?: string;
+  featuredImage: string;
+  featuredAlt?:  string;
+  related?:      { title: string; href: string; image: string; date: string }[];
+}
+
+const {
+  title,
+  description,
+  date,
+  readTime,
+  category,
+  categoryHref = "/blog",
+  featuredImage,
+  featuredAlt = "",
+  related = [],
+} = Astro.props;
+---
+
+<Layout title={`${title} | Cedarline Kitchen & Home`} description={description}>
+
+  <!-- ─── Article Hero ─── -->
+  <section class="bp-hero">
+    <div class="bp-hero-img-wrap">
+      <img src={featuredImage} alt={featuredAlt} class="bp-hero-img" />
+      <div class="bp-hero-scrim" aria-hidden="true"></div>
+    </div>
+    <div class="container bp-hero-content">
+      <a class="bp-category-badge" href={categoryHref}>{category}</a>
+      <h1 class="bp-title">{title}</h1>
+      <div class="bp-meta">
+        <span>{date}</span>
+        <span class="bp-meta-dot" aria-hidden="true">·</span>
+        <span>{readTime}</span>
+        <span class="bp-meta-dot" aria-hidden="true">·</span>
+        <span>Cedarline Team</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Article Body ─── -->
+  <div class="container bp-layout">
+
+    <!-- Main content -->
+    <article class="bp-content">
+      <slot />
+
+      <!-- Share strip -->
+      <div class="bp-share">
+        <span class="bp-share-label">Share this article</span>
+        <div class="bp-share-buttons">
+          <a class="bp-share-btn" href="/contact" aria-label="Share on Facebook">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a class="bp-share-btn" href="/contact" aria-label="Share on Twitter">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg>
+          </a>
+          <a class="bp-share-btn" href="/contact" aria-label="Share on LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Author block -->
+      <div class="bp-author">
+        <div class="bp-author-avatar" aria-hidden="true">C</div>
+        <div>
+          <p class="bp-author-name">Cedarline Team</p>
+          <p class="bp-author-bio">The Cedarline Kitchen &amp; Home team has been helping Triangle homeowners create beautiful, functional spaces since 2012. We write about design, craftsmanship, and everything in between.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- Sidebar -->
+    <aside class="bp-sidebar">
+
+      <!-- Start your project CTA -->
+      <div class="bp-sidebar-cta">
+        <p class="eyebrow mb-3" style="color: rgb(176 138 74 / 0.8)">Ready to start?</p>
+        <h3 class="bp-sidebar-cta-h">Let's talk about your project.</h3>
+        <p class="bp-sidebar-cta-body">Tell us what you're thinking and we'll help you plan the next step.</p>
+        <a class="button button-primary w-full justify-between mt-5" href="/contact">
+          Get in Touch <span aria-hidden="true">→</span>
+        </a>
+        <a class="button button-walnut w-full justify-between mt-3" href="/our-work">
+          See Our Work <span aria-hidden="true">→</span>
+        </a>
+      </div>
+
+      <!-- Related articles -->
+      {related.length > 0 && (
+        <div class="bp-sidebar-related">
+          <p class="bp-sidebar-label">Related Articles</p>
+          <div class="bp-related-list">
+            {related.map((r) => (
+              <a class="bp-related-item" href={r.href}>
+                <div class="bp-related-img-wrap">
+                  <img src={r.image} alt={r.title} />
+                </div>
+                <div class="bp-related-text">
+                  <p class="bp-related-title">{r.title}</p>
+                  <p class="bp-related-date">{r.date}</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <!-- Services quick links -->
+      <div class="bp-sidebar-services">
+        <p class="bp-sidebar-label">Our Services</p>
+        <ul class="bp-services-list">
+          <li><a href="/kitchen-remodeling">Kitchen Remodeling</a></li>
+          <li><a href="/bathroom-remodeling">Bathroom Remodeling</a></li>
+          <li><a href="/home-additions">Home Additions</a></li>
+          <li><a href="/cabinet-refacing">Cabinet Refacing</a></li>
+          <li><a href="/custom-cabinets">Custom Cabinets</a></li>
+          <li><a href="/countertops">Countertops</a></li>
+        </ul>
+      </div>
+
+    </aside>
+  </div>
+
+  <!-- ─── More articles ─── -->
+  {related.length > 0 && (
+    <section class="bp-more section">
+      <div class="container">
+        <p class="eyebrow mb-4">Keep Reading</p>
+        <h2 class="bp-more-h2">More from the Cedarline blog.</h2>
+        <span class="cedar-separator mt-5" aria-hidden="true"></span>
+        <div class="bp-more-grid mt-10">
+          {related.map((r) => (
+            <a class="bp-more-card" href={r.href}>
+              <div class="bp-more-img-wrap">
+                <img src={r.image} alt={r.title} />
+              </div>
+              <div class="bp-more-body">
+                <p class="bp-more-date">{r.date}</p>
+                <h3 class="bp-more-title">{r.title}</h3>
+              </div>
+            </a>
+          ))}
+        </div>
+        <div class="bp-more-footer mt-10">
+          <a class="button button-secondary" href="/blog">View All Articles →</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <CtaSection
+    eyebrow="Ready To Transform Your Home?"
+    heading={"Let's plan your\nremodel together."}
+    body="Our team is ready to help you design and build a space you'll love. Tell us about your project and let's get started."
+    primaryLabel="Start My Project"
+    secondaryLabel="View Our Work"
+    secondaryHref="/our-work"
+  />
+
+</Layout>
+
+<style>
+  /* ── Hero ── */
+  .bp-hero {
+    position:    relative;
+    height:      72vh;
+    min-height:  480px;
+    max-height:  680px;
+    overflow:    hidden;
+    display:     flex;
+    align-items: flex-end;
+  }
+
+  .bp-hero-img-wrap {
+    position: absolute;
+    inset:    0;
+  }
+
+  .bp-hero-img {
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+  }
+
+  .bp-hero-scrim {
+    position:   absolute;
+    inset:      0;
+    background: linear-gradient(
+      to top,
+      rgb(31 35 40 / 0.92) 0%,
+      rgb(31 35 40 / 0.55) 45%,
+      rgb(31 35 40 / 0.15) 100%
+    );
+  }
+
+  .bp-hero-content {
+    position:      relative;
+    z-index:       1;
+    padding-block: 3rem 3.5rem;
+    color:         var(--color-ivory);
+  }
+
+  .bp-category-badge {
+    display:         inline-block;
+    font-family:     var(--font-body);
+    font-size:       0.6875rem;
+    font-weight:     600;
+    letter-spacing:  0.1em;
+    text-transform:  uppercase;
+    color:           var(--color-brass);
+    border:          1px solid rgb(176 138 74 / 0.5);
+    border-radius:   2rem;
+    padding:         0.3rem 0.875rem;
+    margin-bottom:   1.25rem;
+    text-decoration: none;
+    transition:      background 0.2s;
+  }
+  .bp-category-badge:hover { background: rgb(176 138 74 / 0.12); }
+
+  .bp-title {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2rem, 4.5vw, 3.75rem);
+    font-weight:    700;
+    line-height:    1.1;
+    letter-spacing: -0.02em;
+    color:          var(--color-ivory);
+    max-width:      52rem;
+    margin-bottom:  1.25rem;
+  }
+
+  .bp-meta {
+    display:     flex;
+    align-items: center;
+    gap:         0.625rem;
+    font-size:   0.875rem;
+    color:       rgb(232 226 218 / 0.65);
+  }
+  .bp-meta-dot { color: var(--color-brass); }
+
+  /* ── Layout ── */
+  .bp-layout {
+    display: grid;
+    gap:     3rem;
+    padding-block: 4rem;
+  }
+  @media (min-width: 1024px) {
+    .bp-layout { grid-template-columns: 1fr 22rem; gap: 5rem; }
+  }
+
+  /* ── Article content typography ── */
+  .bp-content {
+    max-width: 70ch;
+    min-width: 0;
+  }
+
+  .bp-content :global(p) {
+    font-size:   1.0625rem;
+    line-height: 1.85;
+    color:       var(--color-charcoal);
+    margin-bottom: 1.5rem;
+  }
+
+  .bp-content :global(h2) {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.5rem, 3vw, 2.25rem);
+    font-weight:    700;
+    line-height:    1.2;
+    letter-spacing: -0.02em;
+    color:          var(--color-charcoal);
+    margin-top:     3rem;
+    margin-bottom:  1rem;
+  }
+
+  .bp-content :global(h3) {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.2rem, 2.5vw, 1.75rem);
+    font-weight:    600;
+    line-height:    1.25;
+    color:          var(--color-charcoal);
+    margin-top:     2rem;
+    margin-bottom:  0.75rem;
+  }
+
+  .bp-content :global(ul),
+  .bp-content :global(ol) {
+    margin-bottom: 1.5rem;
+    padding-left:  1.5rem;
+  }
+
+  .bp-content :global(li) {
+    font-size:     1.0625rem;
+    line-height:   1.8;
+    color:         var(--color-charcoal);
+    margin-bottom: 0.5rem;
+  }
+
+  .bp-content :global(ul li) { list-style-type: disc; }
+  .bp-content :global(ul li::marker) { color: var(--color-brass); }
+
+  .bp-content :global(blockquote) {
+    border-left:    3px solid var(--color-brass);
+    padding-left:   1.5rem;
+    margin-block:   2rem;
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.25rem, 2.5vw, 1.6rem);
+    font-style:     italic;
+    line-height:    1.5;
+    color:          var(--color-charcoal);
+  }
+
+  .bp-content :global(strong) {
+    font-weight: 600;
+    color:       var(--color-charcoal);
+  }
+
+  .bp-content :global(.bp-callout) {
+    background:    var(--color-stone);
+    border-left:   3px solid var(--color-brass);
+    border-radius: 0 0.375rem 0.375rem 0;
+    padding:       1.25rem 1.5rem;
+    margin-block:  2rem;
+  }
+  .bp-content :global(.bp-callout p) { margin-bottom: 0; }
+
+  .bp-content :global(.bp-img-wide) {
+    width:         100%;
+    border-radius: 0.5rem;
+    overflow:      hidden;
+    margin-block:  2.5rem;
+    aspect-ratio:  16 / 9;
+  }
+  .bp-content :global(.bp-img-wide img) {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+
+  /* ── Share ── */
+  .bp-share {
+    display:     flex;
+    align-items: center;
+    gap:         1rem;
+    padding-block: 2rem;
+    border-top:  1px solid var(--border-section);
+    border-bottom: 1px solid var(--border-section);
+    margin-top:  3rem;
+  }
+  .bp-share-label { font-size: 0.875rem; font-weight: 600; color: var(--color-secondary); }
+  .bp-share-buttons { display: flex; gap: 0.625rem; }
+  .bp-share-btn {
+    width:  2.25rem; height: 2.25rem;
+    border: 1px solid var(--border-section);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--color-secondary);
+    text-decoration: none;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .bp-share-btn:hover { color: var(--color-brass); border-color: var(--color-brass); }
+
+  /* ── Author ── */
+  .bp-author {
+    display:    flex;
+    gap:        1.25rem;
+    align-items: flex-start;
+    margin-top: 2.5rem;
+    padding:    1.5rem;
+    background: var(--color-stone);
+    border-radius: 0.5rem;
+  }
+  .bp-author-avatar {
+    width:  3rem; height: 3rem;
+    border-radius: 50%;
+    background: var(--color-brass);
+    color: var(--color-ivory);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .bp-author-name  { font-family: var(--font-heading); font-size: 1.0625rem; font-weight: 600; color: var(--color-charcoal); margin-bottom: 0.375rem; }
+  .bp-author-bio   { font-size: 0.875rem; line-height: 1.7; color: var(--color-secondary); }
+
+  /* ── Sidebar ── */
+  .bp-sidebar { display: flex; flex-direction: column; gap: 2rem; }
+
+  .bp-sidebar-cta {
+    background:    var(--color-charcoal);
+    border-radius: 0.5rem;
+    padding:       2rem;
+    color:         var(--color-ivory);
+    position:      sticky;
+    top:           6rem;
+  }
+  .bp-sidebar-cta-h {
+    font-family:    var(--font-heading);
+    font-size:      1.5rem;
+    font-weight:    700;
+    line-height:    1.2;
+    color:          var(--color-ivory);
+    margin-bottom:  0.75rem;
+  }
+  .bp-sidebar-cta-body { font-size: 0.9rem; line-height: 1.7; color: rgb(232 226 218 / 0.7); }
+
+  .bp-sidebar-label {
+    font-size:      0.6875rem;
+    font-weight:    600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color:          var(--color-brass);
+    margin-bottom:  1rem;
+  }
+
+  .bp-sidebar-related { border-top: 1px solid var(--border-section); padding-top: 2rem; }
+  .bp-related-list { display: flex; flex-direction: column; gap: 1rem; }
+
+  .bp-related-item {
+    display:     flex;
+    gap:         0.875rem;
+    text-decoration: none;
+    align-items: flex-start;
+  }
+  .bp-related-img-wrap {
+    width:  5rem;
+    height: 3.5rem;
+    flex-shrink: 0;
+    border-radius: 0.25rem;
+    overflow: hidden;
+  }
+  .bp-related-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+  .bp-related-title { font-size: 0.875rem; font-weight: 600; color: var(--color-charcoal); line-height: 1.4; margin-bottom: 0.25rem; transition: color 0.2s; }
+  .bp-related-item:hover .bp-related-title { color: var(--color-brass); }
+  .bp-related-date  { font-size: 0.75rem; color: var(--color-secondary); }
+
+  .bp-sidebar-services { border-top: 1px solid var(--border-section); padding-top: 2rem; }
+  .bp-services-list { list-style: none; display: flex; flex-direction: column; gap: 0.625rem; }
+  .bp-services-list a {
+    font-size:      0.9375rem;
+    color:          var(--color-charcoal);
+    text-decoration: none;
+    display:        flex;
+    align-items:    center;
+    gap:            0.5rem;
+    transition:     color 0.2s;
+  }
+  .bp-services-list a::before { content: "→"; color: var(--color-brass); font-size: 0.75rem; }
+  .bp-services-list a:hover { color: var(--color-brass); }
+
+  /* ── More articles ── */
+  .bp-more { background: var(--color-stone); }
+
+  .bp-more-h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.75rem, 3vw, 2.75rem);
+    font-weight:    700;
+    line-height:    1.15;
+    letter-spacing: -0.02em;
+    color:          var(--color-charcoal);
+    margin-top:     0.5rem;
+  }
+
+  .bp-more-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+    gap: 1.5rem;
+  }
+
+  .bp-more-card {
+    text-decoration: none;
+    border-radius:   0.5rem;
+    overflow:        hidden;
+    background:      var(--color-ivory);
+    transition:      transform 0.25s, box-shadow 0.25s;
+  }
+  .bp-more-card:hover { transform: translateY(-3px); box-shadow: 0 8px 32px rgb(31 35 40 / 0.1); }
+
+  .bp-more-img-wrap { aspect-ratio: 16 / 9; overflow: hidden; }
+  .bp-more-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .bp-more-card:hover .bp-more-img-wrap img { transform: scale(1.04); }
+
+  .bp-more-body { padding: 1.25rem; }
+  .bp-more-date  { font-size: 0.75rem; color: var(--color-secondary); margin-bottom: 0.5rem; }
+  .bp-more-title { font-family: var(--font-heading); font-size: 1.125rem; font-weight: 600; color: var(--color-charcoal); line-height: 1.3; }
+
+  .bp-more-footer { text-align: left; }
+</style>

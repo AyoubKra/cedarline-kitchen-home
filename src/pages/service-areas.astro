@@ -1,8 +1,439 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import CtaSection from "../components/CtaSection.astro";
+
+const communities = [
+  { name: "Raleigh",       icon: "🏙️", copy: "The heart of the Triangle. We love helping Raleigh homes reach their full potential." },
+  { name: "Cary",          icon: "🌳", copy: "Thoughtful design and expert craftsmanship for Cary's beautiful homes." },
+  { name: "Apex",          icon: "🏠", copy: "Proud to serve Apex homeowners with custom remodels." },
+  { name: "Wake Forest",   icon: "🏛️", copy: "Historic charm and modern living—beautifully reimagined." },
+  { name: "Durham",        icon: "🏗️", copy: "From classic bungalows to modern builds, we know Durham." },
+  { name: "Chapel Hill",   icon: "🏡", copy: "Elevated spaces for Chapel Hill's unique homes and lifestyles." },
+  { name: "Morrisville",   icon: "🏘️", copy: "Smart layouts and timeless finishes for growing communities." },
+  { name: "Garner",        icon: "🔨", copy: "Quality craftsmanship for homes in Garner and nearby." },
+  { name: "Holly Springs", icon: "🌿", copy: "Creating functional, welcoming spaces for Holly Springs families." },
+  { name: "Fuquay-Varina", icon: "🏠", copy: "Small-town charm. Big on style and craftsmanship." },
+  { name: "Knightdale",    icon: "🏡", copy: "Proud to build and remodel in Knightdale and beyond." },
+  { name: "Pittsboro",     icon: "🏛️", copy: "Serving Pittsboro and the surrounding communities." },
+  { name: "Rolesville",    icon: "🌳", copy: "Design-forward solutions for Rolesville homes." },
+  { name: "Clayton",       icon: "🏘️", copy: "Beautiful upgrades for everyday living in Clayton." },
+];
+
+const whyLocal = [
+  {
+    title: "Local Knowledge",
+    body: "We understand local architecture, permitting, and the unique character of Triangle homes.",
+    svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 4L4 16v20h10V24h12v12h10V16L20 4z"/></svg>`,
+  },
+  {
+    title: "Thoughtful Communication",
+    body: "Clear, responsive communication every step of the way—because great projects start with great relationships.",
+    svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h28a2 2 0 012 2v16a2 2 0 01-2 2H14l-6 6V10a2 2 0 012-2z"/></svg>`,
+  },
+  {
+    title: "Design-Build Guidance",
+    body: "From concept to completion, our integrated approach ensures a seamless, stress-free experience.",
+    svg: `<svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="20" width="32" height="16" rx="1"/><path d="M12 20V12a8 8 0 0116 0v8"/><circle cx="20" cy="28" r="2"/></svg>`,
+  },
+];
 ---
 
 <Layout
   title="Service Areas | Cedarline Kitchen & Home"
-  description="Service areas page for Cedarline Kitchen & Home."
-/>
+  description="Cedarline Kitchen & Home serves Raleigh, Cary, Apex, Wake Forest, Durham, Chapel Hill, Morrisville, and surrounding Triangle communities."
+>
+
+  <!-- ─── Hero ─── -->
+  <section class="sa-hero">
+    <div class="sa-hero-text-panel">
+      <div class="sa-hero-text-inner">
+        <p class="eyebrow mb-5">Service Areas</p>
+        <h1 class="sa-h1">
+          Serving homeowners<br>
+          <span>across the Triangle.</span>
+        </h1>
+        <span class="cedar-separator mt-6" aria-hidden="true"></span>
+        <p class="sa-hero-body mt-8">
+          From kitchen remodels to larger home improvements, Cedarline
+          Kitchen &amp; Home works with homeowners across Raleigh, Cary, Apex,
+          Wake Forest, Durham, Chapel Hill, Morrisville, Garner, Holly Springs,
+          and nearby Triangle communities.
+        </p>
+        <div class="sa-hero-buttons mt-10">
+          <a class="button button-primary min-w-52 justify-between" href="/contact">
+            Plan My Remodel <span aria-hidden="true">→</span>
+          </a>
+          <a class="button button-secondary min-w-52 justify-between" href="/contact">
+            Contact Us <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+    <div class="sa-hero-image-panel" aria-hidden="true">
+      <img
+        src="/images/ChatGPT Image Jun 2, 2026, 08_51_42 PM.png"
+        alt="Cedarline team serving Triangle homeowners"
+        class="sa-hero-img"
+      />
+    </div>
+  </section>
+
+  <!-- ─── Map Section ─── -->
+  <section class="sa-map section">
+    <div class="container sa-map-grid">
+
+      <div class="sa-map-text">
+        <p class="eyebrow mb-5">Proudly Serving the Raleigh Triangle</p>
+        <h2 class="sa-map-h2">Local expertise.<br>Beautiful results.</h2>
+        <span class="cedar-separator mt-6" aria-hidden="true"></span>
+        <p class="sa-map-body mt-7">
+          We're based in North Carolina and know this area inside and out. Our
+          team brings deep local knowledge and a personalized approach to every
+          project—delivering spaces that are timeless, functional, and built to last.
+        </p>
+      </div>
+
+      <div class="sa-map-image-wrap">
+        <img
+          src="/images/ChatGPT Image Jun 2, 2026, 08_47_00 PM.png"
+          alt="Map of Triangle service area"
+          class="sa-map-img"
+        />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── Communities Grid ─── -->
+  <section class="sa-communities section">
+    <div class="container">
+      <p class="eyebrow mb-12">The Communities We Serve</p>
+      <div class="sa-communities-grid">
+        {communities.map((c) => (
+          <div class="sa-community-card">
+            <div class="sa-community-icon" aria-hidden="true">
+              <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M20 4C14.477 4 10 8.477 10 14c0 7.5 10 22 10 22s10-14.5 10-22c0-5.523-4.477-10-10-10z"/>
+                <circle cx="20" cy="14" r="3.5"/>
+              </svg>
+            </div>
+            <div class="sa-community-text">
+              <h3 class="sa-community-name">{c.name}</h3>
+              <p class="sa-community-copy">{c.copy}</p>
+            </div>
+          </div>
+        ))}
+        <!-- Don't see your community? -->
+        <div class="sa-community-card sa-community-card--alt">
+          <div class="sa-community-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5">
+              <circle cx="20" cy="18" r="8"/>
+              <path d="M20 26v8M20 10V4"/>
+            </svg>
+          </div>
+          <div class="sa-community-text">
+            <h3 class="sa-community-name">Don't see your community?</h3>
+            <p class="sa-community-copy">We may still service your area. <a class="sa-community-link" href="/contact">Get in touch to ask!</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Why Local Matters ─── -->
+  <section class="sa-why section">
+    <div class="container">
+      <p class="eyebrow mb-4">Why Local Matters</p>
+      <h2 class="sa-why-h2">The advantage of working with a local team.</h2>
+      <span class="cedar-separator mt-6" aria-hidden="true"></span>
+      <div class="sa-why-grid">
+        {whyLocal.map((w) => (
+          <div class="sa-why-card">
+            <div class="sa-why-icon" aria-hidden="true" set:html={w.svg}></div>
+            <h3 class="sa-why-title">{w.title}</h3>
+            <p class="sa-why-body">{w.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ─── -->
+  <CtaSection />
+
+</Layout>
+
+<style>
+  /* ── Hero ── */
+  .sa-hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    min-height: 72vh;
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+    overflow: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    .sa-hero {
+      grid-template-columns: 1fr 1fr;
+      min-height: 80vh;
+    }
+  }
+
+  .sa-hero-text-panel {
+    display: flex;
+    align-items: center;
+    padding-block: 6rem 4rem;
+    padding-inline: max(1.5rem, (100vw - 92rem) / 2);
+    background:
+      radial-gradient(ellipse at 0% 50%, rgb(176 138 74 / 0.14), transparent 55%),
+      var(--color-charcoal);
+  }
+
+  @media (min-width: 1024px) {
+    .sa-hero-text-panel {
+      padding-inline-start: max(1.5rem, (100vw - 92rem) / 2);
+      padding-inline-end: 5rem;
+    }
+  }
+
+  .sa-hero-text-inner {
+    max-width: 44rem;
+  }
+
+  .sa-h1 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2.6rem, 5.5vw, 5rem);
+    font-weight:    700;
+    line-height:    1.08;
+    letter-spacing: -0.025em;
+    color:          var(--color-ivory);
+    margin-top:     1rem;
+  }
+
+  .sa-h1 span {
+    color: var(--color-brass);
+  }
+
+  .sa-hero-body {
+    font-size:   1.0625rem;
+    line-height: 1.8;
+    color:       rgb(232 226 218 / 0.75);
+    max-width:   38rem;
+  }
+
+  .sa-hero-buttons {
+    display:        flex;
+    flex-wrap:      wrap;
+    flex-direction: row;
+    gap:            1rem;
+  }
+
+  .sa-hero-image-panel {
+    position: relative;
+    overflow: hidden;
+    order: -1;
+    max-height: 40vh;
+  }
+
+  @media (min-width: 1024px) {
+    .sa-hero-image-panel {
+      order: 0;
+      max-height: none;
+    }
+  }
+
+  .sa-hero-img {
+    width:      100%;
+    height:     100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  /* ── Map ── */
+  .sa-map {
+    background: #F2EAE0;
+  }
+
+  .sa-map-grid {
+    display: grid;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .sa-map-grid {
+      grid-template-columns: 38rem 1fr;
+      gap: 6rem;
+    }
+  }
+
+  .sa-map-h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(2rem, 4vw, 3.5rem);
+    font-weight:    700;
+    line-height:    1.12;
+    letter-spacing: -0.02em;
+    color:          var(--color-charcoal);
+    margin-top:     1rem;
+  }
+
+  .sa-map-body {
+    font-size:   1rem;
+    line-height: 1.8;
+    color:       var(--color-secondary);
+    max-width:   34rem;
+  }
+
+  .sa-map-image-wrap {
+    border-radius: 0.5rem;
+    overflow: hidden;
+    box-shadow: 0 8px 48px rgb(31 35 40 / 0.10);
+  }
+
+  .sa-map-img {
+    width:      100%;
+    height:     auto;
+    display:    block;
+  }
+
+  /* ── Communities ── */
+  .sa-communities {
+    background: var(--color-stone);
+  }
+
+  .sa-communities-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: rgb(31 35 40 / 0.10);
+    border: 1px solid rgb(31 35 40 / 0.10);
+    border-radius: 0.5rem;
+    overflow: hidden;
+  }
+
+  @media (min-width: 640px) {
+    .sa-communities-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .sa-communities-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .sa-community-card {
+    display:     flex;
+    gap:         1rem;
+    align-items: flex-start;
+    padding:     1.5rem;
+    background:  var(--color-stone);
+  }
+
+  .sa-community-card--alt {
+    background: rgb(232 226 218 / 0.6);
+    grid-column: span 2;
+  }
+
+  @media (max-width: 639px) {
+    .sa-community-card--alt {
+      grid-column: span 1;
+    }
+  }
+
+  .sa-community-icon {
+    flex-shrink: 0;
+    width:       2.5rem;
+    height:      2.5rem;
+    color:       var(--color-brass);
+    opacity:     0.85;
+  }
+
+  .sa-community-icon svg {
+    width:  100%;
+    height: 100%;
+  }
+
+  .sa-community-name {
+    font-family:  var(--font-heading);
+    font-size:    1.0625rem;
+    font-weight:  600;
+    color:        var(--color-charcoal);
+    margin-bottom: 0.25rem;
+  }
+
+  .sa-community-copy {
+    font-size:   0.875rem;
+    line-height: 1.6;
+    color:       var(--color-secondary);
+  }
+
+  .sa-community-link {
+    color: var(--color-brass);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  /* ── Why Local ── */
+  .sa-why {
+    background: var(--color-charcoal);
+    color: var(--color-ivory);
+  }
+
+  .sa-why-h2 {
+    font-family:    var(--font-heading);
+    font-size:      clamp(1.75rem, 3.5vw, 3rem);
+    font-weight:    700;
+    line-height:    1.15;
+    letter-spacing: -0.02em;
+    color:          var(--color-ivory);
+    max-width:      44rem;
+    margin-top:     0.5rem;
+  }
+
+  .sa-why-grid {
+    display: grid;
+    gap: 3rem;
+    margin-top: 4rem;
+  }
+
+  @media (min-width: 768px) {
+    .sa-why-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .sa-why-card {
+    display:        flex;
+    flex-direction: column;
+    align-items:    flex-start;
+    gap:            1.25rem;
+  }
+
+  .sa-why-icon {
+    width:  3rem;
+    height: 3rem;
+    color:  var(--color-brass);
+  }
+
+  .sa-why-icon svg {
+    width:  100%;
+    height: 100%;
+  }
+
+  .sa-why-title {
+    font-family: var(--font-heading);
+    font-size:   1.25rem;
+    font-weight: 600;
+    color:       var(--color-ivory);
+  }
+
+  .sa-why-body {
+    font-size:   0.9375rem;
+    line-height: 1.75;
+    color:       rgb(232 226 218 / 0.70);
+  }
+</style>
