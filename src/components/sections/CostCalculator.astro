@@ -160,7 +160,7 @@ const timelineOptions = [
               projectOptions.map((option) => (
                 <button class="option-card image-option" type="button" data-option="projectType" data-value={option.value} aria-pressed="false">
                   <span class="checkmark" aria-hidden="true">✓</span>
-                  <img src={option.image} width="900" height="900" alt="" loading="lazy" />
+                  <img src={option.image} width="900" height="900" alt="" loading="lazy" decoding="async" />
                   <strong>{option.label}</strong>
                   <span>{option.copy}</span>
                 </button>

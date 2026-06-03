@@ -94,7 +94,7 @@ const contactMethods = ["Phone call", "Text message", "Email"];
             height="1400"
             alt=""
             class="h-full w-full object-cover"
-            fetchpriority="high"
+            fetchpriority="high" loading="eager" decoding="sync"
           />
         </div>
         <div class="absolute left-0 top-[48%] w-[56%] border border-ivory/45 bg-charcoal p-0 shadow-none">
@@ -105,7 +105,7 @@ const contactMethods = ["Phone call", "Text message", "Email"];
               height="900"
               alt=""
               class="h-full w-full object-cover"
-              loading="lazy"
+              loading="eager" decoding="sync" fetchpriority="high"
             />
           </div>
         </div>
@@ -312,7 +312,7 @@ const contactMethods = ["Phone call", "Text message", "Email"];
   }
 
   .contact-h1 {
-    font-size: clamp(3rem, 4.9vw, 5.05rem);
+    font-size: clamp(2.35rem, 4.9vw, 4.25rem);
     line-height: 1.12;
   }
 
@@ -323,7 +323,7 @@ const contactMethods = ["Phone call", "Text message", "Email"];
 
   @media (max-width: 767px) {
     .contact-h1 {
-      font-size: clamp(2.35rem, 10.5vw, 2.85rem);
+      font-size: clamp(2.35rem, 4.9vw, 4.25rem);
       line-height: 1.06;
     }
 

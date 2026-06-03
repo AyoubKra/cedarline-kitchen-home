@@ -145,11 +145,11 @@ const initialProjects = [projects[0], projects[3], projects[6]];
           <article class="transformation-card" data-project-card>
             <div class="comparison-frame" data-comparison-slider style="--split: 50%">
               <div class="comparison-layer before-layer">
-                <img src={project.beforeImage} width="900" height="900" alt="" loading="lazy" />
+                <img src={project.beforeImage} width="900" height="900" alt="" loading="lazy" decoding="async" />
                 <span>Before</span>
               </div>
               <div class="comparison-layer after-layer">
-                <img src={project.afterImage} width="900" height="900" alt="" loading="lazy" />
+                <img src={project.afterImage} width="900" height="900" alt="" loading="lazy" decoding="async" />
                 <span>After</span>
               </div>
               <input
@@ -244,11 +244,11 @@ const initialProjects = [projects[0], projects[3], projects[6]];
       <article class="transformation-card" data-project-card>
         <div class="comparison-frame" data-comparison-slider style="--split: 50%">
           <div class="comparison-layer before-layer">
-            <img src="${project.beforeImage}" width="900" height="900" alt="" loading="lazy" />
+            <img src="${project.beforeImage}" width="900" height="900" alt="" loading="lazy" decoding="async" />
             <span>Before</span>
           </div>
           <div class="comparison-layer after-layer">
-            <img src="${project.afterImage}" width="900" height="900" alt="${project.type} transformation in ${project.city}" loading="lazy" />
+            <img src="${project.afterImage}" width="900" height="900" alt="${project.type} transformation in ${project.city}" loading="lazy" decoding="async" />
             <span>After</span>
           </div>
           <input

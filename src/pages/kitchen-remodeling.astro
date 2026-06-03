@@ -11,10 +11,10 @@ const benefits = [
 ];
 
 const services = [
-  { title: "Design & Planning",       copy: "We start with your vision and create a design that fits your home and life.",                  img: "/images/before-after/ba-kitchen-cary-after.png" },
-  { title: "Cabinetry",               copy: "Custom, semi-custom, and quality cabinet options for every style.",                             img: "/images/before-after/ba-cabinets-garner-after.png" },
-  { title: "Countertops",             copy: "Durable, beautiful surfaces in quartz, granite, and more.",                                    img: "/images/before-after/ba-kitchen-raleigh-after.png" },
-  { title: "Backsplash & Tile",       copy: "Add texture, color, and personality with the perfect finishing touch.",                        img: "/images/before-after/ba-kitchen-wake-forest-after.png" },
+  { title: "Design & Planning",       copy: "We start with your vision and create a design that fits your home and life.",                  img: "/images/before-after/ba-kitchen-cary-after.webp" },
+  { title: "Cabinetry",               copy: "Custom, semi-custom, and quality cabinet options for every style.",                             img: "/images/before-after/ba-cabinets-garner-after.webp" },
+  { title: "Countertops",             copy: "Durable, beautiful surfaces in quartz, granite, and more.",                                    img: "/images/before-after/ba-kitchen-raleigh-after.webp" },
+  { title: "Backsplash & Tile",       copy: "Add texture, color, and personality with the perfect finishing touch.",                        img: "/images/before-after/ba-kitchen-wake-forest-after.webp" },
   { title: "Fixtures & Hardware",     copy: "Premium fixtures and finishes that elevate the entire space.",                                  img: "/images/transformation-kitchen-cary.webp" },
   { title: "Professional Installation", copy: "Expert installation with care for your home and attention to detail.",                        img: "/images/cedarline-hero-kitchen.webp" },
 ];
@@ -46,7 +46,7 @@ const steps = [
       </div>
     </div>
     <div class="srv-hero-image">
-      <img src="/images/cedarline-hero-kitchen.webp" alt="Beautiful kitchen remodel by Cedarline" />
+      <img src="/images/cedarline-hero-kitchen.webp" alt="Beautiful kitchen remodel by Cedarline" loading="eager" decoding="sync" fetchpriority="high" width="1400" height="933" />
     </div>
   </section>
 
@@ -79,7 +79,7 @@ const steps = [
         {services.map((s) => (
           <div class="srv-service-card">
             <div class="srv-service-img-wrap">
-              <img src={s.img} alt={s.title} />
+              <img src={s.img} alt={s.title} loading="lazy" decoding="async" />
             </div>
             <h3 class="srv-service-title">{s.title}</h3>
             <p class="srv-service-copy">{s.copy}</p>
@@ -151,7 +151,7 @@ const steps = [
 
   .srv-h1 {
     font-family:    var(--font-heading);
-    font-size:      clamp(2.5rem, 5vw, 4.75rem);
+    font-size:      clamp(2.35rem, 4.9vw, 4.25rem);
     font-weight:    700;
     line-height:    1.08;
     letter-spacing: -0.025em;

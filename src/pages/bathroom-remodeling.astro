@@ -11,11 +11,11 @@ const benefits = [
 ];
 
 const services = [
-  { title: "Layout Design",         copy: "We optimize your floor plan for flow, privacy, and functionality.",                    img: "/images/before-after/ba-bathroom-apex-after.png" },
-  { title: "Custom Tile Work",      copy: "Floor-to-ceiling tile installations with precision and artistry.",                      img: "/images/before-after/ba-bathroom-durham-after.png" },
-  { title: "Vanities & Cabinetry",  copy: "Custom and semi-custom vanities designed to your style and storage needs.",            img: "/images/before-after/ba-bathroom-chapel-hill-after.png" },
-  { title: "Fixtures & Plumbing",   copy: "Premium faucets, showerheads, and hardware that elevate the entire room.",              img: "/images/before-after/ba-bathroom-apex-before.png" },
-  { title: "Lighting & Mirrors",    copy: "Task and ambient lighting paired with mirrors that make the space shine.",              img: "/images/before-after/ba-bathroom-durham-before.png" },
+  { title: "Layout Design",         copy: "We optimize your floor plan for flow, privacy, and functionality.",                    img: "/images/before-after/ba-bathroom-apex-after.webp" },
+  { title: "Custom Tile Work",      copy: "Floor-to-ceiling tile installations with precision and artistry.",                      img: "/images/before-after/ba-bathroom-durham-after.webp" },
+  { title: "Vanities & Cabinetry",  copy: "Custom and semi-custom vanities designed to your style and storage needs.",            img: "/images/before-after/ba-bathroom-chapel-hill-after.webp" },
+  { title: "Fixtures & Plumbing",   copy: "Premium faucets, showerheads, and hardware that elevate the entire room.",              img: "/images/before-after/ba-bathroom-apex-before.webp" },
+  { title: "Lighting & Mirrors",    copy: "Task and ambient lighting paired with mirrors that make the space shine.",              img: "/images/before-after/ba-bathroom-durham-before.webp" },
   { title: "Full Installation",     copy: "Everything handled under one roof — from demo to final polish.",                        img: "/images/transformation-bath-apex.webp" },
 ];
 
@@ -36,7 +36,7 @@ const steps = [
   <!-- ─── Hero: image left / text right ─── -->
   <section class="srv-hero srv-hero--bath">
     <div class="srv-hero-image">
-      <img src="/images/transformation-bath-apex.webp" alt="Luxury bathroom remodel by Cedarline" />
+      <img src="/images/transformation-bath-apex.webp" alt="Luxury bathroom remodel by Cedarline" loading="eager" decoding="sync" fetchpriority="high" width="900" height="600" />
       <div class="srv-hero-img-overlay" aria-hidden="true"></div>
     </div>
     <div class="srv-hero-text">
@@ -80,7 +80,7 @@ const steps = [
         {services.map((s) => (
           <div class="srv-service-card">
             <div class="srv-service-img-wrap">
-              <img src={s.img} alt={s.title} />
+              <img src={s.img} alt={s.title} loading="lazy" decoding="async" />
             </div>
             <h3 class="srv-service-title">{s.title}</h3>
             <p class="srv-service-copy">{s.copy}</p>
@@ -175,7 +175,7 @@ const steps = [
 
   .srv-h1 {
     font-family:    var(--font-heading);
-    font-size:      clamp(2.5rem, 5vw, 4.75rem);
+    font-size:      clamp(2.35rem, 4.9vw, 4.25rem);
     font-weight:    700;
     line-height:    1.08;
     letter-spacing: -0.025em;

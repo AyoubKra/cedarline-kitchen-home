@@ -61,11 +61,11 @@ import CtaSection from "../components/CtaSection.astro";
     <!-- Right: single full-height image -->
     <div class="about-hero-image-panel" aria-hidden="true">
       <img
-        src="/images/cedarline-family-trust.png"
+        src="/images/cedarline-family-trust.webp"
         alt=""
         class="about-hero-img"
         fetchpriority="high"
-        decoding="async"
+        decoding="async" loading="lazy" width="1122" height="1402"
       />
       <!-- Brass corner accents -->
       <span class="about-corner about-corner-tl" aria-hidden="true"></span>
@@ -87,11 +87,11 @@ import CtaSection from "../components/CtaSection.astro";
       <div class="story-image-col">
         <div class="story-img-frame">
           <img
-            src="/images/ChatGPT Image Jun 2, 2026, 07_09_03 PM.png"
+            src="/images/ChatGPT Image Jun 2, 2026, 07_09_03 PM.webp"
             alt="The Cedarline family in a remodeled kitchen"
             loading="lazy"
             decoding="async"
-            class="story-img"
+            class="story-img" width="1153" height="1364"
           />
           <!-- Offset brass border -->
           <span class="story-img-border" aria-hidden="true"></span>
@@ -528,7 +528,7 @@ import CtaSection from "../components/CtaSection.astro";
   }
 
   .about-h1 {
-    font-size: clamp(2.4rem, 4vw, 4.2rem);
+    font-size: clamp(2.35rem, 4.9vw, 4.25rem);
     line-height: 1.1;
     color: var(--color-charcoal);
   }

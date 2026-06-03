@@ -11,12 +11,12 @@ const benefits = [
 ];
 
 const services = [
-  { title: "Door Replacement",     copy: "New cabinet doors in the style and finish that fits your vision.",                     img: "/images/before-after/ba-cabinets-raleigh-after.png" },
-  { title: "Veneer Application",   copy: "Precision-cut veneer applied to cabinet frames for a seamless, consistent look.",      img: "/images/before-after/ba-cabinets-morrisville-after.png" },
-  { title: "Drawer Fronts",        copy: "Matching drawer fronts installed to complete the cohesive new look.",                  img: "/images/before-after/ba-cabinets-garner-after.png" },
+  { title: "Door Replacement",     copy: "New cabinet doors in the style and finish that fits your vision.",                     img: "/images/before-after/ba-cabinets-raleigh-after.webp" },
+  { title: "Veneer Application",   copy: "Precision-cut veneer applied to cabinet frames for a seamless, consistent look.",      img: "/images/before-after/ba-cabinets-morrisville-after.webp" },
+  { title: "Drawer Fronts",        copy: "Matching drawer fronts installed to complete the cohesive new look.",                  img: "/images/before-after/ba-cabinets-garner-after.webp" },
   { title: "Hardware Upgrade",     copy: "New pulls and hinges that tie the whole design together.",                             img: "/images/transformation-cabinets-raleigh.webp" },
-  { title: "New Cabinet Boxes",    copy: "Add new boxes where needed to expand storage alongside the refacing project.",         img: "/images/before-after/ba-cabinets-raleigh-before.png" },
-  { title: "Finishing & Touch-Up", copy: "Every edge and seam finished with precision so the result looks custom-built.",        img: "/images/before-after/ba-cabinets-morrisville-before.png" },
+  { title: "New Cabinet Boxes",    copy: "Add new boxes where needed to expand storage alongside the refacing project.",         img: "/images/before-after/ba-cabinets-raleigh-before.webp" },
+  { title: "Finishing & Touch-Up", copy: "Every edge and seam finished with precision so the result looks custom-built.",        img: "/images/before-after/ba-cabinets-morrisville-before.webp" },
 ];
 
 const steps = [
@@ -57,9 +57,9 @@ const steps = [
       <div class="srv-hero-bracket-r" aria-hidden="true"><span></span><span></span></div>
     </div>
     <div class="srv-hero-strip">
-      <img src="/images/before-after/ba-cabinets-garner-after.png" alt="Refaced cabinets" />
-      <img src="/images/transformation-cabinets-raleigh.webp"      alt="Cabinet refacing" />
-      <img src="/images/before-after/ba-cabinets-raleigh-after.png" alt="New cabinet doors" />
+      <img src="/images/before-after/ba-cabinets-garner-after.webp" alt="Refaced cabinets" loading="lazy" decoding="async" width="1448" height="1086" />
+      <img src="/images/transformation-cabinets-raleigh.webp"      alt="Cabinet refacing" loading="eager" decoding="sync" fetchpriority="high" width="900" height="600" />
+      <img src="/images/before-after/ba-cabinets-raleigh-after.webp" alt="New cabinet doors" loading="lazy" decoding="async" width="1448" height="1086" />
     </div>
   </section>
 
@@ -91,7 +91,7 @@ const steps = [
       <div class="srv-services-grid mt-12">
         {services.map((s) => (
           <div class="srv-service-card">
-            <div class="srv-service-img-wrap"><img src={s.img} alt={s.title} /></div>
+            <div class="srv-service-img-wrap"><img src={s.img} alt={s.title} loading="lazy" decoding="async" /></div>
             <h3 class="srv-service-title">{s.title}</h3>
             <p class="srv-service-copy">{s.copy}</p>
           </div>
@@ -171,7 +171,7 @@ const steps = [
 
   .srv-h1 {
     font-family:    var(--font-heading);
-    font-size:      clamp(2.5rem, 5vw, 4.75rem);
+    font-size:      clamp(2.35rem, 4.9vw, 4.25rem);
     font-weight:    700;
     line-height:    1.08;
     letter-spacing: -0.025em;

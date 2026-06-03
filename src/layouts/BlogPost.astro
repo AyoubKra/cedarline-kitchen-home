@@ -32,7 +32,7 @@ const {
   <!-- ─── Article Hero ─── -->
   <section class="bp-hero">
     <div class="bp-hero-img-wrap">
-      <img src={featuredImage} alt={featuredAlt} class="bp-hero-img" />
+      <img src={featuredImage} alt={featuredAlt} class="bp-hero-img" loading="lazy" decoding="async" />
       <div class="bp-hero-scrim" aria-hidden="true"></div>
     </div>
     <div class="container bp-hero-content">
@@ -105,7 +105,7 @@ const {
             {related.map((r) => (
               <a class="bp-related-item" href={r.href}>
                 <div class="bp-related-img-wrap">
-                  <img src={r.image} alt={r.title} />
+                  <img src={r.image} alt={r.title} loading="lazy" decoding="async" />
                 </div>
                 <div class="bp-related-text">
                   <p class="bp-related-title">{r.title}</p>
@@ -144,7 +144,7 @@ const {
           {related.map((r) => (
             <a class="bp-more-card" href={r.href}>
               <div class="bp-more-img-wrap">
-                <img src={r.image} alt={r.title} />
+                <img src={r.image} alt={r.title} loading="lazy" decoding="async" />
               </div>
               <div class="bp-more-body">
                 <p class="bp-more-date">{r.date}</p>
@@ -230,7 +230,7 @@ const {
 
   .bp-title {
     font-family:    var(--font-heading);
-    font-size:      clamp(2rem, 4.5vw, 3.75rem);
+    font-size:      clamp(2.35rem, 4.9vw, 4.25rem);
     font-weight:    700;
     line-height:    1.1;
     letter-spacing: -0.02em;

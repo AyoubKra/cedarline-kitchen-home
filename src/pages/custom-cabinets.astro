@@ -11,12 +11,12 @@ const benefits = [
 ];
 
 const services = [
-  { title: "Kitchen Cabinetry",     copy: "Floor-to-ceiling custom storage designed around how you cook and gather.",            img: "/images/before-after/ba-cabinets-raleigh-after.png" },
-  { title: "Bathroom Vanities",     copy: "Custom vanity cabinetry built to fit your bathroom's exact footprint.",               img: "/images/before-after/ba-cabinets-morrisville-after.png" },
-  { title: "Pantry & Larder",       copy: "Walk-in pantry systems with designated zones for every category.",                   img: "/images/before-after/ba-cabinets-garner-after.png" },
+  { title: "Kitchen Cabinetry",     copy: "Floor-to-ceiling custom storage designed around how you cook and gather.",            img: "/images/before-after/ba-cabinets-raleigh-after.webp" },
+  { title: "Bathroom Vanities",     copy: "Custom vanity cabinetry built to fit your bathroom's exact footprint.",               img: "/images/before-after/ba-cabinets-morrisville-after.webp" },
+  { title: "Pantry & Larder",       copy: "Walk-in pantry systems with designated zones for every category.",                   img: "/images/before-after/ba-cabinets-garner-after.webp" },
   { title: "Mudroom & Entryway",    copy: "Built-in lockers, hooks, and cubbies that make coming home easier.",                  img: "/images/transformation-cabinets-raleigh.webp" },
-  { title: "Home Office Built-Ins", copy: "Wall-to-wall shelving, desks, and file storage that look as good as they function.",  img: "/images/before-after/ba-cabinets-raleigh-before.png" },
-  { title: "Crown & Trim Details",  copy: "Crown molding, light rails, and furniture feet that elevate the entire installation.",img: "/images/before-after/ba-cabinets-garner-before.png" },
+  { title: "Home Office Built-Ins", copy: "Wall-to-wall shelving, desks, and file storage that look as good as they function.",  img: "/images/before-after/ba-cabinets-raleigh-before.webp" },
+  { title: "Crown & Trim Details",  copy: "Crown molding, light rails, and furniture feet that elevate the entire installation.",img: "/images/before-after/ba-cabinets-garner-before.webp" },
 ];
 
 const steps = [
@@ -36,7 +36,7 @@ const steps = [
   <!-- ─── Hero: wide image left (60%), narrow text right ─── -->
   <section class="srv-hero">
     <div class="srv-hero-img-wide">
-      <img src="/images/transformation-cabinets-raleigh.webp" alt="Custom cabinets by Cedarline" />
+      <img src="/images/transformation-cabinets-raleigh.webp" alt="Custom cabinets by Cedarline" loading="eager" decoding="sync" fetchpriority="high" width="900" height="600" />
     </div>
     <div class="srv-hero-text">
       <div class="srv-hero-text-inner">
@@ -80,7 +80,7 @@ const steps = [
       <div class="srv-services-grid mt-12">
         {services.map((s) => (
           <div class="srv-service-card">
-            <div class="srv-service-img-wrap"><img src={s.img} alt={s.title} /></div>
+            <div class="srv-service-img-wrap"><img src={s.img} alt={s.title} loading="lazy" decoding="async" /></div>
             <h3 class="srv-service-title">{s.title}</h3>
             <p class="srv-service-copy">{s.copy}</p>
           </div>
@@ -153,7 +153,7 @@ const steps = [
 
   .srv-h1 {
     font-family:    var(--font-heading);
-    font-size:      clamp(2.25rem, 4.5vw, 4.25rem);
+    font-size:      clamp(2.35rem, 4.9vw, 4.25rem);
     font-weight:    700;
     line-height:    1.08;
     letter-spacing: -0.025em;

@@ -14,11 +14,11 @@ import CtaSection from "../components/CtaSection.astro";
     <!-- Left: full-height image panel -->
     <div class="fin-hero-image-panel" aria-hidden="true">
       <img
-        src="/images/cedarline-financing-couple-planning.png"
+        src="/images/cedarline-financing-couple-planning.webp"
         alt=""
         class="fin-hero-img"
         fetchpriority="high"
-        decoding="async"
+        decoding="async" loading="lazy" width="1536" height="1024"
       />
 
       <!-- Brass corner accents (opposite corners from about) -->
@@ -303,8 +303,8 @@ import CtaSection from "../components/CtaSection.astro";
           src="/images/transformation-addition-wake-forest.webp"
           alt=""
           class="fin-invest-img"
-          loading="lazy"
-          decoding="async"
+          loading="eager"
+          decoding="async" fetchpriority="high" width="900" height="600"
         />
         <!-- Brass corner frame accent -->
         <span class="fin-invest-corner fin-invest-corner-tl" aria-hidden="true"></span>
@@ -329,7 +329,7 @@ import CtaSection from "../components/CtaSection.astro";
 
         <a class="fin-project-card" href="/kitchen-remodeling">
           <div class="fin-project-img-wrap">
-            <img src="/images/cedarline-hero-kitchen.webp" alt="" loading="lazy" decoding="async" class="fin-project-img"/>
+            <img src="/images/cedarline-hero-kitchen.webp" alt="" loading="eager" decoding="async" class="fin-project-img" fetchpriority="high" width="1400" height="933"/>
           </div>
           <div class="fin-project-body">
             <span class="fin-project-icon" aria-hidden="true">
@@ -347,7 +347,7 @@ import CtaSection from "../components/CtaSection.astro";
 
         <a class="fin-project-card" href="/bathroom-remodeling">
           <div class="fin-project-img-wrap">
-            <img src="/images/transformation-bath-apex.webp" alt="" loading="lazy" decoding="async" class="fin-project-img"/>
+            <img src="/images/transformation-bath-apex.webp" alt="" loading="eager" decoding="async" class="fin-project-img" fetchpriority="high" width="900" height="600"/>
           </div>
           <div class="fin-project-body">
             <span class="fin-project-icon" aria-hidden="true">
@@ -365,7 +365,7 @@ import CtaSection from "../components/CtaSection.astro";
 
         <a class="fin-project-card" href="/cabinet-refacing">
           <div class="fin-project-img-wrap">
-            <img src="/images/transformation-cabinets-raleigh.webp" alt="" loading="lazy" decoding="async" class="fin-project-img"/>
+            <img src="/images/transformation-cabinets-raleigh.webp" alt="" loading="eager" decoding="async" class="fin-project-img" fetchpriority="high" width="900" height="600"/>
           </div>
           <div class="fin-project-body">
             <span class="fin-project-icon" aria-hidden="true">
@@ -385,7 +385,7 @@ import CtaSection from "../components/CtaSection.astro";
 
         <a class="fin-project-card" href="/custom-cabinets">
           <div class="fin-project-img-wrap">
-            <img src="/images/before-after/ba-cabinets-garner-after.png" alt="" loading="lazy" decoding="async" class="fin-project-img"/>
+            <img src="/images/before-after/ba-cabinets-garner-after.webp" alt="" loading="lazy" decoding="async" class="fin-project-img" width="1448" height="1086"/>
           </div>
           <div class="fin-project-body">
             <span class="fin-project-icon" aria-hidden="true">
@@ -404,7 +404,7 @@ import CtaSection from "../components/CtaSection.astro";
 
         <a class="fin-project-card" href="/countertops">
           <div class="fin-project-img-wrap">
-            <img src="/images/before-after/ba-kitchen-cary-after.png" alt="" loading="lazy" decoding="async" class="fin-project-img"/>
+            <img src="/images/before-after/ba-kitchen-cary-after.webp" alt="" loading="eager" decoding="async" class="fin-project-img" fetchpriority="high" width="1448" height="1086"/>
           </div>
           <div class="fin-project-body">
             <span class="fin-project-icon" aria-hidden="true">
@@ -422,7 +422,7 @@ import CtaSection from "../components/CtaSection.astro";
 
         <a class="fin-project-card" href="/home-additions">
           <div class="fin-project-img-wrap">
-            <img src="/images/transformation-addition-wake-forest.webp" alt="" loading="lazy" decoding="async" class="fin-project-img"/>
+            <img src="/images/transformation-addition-wake-forest.webp" alt="" loading="eager" decoding="async" class="fin-project-img" fetchpriority="high" width="900" height="600"/>
           </div>
           <div class="fin-project-body">
             <span class="fin-project-icon" aria-hidden="true">
@@ -669,7 +669,7 @@ import CtaSection from "../components/CtaSection.astro";
   /* ── H1 ───────────────────────────────────────────────────── */
   .fin-h1 {
     font-family:    var(--font-heading);
-    font-size:      clamp(2.35rem, 4.5vw, 4.75rem);
+    font-size:      clamp(2.35rem, 4.9vw, 4.25rem);
     font-weight:    700;
     line-height:    1.1;
     letter-spacing: -0.02em;

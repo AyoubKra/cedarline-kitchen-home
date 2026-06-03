@@ -46,7 +46,7 @@ const posts = [
     excerpt:  "Custom cabinetry is one of the biggest investments you'll make in your home. Here's what to know about materials, styles, and process.",
     date:     "April 10, 2026",
     readTime: "9 min read",
-    image:    "/images/before-after/ba-cabinets-raleigh-after.png",
+    image:    "/images/before-after/ba-cabinets-raleigh-after.webp",
   },
   {
     slug:     "countertop-materials-compared",
@@ -55,7 +55,7 @@ const posts = [
     excerpt:  "Every surface material has its strengths and tradeoffs. Here's an honest breakdown to help you choose the right countertop for your home.",
     date:     "March 31, 2026",
     readTime: "7 min read",
-    image:    "/images/before-after/ba-kitchen-cary-after.png",
+    image:    "/images/before-after/ba-kitchen-cary-after.webp",
   },
   {
     slug:     "hiring-remodeling-contractor-triangle",
@@ -64,7 +64,7 @@ const posts = [
     excerpt:  "Finding the right contractor is the most important decision in any remodel. Here's what to ask, what to watch out for, and what matters most.",
     date:     "March 20, 2026",
     readTime: "8 min read",
-    image:    "/images/cedarline-family-trust.png",
+    image:    "/images/cedarline-family-trust.webp",
   },
 ];
 
@@ -134,7 +134,7 @@ const categories = ["All", "Kitchen Remodeling", "Bathroom Remodeling", "Home Ad
           >
             <a class="bl-card-link" href={`/blog/${post.slug}`} tabindex="-1" aria-hidden="true">
               <div class="bl-card-img-wrap">
-                <img src={post.image} alt={post.title} loading={i < 3 ? "eager" : "lazy"} />
+                <img src={post.image} alt={post.title} loading={i < 3 ? "eager" : "lazy"} decoding="async" />
                 <span class="bl-card-category">{post.category}</span>
               </div>
             </a>
@@ -230,7 +230,7 @@ const categories = ["All", "Kitchen Remodeling", "Bathroom Remodeling", "Home Ad
 
   .bl-h1 {
     font-family:    var(--font-heading);
-    font-size:      clamp(2.25rem, 5vw, 4.25rem);
+    font-size:      clamp(2.35rem, 4.9vw, 4.25rem);
     font-weight:    700;
     line-height:    1.1;
     letter-spacing: -0.025em;

@@ -11,11 +11,11 @@ const benefits = [
 ];
 
 const services = [
-  { title: "Room Additions",              copy: "Extra bedrooms, home offices, or flexible living spaces built to last.",         img: "/images/before-after/ba-addition-wake-forest-after.png" },
-  { title: "Sunrooms & Screened Porches", copy: "Year-round outdoor living with natural light and comfort.",                    img: "/images/before-after/ba-addition-holly-springs-after.png" },
-  { title: "Second-Story Additions",      copy: "Double your footprint without touching your yard or lot line.",                 img: "/images/before-after/ba-addition-fuquay-varina-after.png" },
-  { title: "Garage Conversions",          copy: "Transform underused space into a functional room your family actually uses.",   img: "/images/before-after/ba-addition-wake-forest-before.png" },
-  { title: "In-Law Suites",              copy: "Private, comfortable suites designed for multi-generational living.",           img: "/images/before-after/ba-addition-holly-springs-before.png" },
+  { title: "Room Additions",              copy: "Extra bedrooms, home offices, or flexible living spaces built to last.",         img: "/images/before-after/ba-addition-wake-forest-after.webp" },
+  { title: "Sunrooms & Screened Porches", copy: "Year-round outdoor living with natural light and comfort.",                    img: "/images/before-after/ba-addition-holly-springs-after.webp" },
+  { title: "Second-Story Additions",      copy: "Double your footprint without touching your yard or lot line.",                 img: "/images/before-after/ba-addition-fuquay-varina-after.webp" },
+  { title: "Garage Conversions",          copy: "Transform underused space into a functional room your family actually uses.",   img: "/images/before-after/ba-addition-wake-forest-before.webp" },
+  { title: "In-Law Suites",              copy: "Private, comfortable suites designed for multi-generational living.",           img: "/images/before-after/ba-addition-holly-springs-before.webp" },
   { title: "Structural & Permits",        copy: "Full permitting, engineering coordination, and code compliance — handled for you.", img: "/images/transformation-addition-wake-forest.webp" },
 ];
 
@@ -36,7 +36,7 @@ const steps = [
   <!-- ─── Hero: full-bleed image with overlay text panel ─── -->
   <section class="srv-hero">
     <div class="srv-hero-bg">
-      <img src="/images/transformation-addition-wake-forest.webp" alt="Home addition by Cedarline" />
+      <img src="/images/transformation-addition-wake-forest.webp" alt="Home addition by Cedarline" loading="eager" decoding="sync" fetchpriority="high" width="900" height="600" />
       <div class="srv-hero-scrim" aria-hidden="true"></div>
     </div>
     <div class="container srv-hero-content">
@@ -82,7 +82,7 @@ const steps = [
         {services.map((s) => (
           <div class="srv-service-card">
             <div class="srv-service-img-wrap">
-              <img src={s.img} alt={s.title} />
+              <img src={s.img} alt={s.title} loading="lazy" decoding="async" />
             </div>
             <h3 class="srv-service-title">{s.title}</h3>
             <p class="srv-service-copy">{s.copy}</p>
@@ -168,7 +168,7 @@ const steps = [
 
   .srv-h1 {
     font-family:    var(--font-heading);
-    font-size:      clamp(2.5rem, 5vw, 4.75rem);
+    font-size:      clamp(2.35rem, 4.9vw, 4.25rem);
     font-weight:    700;
     line-height:    1.08;
     letter-spacing: -0.025em;

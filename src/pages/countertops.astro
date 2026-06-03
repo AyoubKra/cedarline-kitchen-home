@@ -11,11 +11,11 @@ const benefits = [
 ];
 
 const services = [
-  { title: "Quartz Countertops",    copy: "Non-porous, low-maintenance surfaces in hundreds of colors and patterns.",                  img: "/images/before-after/ba-kitchen-cary-after.png" },
-  { title: "Granite Countertops",   copy: "Natural stone slabs with unique veining — no two are exactly alike.",                      img: "/images/before-after/ba-kitchen-raleigh-after.png" },
-  { title: "Marble & Quartzite",    copy: "Timeless luxury stone for kitchens and bathrooms that make a statement.",                   img: "/images/before-after/ba-kitchen-wake-forest-after.png" },
-  { title: "Butcher Block",         copy: "Warm, organic hardwood surfaces perfect for prep areas and kitchen islands.",               img: "/images/before-after/ba-cabinets-garner-after.png" },
-  { title: "Bathroom Vanity Tops",  copy: "Coordinated stone tops for vanities — single or double sink cutouts handled precisely.",    img: "/images/before-after/ba-bathroom-apex-after.png" },
+  { title: "Quartz Countertops",    copy: "Non-porous, low-maintenance surfaces in hundreds of colors and patterns.",                  img: "/images/before-after/ba-kitchen-cary-after.webp" },
+  { title: "Granite Countertops",   copy: "Natural stone slabs with unique veining — no two are exactly alike.",                      img: "/images/before-after/ba-kitchen-raleigh-after.webp" },
+  { title: "Marble & Quartzite",    copy: "Timeless luxury stone for kitchens and bathrooms that make a statement.",                   img: "/images/before-after/ba-kitchen-wake-forest-after.webp" },
+  { title: "Butcher Block",         copy: "Warm, organic hardwood surfaces perfect for prep areas and kitchen islands.",               img: "/images/before-after/ba-cabinets-garner-after.webp" },
+  { title: "Bathroom Vanity Tops",  copy: "Coordinated stone tops for vanities — single or double sink cutouts handled precisely.",    img: "/images/before-after/ba-bathroom-apex-after.webp" },
   { title: "Custom Edge Profiles",  copy: "Eased, beveled, ogee, waterfall — we fabricate the edge that completes your design.",      img: "/images/transformation-kitchen-cary.webp" },
 ];
 
@@ -36,7 +36,7 @@ const steps = [
   <!-- ─── Hero: image as background, centered frosted text card ─── -->
   <section class="srv-hero">
     <div class="srv-hero-bg">
-      <img src="/images/before-after/ba-kitchen-cary-after.png" alt="Beautiful kitchen countertops by Cedarline" />
+      <img src="/images/before-after/ba-kitchen-cary-after.webp" alt="Beautiful kitchen countertops by Cedarline" loading="eager" decoding="sync" fetchpriority="high" width="1448" height="1086" />
       <div class="srv-hero-scrim" aria-hidden="true"></div>
     </div>
     <div class="container srv-hero-content">
@@ -81,7 +81,7 @@ const steps = [
       <div class="srv-services-grid mt-12">
         {services.map((s) => (
           <div class="srv-service-card">
-            <div class="srv-service-img-wrap"><img src={s.img} alt={s.title} /></div>
+            <div class="srv-service-img-wrap"><img src={s.img} alt={s.title} loading="lazy" decoding="async" /></div>
             <h3 class="srv-service-title">{s.title}</h3>
             <p class="srv-service-copy">{s.copy}</p>
           </div>
@@ -162,7 +162,7 @@ const steps = [
 
   .srv-h1 {
     font-family:    var(--font-heading);
-    font-size:      clamp(2.5rem, 5vw, 4.5rem);
+    font-size:      clamp(2.35rem, 4.9vw, 4.25rem);
     font-weight:    700;
     line-height:    1.08;
     letter-spacing: -0.025em;
